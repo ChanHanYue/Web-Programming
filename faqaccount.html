@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANGALAH</title>
+    <link rel="stylesheet" href="faqaccount.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @media (max-width: 768px) {
+            body {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">MANGA<span>LAH</span></div>
+            <nav class="nav-center">
+                <ul>
+                    <li><a href="homepage.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="shop.html">Comics</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="shop.html">All</a></li>
+                            <li><a href="categories/mystery.html">Mystery</a></li>
+                            <li><a href="categories/action.html">Action</a></li>
+                            <li><a href="categories/comedy.html">Comedy</a></li>
+                            <li><a href="categories/romance.html">Romance</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="newspage.html">News</a></li>
+                    <li><a href="aboutUs.html">About</a></li>
+                </ul>
+            </nav>
+
+            <nav class="nav-right">
+                <ul>
+                    <li><a href="cartpage.html" class="cart-link">
+                        <span class="cart-count">0</span>
+                        <svg class="cart-icon" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z"/>
+                        </svg>
+                        </a>
+                    </li>
+                    <li><a href="signup.html" class="account-link">Sign Up/Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="search-bar">
+        <input type="text" id="faqSearch" placeholder="Search...">
+        <button id="searchButton">Search</button>
+    </div>
+
+    <div id="searchResults"></div>
+
+    <h1 class="page-title">
+        <a href="faq.html" class="help-section-link">
+            <span class="back-icon">
+               <i class="fas fa-chevron-left"></i>
+            </span>
+            <span class="title-text">&#128100 Account Help Section</span>
+        </a>
+    </h1>
+    <h3 style="text-align: center;">Frequently Asked Questions</h3>
+    <div class="faq-container" id="help-section">
+        
+        <div class="faq-section">
+            <!-- Shipping Information -->
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    How to Create an Account? 
+                    <span class="faq-toggle"></span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <h4>Account Creation Steps:</h4>
+                    <ol>
+                        <li>Click on "<a href="signup.html">SignUp/Login</a>" in the top navigation bar or you can just click the words</li>
+                        <li>Select "Sign Up" options above the "Login" Page</li>
+                        <li>Fill in your details:
+                            <ul>
+                                <li>Full Name with Last Name and First Name</li>
+                                <li>Email Address</li>
+                                <li>Password (minimum 8 characters)</li>
+                            </ul>
+                        </li>
+                        <li>Accept the Terms of Service and Privacy Policy</li>
+                        <li>Click "Register"</li>
+                        <li>Verify your email address by clicking the link sent to your inbox</li>
+                    </ol>
+                    <p style="color: rgb(6, 6, 142)"><strong>Note:</strong> Make sure to use a valid email address as it will be needed for account verification and password recovery.</p>
+                </div>
+            </div>
+    
+            <!-- Payment Methods -->
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    How to Login and Logout?
+                    <span class="faq-toggle"></span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <h4>Login Instructions:</h4>
+                    <ol>
+                        <li>Click on "<a href="signup.html">Sign Up/Login</a>" in the top navigation bar</li>
+                        <li>Enter your credentials:
+                            <ul>
+                                <li>Email Address</li>
+                                <li>Password</li>
+                            </ul>
+                        </li>
+                        <li>Optional: Check "Remember Me" to stay logged in</li>
+                        <li>Click the "Login" button</li>
+                    </ol>
+            
+                    <h4>Logout Instructions:</h4>
+                    <ol>
+                        <li>Click on your profile icon in the top right corner</li>
+                        <li>Select "Logout" from the dropdown menu</li>
+                        <li>You will be redirected to the homepage</li>
+                    </ol>
+            
+                    <div class="important-notes">
+                        <p><strong>Important Notes:</strong></p>
+                        <ul>
+                            <li>For security, always logout when using a public computer</li>
+                            <li>Clear browser cache if you experience login issues</li>
+                            <li>Use "Forgot Password?" link if you can't remember your password</li>
+                        </ul>
+                    </div>
+            
+                    <div class="troubleshooting">
+                        <p><strong>Common Login Issues:</strong></p>
+                        <ul>
+                            <li>Make sure Caps Lock is off when entering password</li>
+                            <li>Check if your email address is typed correctly</li>
+                            <li>Ensure you have verified your email address</li>
+                            <li>Try clearing your browser cookies and cache</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Changing Password -->
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    How to Change Password? 
+                    <span class="faq-toggle"></span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <h4>Change Existing Password:</h4>
+                    <ol>
+                        <li>Login to your account</li>
+                        <li>Click on your <a href="profile.html">profile</a> icon in the top right or just click on the words here</li>
+                        <li>Select "Account Settings"</li>
+                        <li>Click "Change Password"</li>
+                        <li>Enter your:
+                            <ul>
+                                <li>Current password</li>
+                                <li>New password</li>
+                                <li>Confirm new password</li>
+                            </ul>
+                        </li>
+                        <li>Click "Update Password"</li>
+                    </ol>
+            
+                    <div class="password-requirements">
+                        <p><strong>Password Requirements:</strong></p>
+                        <ul>
+                            <li>Minimum 8 characters long</li>
+                            <li>At least one uppercase letter (A-Z)</li>
+                            <li>At least one lowercase letter (a-z)</li>
+                            <li>At least one number (0-9)</li>
+                            <li>At least one special character (!@#$%^&*)</li>
+                        </ul>
+                    </div>
+            
+                    <div class="important-notes">
+                        <p><strong>Important Security Tips:</strong></p>
+                        <ul>
+                            <li>Never share your password with anyone</li>
+                            <li>Use a unique password for your account</li>
+                            <li>Avoid using personal information in your password</li>
+                            <li>Change your password regularly for better security</li>
+                        </ul>
+                    </div>
+                </div>
+            </div> 
+            <!-- Profile Management -->
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    How to Manage Profile Information?
+                    <span class="faq-toggle"></span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <h4>Access Profile Settings:</h4>
+                    <ol>
+                        <li>Login to your account</li>
+                        <li>Click your <a href="profile.html">profile</a> icon in the top right corner or just click on the words here</li>
+                        <li>Select "Profile Settings" from the dropdown menu</li>
+                    </ol>
+            
+                    <h4>Edit Personal Information:</h4>
+                    <ul>
+                        <li>Profile Picture:
+                            <ul>
+                                <li>Click "Change Profile Picture"</li>
+                                <li>Upload a new image (max 5MB, JPG/PNG)</li>
+                                <li>Crop and adjust as needed</li>
+                                <li>Click "Save"</li>
+                            </ul>
+                        </li>
+                        <li>Basic Information:
+                            <ul>
+                                <li>Full Name</li>
+                                <li>Display Name</li>
+                                <li>Date of Birth</li>
+                                <li>Contact Number</li>
+                            </ul>
+                        </li>
+                        <li>Reading Preferences:
+                            <ul>
+                                <li>Favorite Genres</li>
+                                <li>Language Preferences</li>
+                                <li>Content Filters</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <h4>Communication Settings:</h4>
+                    <ul>
+                        <li>Email Preferences:
+                            <ul>
+                                <li>Newsletter subscription</li>
+                                <li>New release notifications</li>
+                                <li>Special offers and promotions</li>
+                            </ul>
+                        </li>
+                        <li>Privacy Settings:
+                            <ul>
+                                <li>Profile visibility</li>
+                                <li>Reading history privacy</li>
+                                <li>Review visibility</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="important-notes">
+                        <p><strong>Important Notes:</strong></p>
+                        <ul>
+                            <li>Changes are saved automatically</li>
+                            <li>Email changes require verification</li>
+                            <li>Some information cannot be changed after verification</li>
+                            <li>Profile pictures must follow community guidelines</li>
+                        </ul>
+                    </div>
+                    <div class="profile-tips">
+                        <p><strong>Profile Enhancement Tips:</strong></p>
+                        <ul>
+                            <li>Add a profile picture to personalize your account</li>
+                            <li>Keep your reading preferences updated for better recommendations</li>
+                            <li>Review your privacy settings periodically</li>
+                            <li>Maintain accurate contact information for account security</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Order History -->
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    How to View Order History?
+                    <span class="faq-toggle"></span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <h4>Access Order History:</h4>
+                    <ol>
+                        <li>Login to your account</li>
+                        <li>Click your <a href="profile.html">profile</a> icon in the top right corner</li>
+                        <li>Select "My Orders" from the dropdown menu</li>
+                    </ol>
+            
+                    <h4>Order Details Available:</h4>
+                    <ul>
+                        <li>Purchase Information:
+                            <ul>
+                                <li>Order ID and date</li>
+                                <li>Payment method used</li>
+                                <li>Total amount paid</li>
+                                <li>Shipping status (if physical items)</li>
+                            </ul>
+                        </li>
+                        <li>Items Purchased:
+                            <ul>
+                                <li>Manga titles and volumes</li>
+                                <li>Digital or physical format</li>
+                                <li>Individual item prices</li>
+                                <li>Download/access links (digital items)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <h4>Filter and Search Options:</h4>
+                    <ul>
+                        <li>Filter orders by:
+                            <ul>
+                                <li>Date range</li>
+                                <li>Order status</li>
+                                <li>Product type (Digital/Physical)</li>
+                            </ul>
+                        </li>
+                        <li>Search orders by:
+                            <ul>
+                                <li>Order ID</li>
+                                <li>Product name</li>
+                                <li>Transaction amount</li>
+                            </ul>
+                        </li>
+                    </ul>
+            
+                    <div class="important-notes">
+                        <p><strong>Important Notes:</strong></p>
+                        <ul>
+                            <li>Order history is available for the past 12 months</li>
+                            <li>Digital purchases can be re-downloaded within 30 days</li>
+                            <li>Invoice PDFs are available for all purchases</li>
+                            <li>Contact support for orders older than 12 months</li>
+                        </ul>
+                    </div>
+                    <div class="order-tips">
+                        <p><strong>Tips for Managing Orders:</strong></p>
+                        <ul>
+                            <li>Keep digital receipts for warranty purposes</li>
+                            <li>Check order status regularly for shipping updates</li>
+                            <li>Save invoice PDFs for your records</li>
+                            <li>Enable email notifications for order updates</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Troubleshooting Section -->
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    How to Troubleshoot Account Issues?
+                    <span class="faq-toggle"></span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <h4>Common Login Problems:</h4>
+                    <div class="troubleshooting-section">
+                        <ul>
+                            <li>Can't Login:
+                                <ul>
+                                    <li>Verify your email address is correct</li>
+                                    <li>Check if Caps Lock is turned off</li>
+                                    <li>Clear browser cache and cookies</li>
+                                    <li>Try using incognito/private browser mode</li>
+                                </ul>
+                            </li>
+                            <li>Account Locked:
+                                <ul>
+                                    <li>Wait 30 minutes after multiple failed attempts</li>
+                                    <li>Use "Forgot Password" to reset credentials</li>
+                                    <li>Contact support if lock persists</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <h4>Email Verification Issues:</h4>
+                    <div class="troubleshooting-section">
+                        <ul>
+                            <li>Verification Email Not Received:
+                                <ul>
+                                    <li>Check spam/junk folder</li>
+                                    <li>Add support@mangalah.com to contacts</li>
+                                    <li>Request new verification email</li>
+                                    <li>Verify email address is correct</li>
+                                </ul>
+                            </li>
+                            <li>Verification Link Expired:
+                                <ul>
+                                    <li>Request new verification email</li>
+                                    <li>Links expire after 24 hours</li>
+                                    <li>Contact support if issues persist</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <h4>Payment and Subscription Issues:</h4>
+                    <div class="troubleshooting-section">
+                        <ul>
+                            <li>Payment Declined:
+                                <ul>
+                                    <li>Verify card information is correct</li>
+                                    <li>Check card expiration date</li>
+                                    <li>Ensure sufficient funds available</li>
+                                    <li>Try alternative payment method</li>
+                                </ul>
+                            </li>
+                            <li>Subscription Problems:
+                                <ul>
+                                    <li>Check subscription status in account settings</li>
+                                    <li>Verify payment method is up to date</li>
+                                    <li>Review billing history for issues</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+            
+                    <div class="contact-support">
+                        <p><strong>Need Additional Help?</strong></p>
+                        <ul>
+                            <li><a href="mailto:support@mangalah.com" class="support-email">support@mangalah.com<i class="fas fa-envelope"></i></a> </li>
+                            <li>
+                                <a href="homepage.html" class="live-chat-link">
+                                    <i class="fas fa-comments"></i> Live Chat: Available 24/7
+                                </a>
+                            </li>
+                            <li>
+                                <a href="tel:012-3456789" class="support-phone">
+                                    <i class="fas fa-phone"></i>012-3456789-MANGA
+                                </a>
+                                <small>(Mon-Fri, 9AM-5PM EST)</small>
+                            </li>
+                            <li>Submit Support Ticket: Through your account dashboard</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Set up event listeners for search
+        const faqSearch = document.getElementById("faqSearch");
+        const searchButton = document.getElementById("searchButton");
+        const searchResults = document.getElementById("searchResults");
+    
+        // Style the search results container
+        if (searchResults) {
+            searchResults.style.maxWidth = "800px";
+            searchResults.style.margin = "20px auto";
+            searchResults.style.padding = "0 20px";
+        }
+    
+        if (faqSearch) {
+            faqSearch.addEventListener("keydown", function(event) {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    triggerSearch();
+                }
+            });
+        }
+    
+        if (searchButton) {
+            searchButton.addEventListener("click", triggerSearch);
+        }
+    
+        // Initialize FAQ toggle functionality
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const icon = this.querySelector('.fa-plus');
+    
+                // Close other open questions
+                faqQuestions.forEach(q => {
+                    if (q !== this && q.classList.contains('active')) {
+                        q.classList.remove('active');
+                        q.nextElementSibling.style.maxHeight = null;
+                        q.querySelector('.fa-plus').style.transform = 'rotate(0deg)';
+                    }
+                });
+    
+                // Toggle current question
+                this.classList.toggle('active');
+                if (this.classList.contains('active')) {
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                    icon.style.transform = 'rotate(45deg)';
+                } else {
+                    answer.style.maxHeight = null;
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+    });
+    
+    function triggerSearch() {
+        const query = document.getElementById("faqSearch").value.trim().toLowerCase();
+        const searchResults = document.getElementById("searchResults"); 
+    
+        if (!query) {
+            alert("Please enter a search term.");
+            return;
+        }
+    
+        // Get all sections that can be searched
+        const div= Array.from(document.querySelectorAll(".faq-section, .faq-item, .faq-question, .faq-answer,.faq-container"));
+        console.log("Sections Found:", div.length, div);
+        // Extract topics from sections 
+        const topics = div.flatMap(div => {
+            const id = div.id || "";
+            const title = div.querySelector("h2, h3, .faq-question")?.textContent || "";
+            const snippet = div.textContent.trim().replace(/\s+/g, " ").slice(0, 200);
+            return title ? { title, snippet, id } : null;
+        }).filter(Boolean);
+
+        console.log("Topics Extracted:", topics);
+    
+        // Filter results based on query
+        const results = topics
+           .filter(topic =>
+              topic.title.toLowerCase().includes(query) ||
+              topic.snippet.toLowerCase().includes(query)
+            )
+
+            .filter((topic, index, self) =>
+                index === self.findIndex(t => 
+                    t.title === topic.title && t.snippet === topic.snippet
+                )
+            );
+
+        console.log("Results:", results);
+    
+        // Display results
+        displayResults(results, query);
+    
+        // Scroll to first result if available
+        if (results.length > 0) {
+            scrollToSection(results[0].id);
+        }
+    }
+    
+    function displayResults(results, query) {
+        const resultsContainer = document.getElementById("searchResults");
+        if (!resultsContainer) return;
+    
+        resultsContainer.innerHTML = "";
+    
+        if (results.length === 0) {
+            resultsContainer.innerHTML = `
+                <div class="search-message">
+                    <p>No results found for "<strong>${query}</strong>"</p>
+                    <small>Try different keywords or browse all FAQs below</small>
+                </div>`;
+            return;
+        }
+    
+        // Create result items
+        results.forEach(result => {
+            const highlightedTitle = highlightText(result.title, query);
+            const highlightedSnippet = highlightText(result.snippet, query);
+    
+            const resultItem = document.createElement("div");
+            resultItem.classList.add("result-item");
+            resultItem.innerHTML = `
+                <h3>${highlightedTitle}</h3>
+                <p>${highlightedSnippet}...</p>
+                <button class="view-result-btn">View Details</button>
+            `;
+    
+            // Add click event to scroll to section
+            resultItem.addEventListener("click", () => {
+                scrollToSection(result.id);
+            });
+    
+            resultsContainer.appendChild(resultItem);
+        });
+    }
+    
+    function highlightText(text, query) {
+        return text.replace(
+            new RegExp(query, "gi"),
+            match => `<mark>${match}</mark>`
+        );
+    }
+    
+    function scrollToSection(id) {
+        if (!id) return;
+    
+        const div = document.getElementById(id);
+        if (div) {
+            div.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+    
+            // Add temporary highlight effect
+            div.style.transition = "background-color 2.0s ease";
+            div.style.backgroundColor = "#fff9c4";
+    
+            // Remove highlight after 1.5 seconds
+            setTimeout(() => {
+                div.style.backgroundColor = "";
+            }, 1500);
+        }
+    }
+</script>
+<script src="homeaccount.js"></script>
+</body>
+</html>

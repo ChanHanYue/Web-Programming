@@ -1,0 +1,281 @@
+/* ===============================================
+   PROFILE PAGE LAYOUT
+   =============================================== */
+
+/* Container for entire profile section */
+   .profile-section {
+    padding: 2rem 0;
+}
+
+/* Container for sidebar and main content area */
+.profile-container {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+/* ===============================================
+   PROFILE SIDEBAR STYLING
+   =============================================== */
+/* Left sidebar*/
+.profile-sidebar {
+    width: 300px;
+    background: var(--secondary); /* Dark background */
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+/* Profile image container */
+.profile-avatar {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Profile image */
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Dark overlay */
+.avatar-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.5);
+    padding: 8px 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* Overlay when hovering */
+.profile-avatar:hover .avatar-overlay {
+    opacity: 1;
+}
+
+/* Camera icon button */
+.avatar-change-btn {
+    color: white;
+    cursor: pointer;
+}
+
+/* User's name */
+#profile-name {
+    font-size: 1.5rem;
+    margin: 0.5rem 0;
+}
+
+/* User's email address */
+#profile-email {
+    color: #ccc;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+}
+
+/* navigation links */
+.profile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: left;
+}
+
+/* Individual navigation links */
+.profile-nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    transition: all 0.3s;
+}
+
+/* Hover effect for navigation links */
+.profile-nav a:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* Styling for the currently active nav */
+.profile-nav a.active {
+    background: var(--primary); /* Red background for currently active page */
+    color: white;
+}
+
+/* ===============================================
+   PROFILE CONTENT AREA
+   =============================================== */
+
+/* Right-side content area */
+.profile-content {
+    flex: 1;
+    padding: 2rem;
+}
+
+/* Container for the profile edit form */
+.profile-form-container {
+    max-width: 700px;
+}
+
+/* Section headings */
+.profile-form-container h3 {
+    margin: 0 0 1.5rem;
+    font-size: 1.3rem;
+    color: var(--secondary); /* Dark color for contrast */
+    border-bottom: 2px solid var(--light-gray);
+    padding-bottom: 0.5rem;
+}
+
+/* section headings */
+.profile-form-container h3:not(:first-child) {
+    margin-top: 2rem;
+}
+
+/* Container for each form field (label + input) */
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+/* Form field labels */
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--secondary); /* Dark text for contrast */
+}
+
+/* Common styling for all text inputs and textarea */
+.form-control {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--light-gray);
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+/* Highlight inputs when focuseds */
+.form-control:focus {
+    border-color: var(--primary); /* Red border */
+    outline: none;
+}
+
+/* Helper text below inputs */
+.form-text {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    color: var(--gray);     /* Medium gray */
+}
+
+/* Container for form action buttons */
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* styles for both form buttons */
+.save-btn, .cancel-btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+    font-family: 'ConcertOne', sans-serif;
+}
+
+/* Primary action button */
+.save-btn {
+    background: var(--primary); /* Red background */
+    color: white;
+}
+
+/* Hover state for Save button */
+.save-btn:hover {
+    background: var(--primary-dark); /* Slightly darker red */
+}
+
+/* Secondary action button */
+.cancel-btn {
+    background: var(--light-gray); /* Light gray background */
+    color: var(--secondary);      /* Dark text */
+}
+
+/* Hover state for Cancel button */
+.cancel-btn:hover {
+    background: #dcdcdc;
+}
+
+/* ===============================================
+   NOTIFICATION MESSAGE STYLING
+   =============================================== */
+
+/* Container for notification messages */
+.message-container {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 6px;
+    display: none;
+}
+
+/* Success message styling */
+.success-message {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    display: block;
+}
+
+/* Error message styling */
+.error-message {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    display: block;
+}
+
+/* ===============================================
+   RESPONSIVE DESIGNs
+   =============================================== */
+
+/* Tablet layout (under 992px) */
+@media (max-width: 992px) {
+    .profile-container {
+        flex-direction: column;
+    }
+    .profile-sidebar {
+        width: 100%;
+    }
+    .profile-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .profile-nav a {
+        padding: 0.6rem 1rem;
+    }
+}
+
+/* Mobile layout (under 768px) */
+@media (max-width: 768px) {
+    .form-actions {
+        flex-direction: column;
+    }
+    .save-btn, .cancel-btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANGALAH - My Wishlist</title>
+    <link rel="stylesheet" href="homepage.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="wishlist.css">
+    <!-- Font Awesome provides all icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- ============= HEADER SECTION ============= -->
+    <header>
+        <div class="header-container">
+            <!-- Branding  -->
+            <div class="logo">MANGA<span>LAH</span></div>
+            
+            <!-- navigation -->
+            <nav class="nav-center">
+                <ul>
+                    <li><a href="homepage.html">Home</a></li>
+                    <!-- Dropdown -->
+                    <li class="dropdown">
+                        <a href="shop.html">Comics</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="shop.html">All</a></li>
+                            <li><a href="categories/mystery.html">Mystery</a></li>
+                            <li><a href="categories/action.html">Action</a></li>
+                            <li><a href="categories/comedy.html">Comedy</a></li>
+                            <li><a href="categories/romance.html">Romance</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="newspage.html">News</a></li>
+                    <li><a href="aboutUs.html">About</a></li>
+                </ul>
+            </nav>
+
+            <!-- Utility navigation -->
+            <nav class="nav-right">
+                <ul>
+                    <!-- Cart -->
+                    <li><a href="cartpage.html" class="cart-link">
+                        <span class="cart-count">0</span>
+                        <svg class="cart-icon" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z"/>
+                        </svg>
+                        </a>
+                    </li>
+                    <!-- Authentication link -->
+                    <li><a href="signup.html" class="account-link">Sign Up/Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============= MAIN CONTENT SECTION ============= -->
+    <main class="main-content">
+        <section class="profile-section">
+            <!-- Page heading -->
+            <h1 class="section-title">My Wishlist</h1>
+            
+            <!-- Two-column layout -->
+            <div class="profile-container">
+                <!-- SIDEBAR -->
+                <div class="profile-sidebar">
+                    <!-- Profile picture -->
+                    <div class="profile-avatar">
+                        <img id="profile-image" src="image/DefaultAvatar.jpg" alt="Profile Avatar">
+                    </div>
+                    <h2 id="profile-name">User Name</h2>
+                    <p id="profile-email">user@example.com</p>
+                    
+                    <!-- Account navigation menu  -->
+                    <div class="profile-nav">
+                        <a href="profile.html">Profile Information</a>
+                        <a href="order-history.html">Order History</a>
+                        <a href="wishlist.html" class="active">Wishlist</a>
+                        <a href="preference.html">Preferences</a>
+                    </div>
+                </div>
+                
+                <!-- MAIN CONTENT -->
+                <div class="profile-content">
+                    <div class="wishlist-container">
+                        <!-- Header -->
+                        <div class="wishlist-header">
+                            <h3>Your Wishlist <span id="wishlist-count">(0)</span></h3>
+                            <div class="wishlist-actions">
+                                <button id="add-all-to-cart" class="primary-btn">
+                                    <i class="fas fa-shopping-cart"></i> Add All to Cart
+                                </button>
+                                <button id="clear-wishlist" class="secondary-btn">
+                                    <i class="fas fa-trash"></i> Clear Wishlist
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Container for dynamic wishlist items -->
+                        <div id="wishlist-items" class="wishlist-items">
+                            <!-- Empty state messaging -->
+                            <div id="empty-wishlist" class="empty-wishlist">
+                                <i class="far fa-heart empty-icon"></i>
+                                <h3>Your wishlist is empty</h3>
+                                <p>Browse our collection and add your favorite comics to your wishlist!</p>
+                                <!-- Call to action -->
+                                <a href="shop.html" class="shop-btn">Browse Comics</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <script src="homeaccount.js"></script>
+    <script src="wishlist.js"></script>
+</body>
+</html>

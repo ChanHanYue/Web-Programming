@@ -1,0 +1,712 @@
+/* ===============================================
+   ORDER HISTORY PAGE STYLING
+   =============================================== */
+/* Color Variables */
+:root {
+    --primary: #e62429;
+    --primary-dark: #c41e24;
+    --primary-light: #ff4757;
+    --secondary: #202020;
+    --dark: #111111;
+    --light: #f8f9fa;
+    --gray: #6c757d;
+    --light-gray: #e9ecef;
+    --success: #52c41a;
+}
+
+/* ===============================================
+   EMPTY STATE
+   =============================================== */
+/* Container for the "no orders" message */
+   .no-orders {
+    text-align: center;
+    padding: 3rem 2rem;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    display: none;
+}
+
+/* Large icon for empty state */
+.no-orders-icon {
+    font-size: 3.5rem;
+    color: #ccc;
+    margin-bottom: 1rem;
+}
+
+/* Empty state heading */
+.no-orders h3 {
+    border: none;
+    margin-bottom: 0.5rem;
+    color: #666;
+}
+
+/* Empty state message text */
+.no-orders p {
+    color: #888;
+    margin-bottom: 1.5rem;
+}
+
+/* Shop now button */
+.btn-shop {
+    display: inline-block;
+    background-color: var(--primary);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+/* Hover effect for shop button  */
+.btn-shop:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* ===============================================
+   ORDER CARDS
+   =============================================== */
+
+/* Container for all orders */
+.orders-list {
+    width: 100%;
+}
+
+/* Individual order card */
+.order-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect for order cards */
+.order-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Card header with order metadata */
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f5f5f5;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+/* Order date display */
+.order-date {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Order number display */
+.order-number {
+    font-weight: 600;
+    color: var(--secondary);        /* Dark color for contrast */
+}
+
+/* Order status indicators */
+.order-status {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Status-specific color schemes */
+/* Processing status (amber/yellow) */
+.status-processing {
+    background-color: #fff8e6;
+    color: #f39c12;
+}
+
+/* Shipped status (blue) */
+.status-shipped {
+    background-color: #e6f7ff;
+    color: #1890ff;
+}
+
+/* Delivered status (green) */
+.status-delivered {
+    background-color: #f6ffed;
+    color: #52c41a;
+}
+
+/* Cancelled status (red) */
+.status-cancelled {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Order content area */
+.order-content {
+    padding: 1.5rem;
+}
+
+/* Horizontal scrolling container for order items */
+.order-items {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    padding-top: 0.4rem;
+}
+
+/* Individual order item thumbnail */
+.order-item {
+    width: 60px;
+    height: 80px;
+    flex-shrink: 0;
+    position: relative;
+}
+
+/* Order item image */
+.order-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Quantity badge on thumbnails */
+.item-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: var(--primary); /* Brand red background */
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+/* Order summary and actions footer */
+.order-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+/* Order total price display */
+.order-total {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--secondary);        /* Dark color */
+}
+
+/* "Total:" label text */
+.order-total .label {
+    font-weight: normal;
+    font-size: 0.9rem;
+    color: #666;
+    margin-right: 0.5rem;
+}
+
+/* Container for action buttons */
+.order-actions {
+    display: flex;
+    gap: 0.8rem;
+}
+
+/* Base styles for all action buttons */
+.order-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+}
+
+/* Track button (primary action) */
+.btn-track {
+    background-color: var(--primary);
+    color: white;
+}
+
+/* Hover effect for track button */
+.btn-track:hover {
+    background-color: var(--primary-dark); /* Darker red on hover */
+}
+
+/* Details button (secondary action) */
+.btn-details {
+    background-color: #f0f0f0;
+    color: var(--secondary);        /* Dark text */
+}
+
+/* Hover effect for details button */
+.btn-details:hover {
+    background-color: #e0e0e0;
+}
+
+/* Invoice button (tertiary action) */
+.btn-invoice {
+    background-color: #3a86ff;
+    color: white;
+}
+
+/* Hover effect for invoice button */
+.btn-invoice:hover {
+    background-color: #2667cc;
+}
+
+/* ===============================================
+   ORDER DETAILS MODAL
+   =============================================== */
+/* Modal overlay - Hidden by default, shown via JavaScript */
+.order-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Modal content container */
+.modal-content {
+    background-color: white;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    border-radius: 10px;
+    overflow: auto;
+    position: relative;
+    animation: modalFadeIn 0.3s;    /* Entrance animation */
+}
+
+/* Modal entrance animation */
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Close button for modal */
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.8rem;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+/* Hover effect for close button */
+.close-modal:hover {
+    color: var(--primary);          /* Brand red on hover */
+}
+
+.discount {
+    font-size: 16px;
+    background-color: white;
+}
+
+/* ===============================================
+   ORDER TRACKING MODAL
+   =============================================== */
+/* Tracking modal overlay - Hidden by default, shown via JavaScript */
+.tracking-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Tracking modal container */
+.tracking-container {
+    background-color: white;
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+    border-radius: 10px;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+    overflow: auto;
+    position: relative;
+}
+
+/* Circular close button for tracking modal */
+.tracking-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 20px;
+    cursor: pointer;
+    height: 30px;
+    width: 30px;
+    background-color: #f5f5f5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    z-index: 2;
+}
+
+/* Content container for tracking information */
+.tracking-content {
+    padding: 30px;
+}
+
+/* Header for tracking modal */
+.tracking-header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+/* Tracking modal title */
+.tracking-header h2 {
+    color: var(--secondary);        /* Dark text color */
+    margin: 0;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Icon in tracking heading */
+.tracking-header h2 i {
+    margin-right: 10px;
+    color: var(--primary);          /* Brand red color */
+}
+
+/* Decorative gradient line below heading */
+.tracking-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+    width: 50%;
+    height: 2px;
+    /* Gradient line fades out at both ends */
+    background: linear-gradient(to right, transparent, var(--primary), transparent);
+}
+
+/* Order number badge in tracking header */
+.order-number {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--gray);             /* Medium gray color */
+    background-color: #f5f5f5;
+    border-radius: 20px;
+    display: inline-block;
+    padding: 5px 15px;
+}
+
+/* ===============================================
+   TRACKING PROGRESS VISUALIZATION
+   =============================================== */
+
+/* Container for progress tracking elements */
+.tracking-progress {
+    margin: 30px 0;
+}
+
+/* Progress bar track */
+.progress-bar {
+    height: 6px;
+    background-color: #f0f0f0;
+    border-radius: 3px;
+    margin: 20px 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Progress bar fill */
+.progress-fill {
+    height: 100%;
+    /* Gradient background from brand red to lighter shade */
+    background: linear-gradient(to right, var(--primary), var(--primary-light));
+    border-radius: 3px;
+    width: 0;
+    transition: width 1s ease-out;
+}
+
+/* Container for step indicators */
+.progress-steps {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-top: 40px;
+}
+
+/* Individual step container */
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+    position: relative;
+    width: 16.666%;
+    padding: 0 15px;
+}
+
+/* Connector lines between steps */
+.step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 65% !important;
+    width: 100%;
+    height: 2px;
+    background-color: #f0f0f0;
+    z-index: 1;
+}
+
+/* Connector line for completed steps */
+.step.completed::after {
+    background-color: var(--success); /* Green for completed steps */
+}
+
+/* Step indicator circle */
+.step-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    color: var(--gray);             /* Gray icon color for pending */
+    font-size: 16px;
+}
+
+/* Icon for completed step */
+.step.completed .step-icon {
+    background-color: var(--success);
+    color: white;
+}
+
+/* Icon for active step */
+.step.active .step-icon {
+    background-color: var(--primary); /* Brand red for active */
+    color: white;
+    animation: pulse 2s infinite;   /* Pulsing animation */
+}
+
+/* Step label text */
+.step-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 5px;
+    color: var(--gray);             /* Gray for pending */
+}
+
+/* Text color for active or completed steps */
+.step.completed .step-label,
+.step.active .step-label {
+    color: var(--secondary);        /* Dark color for emphasis */
+}
+
+/* Date text below each step */
+.step-date {
+    font-size: 11px;
+    color: var(--gray);             /* Gray text color */
+    text-align: center;
+}
+
+/* ===============================================
+   TRACKING DETAILS SECTION
+   =============================================== */
+
+/* Two-column layout for tracking details */
+.tracking-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two equal columns */
+    gap: 20px;                      /* Space between columns */
+    margin: 30px 0;
+}
+
+/* Individual detail card */
+.detail-card {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #eee;
+}
+
+/* Heading for detail card */
+.detail-card h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--secondary);        /* Dark text color */
+    display: flex;
+    align-items: center;
+}
+
+/* Icon in detail card heading */
+.detail-card h3 i {
+    margin-right: 10px;
+    color: var(--primary);          /* Brand red color */
+}
+
+/* Shipping address formatting */
+.shipping-address {
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* Courier information section */
+.courier-info {
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+/* Container for courier logo */
+.courier-logo {
+    margin-right: 15px;
+}
+
+/* Courier logo image sizing */
+.courier-logo img {
+    max-width: 80px;
+    max-height: 30px;
+}
+
+/* Text details for courier informationn */
+.courier-text {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* ===============================================
+   ACTION BUTTONS & ANIMATIONS
+   =============================================== */
+
+/* Container for action buttons */
+.tracking-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Pulsing animation for active step */
+@keyframes pulse {
+    0% {
+        /* Start with small, semi-transparent shadow */
+        box-shadow: 0 0 0 0 rgba(230, 36, 41, 0.4);
+    }
+    70% {
+        /* Expand shadow and fade it out */
+        box-shadow: 0 0 0 10px rgba(230, 36, 41, 0);
+    }
+    100% {
+        /* Return to no shadow state */
+        box-shadow: 0 0 0 0 rgba(230, 36, 41, 0);
+    }
+}
+
+/* ===============================================
+   RESPONSIVE DESIGN
+   =============================================== */
+
+/* Medium-sized screens (tablets, smaller laptops) */
+@media (max-width: 1024px) {
+    .order-btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.7rem;
+    }
+    .order-actions {
+        gap: 0.5rem;
+    }
+}
+
+/* Small screens (phones in landscape, smaller tablets) */
+@media (max-width: 768px) {
+    .order-summary {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .order-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    .order-btn {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.75rem;
+    }
+}
+
+/* Very small screens (phones in portrait) */
+@media (max-width: 576px) {
+    .order-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .order-btn {
+        padding: 0.35rem 0.5rem;
+        font-size: 0.7rem;
+    }
+    @media (max-width: 400px) {
+        .order-btn span {
+            display: none;
+        }
+        .order-btn i {
+            margin-right: 0;
+        }
+    }
+}
+
+/* ===============================================
+   PRINT STYLES
+   =============================================== */
+/* Print-specific styles */
+@media print {
+    /* Hide UI elements unnecessary for printing */
+    .tracking-close, .tracking-actions {
+        display: none !important;
+    }
+    
+    /* Optimize container for printing */
+    .tracking-container {
+        box-shadow: none;
+        max-height: none;
+        height: auto;
+    }
+}

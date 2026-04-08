@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>MANGALAH - Your Cart</title>
+        <link rel="stylesheet" href="cartpage.css">
+        <link rel="stylesheet" href="login.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    </head>
+
+    <body>
+        <header>
+            <div class="header-container">
+                <div class="logo">MANGA<span>LAH</span></div>
+                <nav class="nav-center">
+                    <ul>
+                        <li><a href="homepage.html">Home</a></li>
+                        <li class="dropdown">
+                            <a href="shop.html">Comics</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="shop.html">All</a></li>
+                                <li><a href="categories/mystery.html">Mystery</a></li>
+                                <li><a href="categories/action.html">Action</a></li>
+                                <li><a href="categories/comedy.html">Comedy</a></li>
+                                <li><a href="categories/romance.html">Romance</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="newspage.html">News</a></li>
+                        <li><a href="aboutUs.html">About</a></li>
+                    </ul>
+                </nav>
+    
+                <nav class="nav-right">
+                    <ul>
+                        <li><a href="cartpage.html" class="cart-link">
+                            <span class="cart-count">0</span>
+                            <svg class="cart-icon" viewBox="0 0 24 24" width="24" height="24">
+                                <path fill="currentColor" d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z"/>
+                            </svg>
+                            </a>
+                        </li>
+                        <li><a href="signup.html" class="account-link">Sign Up/Login</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="empty-cart payment-confirmation-banner">
+            <div class="checkout-steps">
+                <div class="step completed">
+                    <div class="step-number">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="step-label">Cart</div>
+                </div>
+                <div class="step active">
+                    <div class="step-number">
+                        2
+                    </div>
+                    <div class="step-label">Payment</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Confirmation</div>
+                </div>
+            </div>
+        </section>
+        
+        <main class="main-content">
+            <!-- Empty Cart Message -->
+            <div class="empty-cart">
+                <div class="empty-cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h2>Your Cart is Empty</h2>
+                <p>Looks like you haven't added any manga to your cart yet. <br>Start browsing our collection to find your next adventure!</p>
+                <a href="homepage.html" class="btn-1">Shop Now !</a>
+            </div>
+            
+            <!-- Cart Content -->
+            <div class="cart-content">
+                <h1 class="page-title">Your Manga Cart (<span class="item-count">0</span>)</h1>
+                
+                <!-- Free Shipping Progress Bar -->
+                <div class="shipping-progress">
+                    <p>Add <strong>RM25</strong> more to get 30% discount!</p>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: 60%"></div>
+                    </div>
+                </div>
+                
+                <div class="cart-container">
+                    <div class="cart-items">
+                        <!-- Cart items will be rendered here by JavaScript -->
+                    </div>
+                    <div class="cart-summary">
+                        <h2 class="summary-title" style="margin-top: 0px;">Order Summary</h2>
+
+                        <div class="summary-item">
+                            <span>Subtotal</span>
+                            <span class="subtotal">RM0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Shipping</span>
+                            <span class="shipping">RM10.00</span>
+                        </div>
+                        <div class="summary-item discount-item" style="display:none;">
+                            <span>Discount [15%]</span>
+                            <span class="discount">-RM0.00</span>
+                        </div>
+                        <div class="summary-item total">
+                            <span>Total</span>
+                            <span class="total-price">RM0.00</span>
+                        </div>
+                        <div>
+                            <a href="payment.html" class="btn" id="checkoutBtn">Proceed to Checkout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <script>
+            
+            // --- CART HELPER FUNCTIONS ---
+            function getCart() {
+                return JSON.parse(localStorage.getItem('cart')) || [];
+            }
+            
+            function saveCart(cart) {
+                localStorage.setItem('cart', JSON.stringify(cart));
+            }
+            
+            function updateCartCount() {
+                const cart = getCart();
+                let totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                const cartCountElement = document.querySelector('.cart-count');
+                if (cartCountElement) {
+                    cartCountElement.textContent = totalItems;
+                }
+            }
+            
+            // --- QUANTITY FUNCTIONS ---
+            function updateQuantity(title, newQuantity) {
+                let cart = getCart();
+                let itemIndex = cart.findIndex(item => item.title === title);
+                
+                if (itemIndex !== -1) {
+                    if (newQuantity < 1) {
+                        showRemoveConfirmation(title);
+                        return;
+                    } else {
+                        cart[itemIndex].quantity = newQuantity;
+                    }
+                    saveCart(cart);
+                    renderCart();
+                    updateCartCount();
+                }
+            }
+            
+            function showRemoveConfirmation(title) {
+                const confirmDialog = document.createElement('div');
+                confirmDialog.className = 'confirm-dialog';
+                confirmDialog.innerHTML = `
+                    <div class="dialog-content">
+                        <i class="fas fa-exclamation-circle" style="font-size: 3rem; color: #e62429; margin-bottom: 1rem;"></i>
+                        <h3>Remove Item</h3>
+                        <p>Do you want to remove <strong> <br>"${title}"</strong><br>from your cart?</p>
+                        <div class="dialog-buttons">
+                            <button class="btn btn-cancel">Keep Item</button>
+                            <button class="btn btn-confirm">Remove</button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(confirmDialog);
+                
+                confirmDialog.querySelector('.btn-confirm').addEventListener('click', function() {
+                    let cart = getCart();
+                    cart = cart.filter(item => item.title !== title);
+                    saveCart(cart);
+                    renderCart();
+                    updateCartCount();
+                    document.body.removeChild(confirmDialog);
+                    
+                    // Show removal notification
+                    showToastNotification(`"${title}" removed from cart`);
+                });
+                
+                confirmDialog.querySelector('.btn-cancel').addEventListener('click', function() {
+                    document.body.removeChild(confirmDialog);
+                    const input = document.querySelector(`.quantity-input[data-title="${title}"]`);
+                    if (input) input.value = 1;
+                });
+            }
+            
+            // --- RENDER CART ---
+            function renderCart() {
+    const cart = getCart();
+    const cartContainer = document.querySelector('.cart-items');
+    const pageTitle = document.querySelector('.page-title');
+    const emptyCartDiv = document.querySelector('.empty-cart');
+    const cartContentDiv = document.querySelector('.cart-content');
+
+    if (!cart || cart.length === 0) {
+        if (cartContainer) cartContainer.style.display = 'none';
+        if (emptyCartDiv) emptyCartDiv.style.display = 'block';
+        if (cartContentDiv) cartContentDiv.style.display = 'none';
+        if (pageTitle) pageTitle.textContent = 'Your Shopping Cart (0 items)';
+        
+        updateCartSummary(0);
+        return;
+    } else {
+        if (cartContainer) cartContainer.style.display = 'block';
+        if (emptyCartDiv) emptyCartDiv.style.display = 'none';
+        if (cartContentDiv) cartContentDiv.style.display = 'block';
+    }
+
+    let html = `
+        <div class="cart-header">
+            <div>Product</div>
+            <div>Price</div>
+            <div>Quantity</div>
+            <div>Total</div>
+        </div>
+    `;
+
+    let totalItems = 0;
+    let subtotal = 0;  // Initialize subtotal here
+
+        // Calculate subtotal by looping through cart items
+        cart.forEach(item => {
+            totalItems += item.quantity;
+            subtotal += item.price * item.quantity; 
+                    
+                    html += `
+                        <div class="cart-item" data-title="${item.title}">
+                            <div class="item-info">
+                                <div class="item-img">
+                                    <img src="${item.image || '#'}" alt="${item.title}" style="width:80px; height:auto;">
+                                </div>
+                                <div class="item-details">
+                                    <h3>${item.title} 
+                                    </h3>
+                                    <button class="remove-btn" data-title="${item.title}">
+                                        <i class="fas fa-trash-alt"></i> Remove
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="item-price">RM${item.price.toFixed(2)}</div>
+                            <div class="item-quantity">
+                                <div class="quantity">
+                                    <button class="decrement" data-title="${item.title}">−</button>
+                                    <input type="number" value="${item.quantity}" min="1" class="quantity-input" style="font-family: 'ConcertOne', sans-serif;" data-title="${item.title}">
+                                    <button class="increment" data-title="${item.title}">+</button>
+                                </div>
+                            </div>
+                            <div class="item-total">RM${(item.price * item.quantity).toFixed(2)}</div>
+                        </div>
+                    `;
+                });
+
+                html += `
+    <div class="cart-actions">
+        <a href="homepage.html" class="continue-shopping">
+            <i class="fas fa-arrow-left"></i> Continue Shopping
+        </a>
+        <button class="btn btn-secondary" id="clearCartBtn" style="font-family: 'ConcertOne', sans-serif";>
+            <i class="fas fa-trash"></i> Clear Cart
+        </button>
+    </div>
+                `;
+
+                if (cartContainer) cartContainer.innerHTML = html;
+                if (pageTitle) pageTitle.textContent = `Your Manga Cart (${totalItems})`;
+
+                setupCartEventListeners();
+                updateCartSummary();
+                
+                // Update shipping progress
+                updateShippingProgress(subtotal);
+                
+            }
+            
+            function updateShippingProgress(subtotal) {
+    const discountThreshold = 200;
+    const progress = Math.min((subtotal / discountThreshold) * 100, 100);
+    const progressText = document.querySelector('.shipping-progress p');
+    const progressBar = document.querySelector('.progress-bar');
+
+    // document.querySelector('.progress-bar').style.width = `${progress}%`;
+
+    if (progressText && progressBar) {
+        progressBar.style.width = `${progress}%`;
+    
+    // const remaining = discountThreshold - subtotal;
+    if (subtotal >= discountThreshold) {
+            progressText.innerHTML = `<strong>Congratulations!</strong> You've unlocked 15% discount! (Shipping are not included)`;
+            progressText.style.color = '#52c41a';
+            progressBar.style.backgroundColor = '#52c41a';
+        } else {
+            const remaining = discountThreshold - subtotal;
+            progressText.innerHTML = `Add <strong>RM${remaining.toFixed(2)}</strong> more to get 15% discount!`;
+            progressText.style.color = '#e62429';
+            progressBar.style.backgroundColor = '#e62429';
+        }
+    }
+}    
+
+    // --- SETUP EVENT LISTENERS ---
+            function setupCartEventListeners() {
+    // Decrement quantity
+    document.querySelectorAll('.decrement').forEach(button => {
+        button.addEventListener('click', function() {
+            const title = this.getAttribute('data-title');
+            const input = this.nextElementSibling;
+            let currentValue = parseInt(input.value) || 1;
+            updateQuantity(title, currentValue - 1);
+        });
+    });
+
+    // Increment quantity
+    document.querySelectorAll('.increment').forEach(button => {
+        button.addEventListener('click', function() {
+            const title = this.getAttribute('data-title');
+            const input = this.previousElementSibling;
+            let currentValue = parseInt(input.value) || 1;
+            updateQuantity(title, currentValue + 1);
+        });
+    });
+            
+                // Direct input change
+                document.querySelectorAll('.quantity-input').forEach(input => {
+                    input.addEventListener('change', function() {
+                        const title = this.getAttribute('data-title');
+                        let newQuantity = parseInt(this.value) || 1;
+                        if (newQuantity < 1) newQuantity = 1;
+                        this.value = newQuantity;
+                        updateQuantity(title, newQuantity);
+                    });
+                });
+            
+                // Remove buttons
+                document.querySelectorAll('.remove-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const title = this.getAttribute('data-title');
+                        showRemoveConfirmation(title);
+                    });
+                });
+                
+                // Clear cart button
+                const clearCartBtn = document.getElementById('clearCartBtn');
+                if (clearCartBtn) {
+                    clearCartBtn.addEventListener('click', function() {
+                        const confirmDialog = document.createElement('div');
+                        confirmDialog.className = 'confirm-dialog';
+                        confirmDialog.innerHTML = `
+                            <div class="dialog-content">
+                                <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #faad14; margin-bottom: 1rem;"></i>
+                                <h3>Clear Your Cart?</h3>
+                                <p>This will remove all items from your cart. <br> Are you sure?</p>
+                                <div class="dialog-buttons">
+                                    <button class="btn btn-cancel">Cancel</button>
+                                    <button class="btn btn-confirm">Clear Cart</button>
+                                </div>
+                            </div>
+                        `;
+                        
+                        document.body.appendChild(confirmDialog);
+                        
+                        confirmDialog.querySelector('.btn-confirm').addEventListener('click', function() {
+                            saveCart([]);
+                            renderCart();
+                            updateCartCount();
+                            document.body.removeChild(confirmDialog);
+                            showToastNotification('Your cart has been cleared');
+                        });
+                        
+                        confirmDialog.querySelector('.btn-cancel').addEventListener('click', function() {
+                            document.body.removeChild(confirmDialog);
+                        });
+                    });
+                }
+            }
+            // When payment is confirmed
+    function confirmPayment() {
+    const paymentStep = document.querySelector('.step.active');
+    const confirmationStep = document.querySelector('.step:not(.completed):not(.active)');
+    
+    // Add completed class to payment step
+    paymentStep.classList.add('completed');
+    paymentStep.classList.remove('active');
+    
+    // Add confirmed class to confirmation step
+    confirmationStep.classList.add('confirmed');
+    
+    // Make the connector line between payment and confirmation green
+    paymentStep.querySelector('.step-number').innerHTML = '<i class="fas fa-check"></i>';
+    
+    // This will make the line between payment and confirmation turn green
+    paymentStep.classList.add('completed');
+    }
+
+            // --- UPDATE ORDER SUMMARY ---
+            function updateCartSummary() {
+    const cart = getCart();
+    
+    // Calculate product subtotal
+    let cartTotal = 0;
+    cart.forEach(item => {
+        cartTotal += item.price * item.quantity;
+    });
+    
+    const shipping = cartTotal > 0 ? 10.00 : 0;
+    const orderTotal = cartTotal + shipping; // Total before discount
+    
+    // Apply 10% discount to entire order (products + shipping) if over RM200
+    const discount = orderTotal >= 200 ? orderTotal * 0.15 : 0;
+    const finalTotal = orderTotal - discount;
+
+    // Update UI elements smoothly
+    const subtotalElem = document.querySelector('.subtotal');
+    const shippingElem = document.querySelector('.shipping');
+    const discountWrapperElem = document.querySelector('.discount-item');
+    const discountElem = document.querySelector('.discount');
+    const totalElem = document.querySelector('.total-price');
+
+    // Apply changes with transitions
+    if (subtotalElem) {
+        subtotalElem.style.transition = 'none';
+        subtotalElem.textContent = `RM${cartTotal.toFixed(2)}`;
+        void subtotalElem.offsetWidth;
+        subtotalElem.style.transition = 'all 0.3s ease';
+    }
+
+    if (shippingElem) {
+        shippingElem.style.transition = 'none';
+        shippingElem.textContent = `RM${shipping.toFixed(2)}`;
+        void shippingElem.offsetWidth;
+        shippingElem.style.transition = 'all 0.3s ease';
+    }
+
+    if (discountWrapperElem && discountElem) {
+        if (discount > 0) {
+            discountWrapperElem.style.display = 'flex';
+            discountElem.style.transition = 'none';
+            discountElem.textContent = `-RM${discount.toFixed(2)}`;
+            void discountElem.offsetWidth;
+            discountElem.style.transition = 'all 0.3s ease';
+        } else {
+            discountWrapperElem.style.display = 'none';
+        }
+    }
+
+    // Update final total
+    if (totalElem) {
+        totalElem.style.transition = 'none';
+        totalElem.textContent = `RM${finalTotal.toFixed(2)}`;
+        void totalElem.offsetWidth;
+        totalElem.style.transition = 'all 0.3s ease';
+    }
+
+    updateShippingProgress(cartTotal);
+}
+
+
+
+// This will directly update the subtotal after page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Immediately set initial values to prevent flash
+    const cart = getCart();
+    let initialTotal = 0;
+    cart.forEach(item => {
+        initialTotal += item.price * item.quantity;
+    });
+
+    const progressText = document.querySelector('.shipping-progress p');
+    const progressBar = document.querySelector('.progress-bar');
+    const discountThreshold = 200;
+
+    if (progressText && progressBar) {
+    const progress = Math.min((initialTotal / discountThreshold) * 100, 100);
+    progressBar.style.width = `${progress}%`;
+    
+    if (initialTotal >= discountThreshold) {
+        progressText.style.color = '#52c41a';
+        progressBar.style.backgroundColor = '#52c41a';
+        progressText.innerHTML = `<strong>Congratulations!</strong> You've unlocked 15% discount!<br>(Shipping fee still applies)`;
+    } else {
+        const remaining = discountThreshold - initialTotal;
+        progressText.innerHTML =
+         `Add <strong>RM${remaining.toFixed(2)}</strong> more to get 15% discount!`;
+         progressText.style.color = '#e62429';
+         progressBar.style.backgroundColor = '#e62429';
+    }
+}
+
+    // Set initial values before rendering
+    if (document.querySelector('.subtotal')) {
+        document.querySelector('.subtotal').textContent = `RM${initialTotal.toFixed(2)}`;
+    }
+    if (document.querySelector('.shipping')) {
+        document.querySelector('.shipping').textContent = `RM${initialTotal > 0 ? '10.00' : '0.00'}`;
+    }
+    if (document.querySelector('.total-price')) {
+        document.querySelector('.total-price').textContent = `RM${(initialTotal + (initialTotal > 0 ? 10 : 0)).toFixed(2)}`;
+    }
+    
+    // Then render everything
+    renderCart();
+    updateCartCount();
+    
+    // Add smooth animations
+    setTimeout(() => {
+
+        setTimeout(() => {
+        document.body.classList.add('loaded');
+    }, 50);
+    
+        document.querySelectorAll('.cart-item').forEach((item, index) => {
+            setTimeout(() => {
+                item.style.opacity = '1';
+                item.style.transform = 'translateY(0)';
+            }, index * 100);
+        });
+    }, 300);
+});
+
+// Check if the empty cart message exists
+const isEmpty = document.body.textContent.includes("Your Cart is Empty");
+if (isEmpty) {
+  document.querySelector(".payment-confirmation-banner").remove(); // OR .style.display = "none"
+}
+        </script>
+        <script src="homeaccount.js"></script>
+    </body>
+</html>

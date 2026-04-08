@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping</title>
+    <link rel="stylesheet" href="faqShipping.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @media (max-width: 768px) {
+            body {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">MANGA<span>LAH</span></div>
+            <nav class="nav-center">
+                <ul>
+                    <li><a href="homepage.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="shop.html">Comics</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="shop.html">All</a></li>
+                            <li><a href="categories/mystery.html">Mystery</a></li>
+                            <li><a href="categories/action.html">Action</a></li>
+                            <li><a href="categories/comedy.html">Comedy</a></li>
+                            <li><a href="categories/romance.html">Romance</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="newspage.html">News</a></li>
+                    <li><a href="aboutUs.html">About</a></li>
+                </ul>
+            </nav>
+
+            <nav class="nav-right">
+                <ul>
+                    <li><a href="cartpage.html" class="cart-link">
+                        <span class="cart-count">0</span>
+                        <svg class="cart-icon" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z"/>
+                        </svg>
+                        </a>
+                    </li>
+                    <li><a href="signup.html" class="account-link">Sign Up/Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    <div class="search-bar">
+        <input type="text" id="faqSearch" placeholder="Search...">
+        <button id="searchButton">Search</button>
+    </div>
+
+    <div id="searchResults"></div>
+
+    <h1 class="page-title">
+        <a href="faq.html" class="help-section-link">
+            <span class="back-icon">
+               <i class="fas fa-chevron-left"></i>
+            </span>
+            <span class="title-text">&#128667 Shipping Help Section</span>
+        </a>
+    </h1>
+
+    <h3 style="text-align: center;">Frequently Asked Questions</h3>
+    <div class="faq-container" id="help-section" >
+        <div class="faq-section">
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    <span>What are the shipping costs?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <div class="shipping-rates">
+                        <h4>Standard Shipping Rates:</h4>
+                        <ul>
+                            <li>Domestic Orders:
+                                <ul>
+                                    <li>Order shipping will be default as RM10</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    <span>How long will my delivery take?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <div class="delivery-times">
+                        <h4>Estimated Delivery Times:</h4>
+                        <ul>
+                            <li>Domestic (Malaysia):
+                                <ul>
+                                    <li>Standard: 2-4 business days</li>
+                                </ul>
+                            </li>
+                            <li>International:
+                                <ul>
+                                    <li>Southeast Asia: 5-7 business days</li>
+                                    <li>Other Regions: 7-14 business days</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    <span>How do I track my order?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>You can track your order by:</p>
+                    <ul>
+                        <li>Logging in and checking your order status on the <a href="faqaccount.html">My Account</a> page</li>
+                        <li>Reviewing your order details in your order history</li>
+                        <li>Contacting our support team via the <a href="mangalahSupport.html">Support Center</a> if you need further assistance</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    <span>What happens if my package is lost or damaged?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>All our shipments are insured. If your package is lost or damaged:</p>
+                    <ul>
+                        <li>Contact our support team within 48 hours of delivery</li>
+                        <li>Provide order number and photos of damaged items (if applicable)</li>
+                        <li>We'll process a replacement or refund within 1-2 business days</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    <span>Can I change my shipping address after placing an order?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Address changes are possible if your order has not been processed yet:</p>
+                    <ul>
+                        <li>Request the change within 2 hours of placing your order</li>
+                        <li>Contact our customer service immediately with your order number</li>
+                        <li>Once your order is processed or shipped, the address cannot be changed</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    <span>What shipping options are available?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <ul>
+                        <li>Standard Shipping (Pos Laju): Most economical, full tracking provided</li>
+                        <li>Express Shipping (DHL/FedEx): Fastest delivery, real-time tracking, signature required</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    <span>Can I change my shipping address after ordering?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Address changes are possible with these conditions:</p>
+                    <ul>
+                       <li>Request must be made within 2 hours of placing order</li>
+                       <li>Order must not yet be processed</li>
+                       <li>New address must be in same country as original</li>
+                       <li>Contact customer service immediately for address changes</li>
+                    </ul>
+                    <p>Note: Once order is processed, address cannot be changed</p>
+                </div>
+            </div>
+            
+           
+            
+                    
+
+        </div>
+    </div>
+
+    <!-- Replace your existing script tags with this one -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Set up event listeners for search
+        const faqSearch = document.getElementById("faqSearch");
+        const searchButton = document.getElementById("searchButton");
+        const searchResults = document.getElementById("searchResults");
+    
+        // Style the search results container
+        if (searchResults) {
+            searchResults.style.maxWidth = "800px";
+            searchResults.style.margin = "20px auto";
+            searchResults.style.padding = "0 20px";
+        }
+    
+        if (faqSearch) {
+            faqSearch.addEventListener("keydown", function(event) {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    triggerSearch();
+                }
+            });
+        }
+    
+        if (searchButton) {
+            searchButton.addEventListener("click", triggerSearch);
+        }
+    
+        // Initialize FAQ toggle functionality
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const icon = this.querySelector('.fa-plus');
+    
+                // Close other open questions
+                faqQuestions.forEach(q => {
+                    if (q !== this && q.classList.contains('active')) {
+                        q.classList.remove('active');
+                        q.nextElementSibling.style.maxHeight = null;
+                        q.querySelector('.fa-plus').style.transform = 'rotate(0deg)';
+                    }
+                });
+    
+                // Toggle current question
+                this.classList.toggle('active');
+                if (this.classList.contains('active')) {
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                    icon.style.transform = 'rotate(45deg)';
+                } else {
+                    answer.style.maxHeight = null;
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+    });
+    
+    function triggerSearch() {
+        const query = document.getElementById("faqSearch").value.trim().toLowerCase();
+        const searchResults = document.getElementById("searchResults"); 
+    
+        if (!query) {
+            alert("Please enter a search term.");
+            return;
+        }
+    
+        // Get all sections that can be searched
+        const div= Array.from(document.querySelectorAll(".faq-section, .faq-item, .faq-question, .faq-answer,.faq-container"));
+        console.log("Sections Found:", div.length, div);
+        // Extract topics from sections 
+        const topics = div.flatMap(div => {
+            const id = div.id || "";
+            const title = div.querySelector("h2, h3, .faq-question")?.textContent || "";
+            const snippet = div.textContent.trim().replace(/\s+/g, " ").slice(0, 200);
+            return title ? { title, snippet, id } : null;
+        }).filter(Boolean);
+
+        console.log("Topics Extracted:", topics);
+    
+        // Filter results based on query
+        const results = topics
+           .filter(topic =>
+              topic.title.toLowerCase().includes(query) ||
+              topic.snippet.toLowerCase().includes(query)
+            )
+
+            .filter((topic, index, self) =>
+                index === self.findIndex(t => 
+                    t.title === topic.title && t.snippet === topic.snippet
+                )
+            );
+
+        console.log("Results:", results);
+    
+        // Display results
+        displayResults(results, query);
+    
+        // Scroll to first result if available
+        if (results.length > 0) {
+            scrollToSection(results[0].id);
+        }
+    }
+    
+    function displayResults(results, query) {
+        const resultsContainer = document.getElementById("searchResults");
+        if (!resultsContainer) return;
+    
+        resultsContainer.innerHTML = "";
+    
+        if (results.length === 0) {
+            resultsContainer.innerHTML = `
+                <div class="search-message">
+                    <p>No results found for "<strong>${query}</strong>"</p>
+                    <small>Try different keywords or browse all FAQs below</small>
+                </div>`;
+            return;
+        }
+    
+        // Create result items
+        results.forEach(result => {
+            const highlightedTitle = highlightText(result.title, query);
+            const highlightedSnippet = highlightText(result.snippet, query);
+    
+            const resultItem = document.createElement("div");
+            resultItem.classList.add("result-item");
+            resultItem.innerHTML = `
+                <h3>${highlightedTitle}</h3>
+                <p>${highlightedSnippet}...</p>
+                <button class="view-result-btn">View Details</button>
+            `;
+    
+            // Add click event to scroll to section
+            resultItem.addEventListener("click", () => {
+                scrollToSection(result.id);
+            });
+    
+            resultsContainer.appendChild(resultItem);
+        });
+    }
+    
+    function highlightText(text, query) {
+        return text.replace(
+            new RegExp(query, "gi"),
+            match => `<mark>${match}</mark>`
+        );
+    }
+    
+    function scrollToSection(id) {
+        if (!id) return;
+    
+        const div = document.getElementById(id);
+        if (div) {
+            div.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+    
+            // Add temporary highlight effect
+            div.style.transition = "background-color 2.0s ease";
+            div.style.backgroundColor = "#fff9c4";
+    
+            // Remove highlight after 1.5 seconds
+            setTimeout(() => {
+                div.style.backgroundColor = "";
+            }, 1500);
+        }
+    }
+</script>
+<script src="homeaccount.js"></script>
+</body>
+</html>

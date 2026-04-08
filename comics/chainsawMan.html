@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chainsaw Man | MANGALAH</title>
+    <link rel="stylesheet" href="../product.css">
+    <link rel="stylesheet" href="../login.css">
+    <link rel="stylesheet" href="../wishlist.css">
+    <link rel="stylesheet" href="../shop.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">MANGA<span>LAH</span></div>
+            <nav class="nav-center">
+                <ul>
+                    <li><a href="../homepage.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="../shop.html">Comics</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../shop.html">All</a></li>
+                            <li><a href="../categories/mystery.html">Mystery</a></li>
+                            <li><a href="../categories/action.html">Action</a></li>
+                            <li><a href="../categories/comedy.html">Comedy</a></li>
+                            <li><a href="../categories/romance.html">Romance</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../newspage.html">News</a></li>
+                    <li><a href="../aboutUs.html">About</a></li>
+                </ul>
+            </nav>
+
+            <nav class="nav-right">
+                <ul>
+                    <li><a href="../cartpage.html" class="cart-link">
+                        <span class="cart-count">0</span>
+                        <svg class="cart-icon" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z"/>
+                        </svg>
+                        </a>
+                    </li>
+                    <li><a href="../signup.html" class="account-link">Sign Up/Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../homepage.html">Home</a> &gt;
+            <a href="../shop.html">Comics</a> &gt;
+            <a href="../categories/action.html">Action</a> &gt;
+            <span>Chainsaw Man</span>
+        </div>
+    </div>
+
+    <!-- Product Section -->
+    <section class="product-section">
+        <div class="container">
+            <!-- Product Layout -->
+            <div class="product-layout">
+                <!-- Left Side - Product Images -->
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="main-product-image" src="../image/chainsaw_man/vol1.jpg" alt="Chainsaw Man Volume 1">
+                    </div>
+                    <div class="image-thumbnails">
+                        <div class="thumbnail active" data-volume="1">
+                            <img src="../image/chainsaw_man/vol1.jpg" alt="Volume 1" onclick="changeVolume(1)">
+                        </div>
+                        <div class="thumbnail" data-volume="2">
+                            <img src="../image/chainsaw_man/vol2.jpg" alt="Volume 2" onclick="changeVolume(2)">
+                        </div>
+                        <div class="thumbnail" data-volume="3">
+                            <img src="../image/chainsaw_man/vol3.jpg" alt="Volume 3" onclick="changeVolume(3)">
+                        </div>
+                        <div class="thumbnail" data-volume="4">
+                            <img src="../image/chainsaw_man/vol4.jpg" alt="Volume 4" onclick="changeVolume(4)">
+                        </div>
+                        <div class="thumbnail" data-volume="5">
+                            <img src="../image/chainsaw_man/vol5.jpg" alt="Volume 5" onclick="changeVolume(5)">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Product Details -->
+                <div class="product-details">
+                    <div class="product-title-container">
+                        <h1 class="product-title">Chainsaw Man <span id="volume-number">Vol. 1</span></h1>
+                        <div class="product-categories">
+                            <span class="tag-action">Action</span>
+                        </div>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="stars">★★★★⯪</div>
+                        <span>(10 reviews)</span>
+                    </div>
+
+
+                    <div class="product-price">
+                        <span class="current-price" id="current-price">RM45</span>
+                        <span class="original-price" id="original-price">RM50</span>
+                        <span class="discount">10% OFF</span>
+                    </div>
+
+                    <div class="volume-selection">
+                        <h3>Select Volume:</h3>
+                        <div class="volume-options">
+                            <select id="volume-selector" onchange="changeVolume(this.value)">
+                                <option value="1">Volume 1</option>
+                                <option value="2">Volume 2</option>
+                                <option value="3">Volume 3</option>
+                                <option value="4">Volume 4</option>
+                                <option value="5">Volume 5</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button onclick="decreaseQuantity()">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10">
+                            <button onclick="increaseQuantity()">+</button>
+                        </div>
+                        
+                        <button class="add-to-cart-btn">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                        
+                        <button class="wishlist-btn">Add to Wishlist</button>
+                    
+                    </div>
+
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <span class="label">Author:</span>
+                            <span class="value">Tatsuki Fujimoto</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Publisher:</span>
+                            <span class="value">Viz Media LLC</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Language:</span>
+                            <span class="value">English</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">ISBN:</span>
+                            <span class="value" id="isbn">9781974709939</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Release Date:</span>
+                            <span class="value" id="release-date">October 6, 2020</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Description -->
+            <div class="product-description">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="openTab(event, 'description')">Description</button>
+                    <button class="tab-btn" onclick="openTab(event, 'details')">Details</button>
+                    <button class="tab-btn" onclick="openTab(event, 'reviews')">Reviews (10)</button>
+                </div>
+
+                <div id="description" class="tab-content active">
+                    <h3>About Chainsaw Man</h3>
+                    <p>Denji's a poor young man who'll do anything for money, even hunting down devils with his pet devil Pochita. He's a simple man with simple dreams, drowning under a mountain of debt. But his sad life gets turned upside down one day when he's betrayed and killed. Now Denji's back from the dead, with a devil's heart in his chest, and transformed into Chainsaw Man! But he's not the only bizarre devil hunter out there...</p>
+                    
+                    <p id="volume-description">
+                        <strong>Volume 1:</strong> Denji was a small-time devil hunter just trying to survive in a harsh world. After being killed on a job, he is revived by his pet devil Pochita and becomes something new and dangerous—Chainsaw Man! Denji's new abilities attract the attention of the Public Safety Bureau, who hires him to fight devils in exchange for a roof over his head. Now, his next assignment is to take care of a devil that is terrorizing the country...
+                    </p>
+                </div>
+
+                <div id="details" class="tab-content">
+                    <h3>Product Details</h3>
+                    <table class="details-table">
+                        <tr>
+                            <th>Series</th>
+                            <td>Chainsaw Man</td>
+                        </tr>
+                        <tr>
+                            <th>Format</th>
+                            <td>Paperback</td>
+                        </tr>
+                        <tr>
+                            <th>Pages</th>
+                            <td id="page-count">192</td>
+                        </tr>
+                        <tr>
+                            <th>Dimensions</th>
+                            <td>5 x 7.5 inches</td>
+                        </tr>
+                        <tr>
+                            <th>Age Rating</th>
+                            <td>16+</td>
+                        </tr>
+                        <tr>
+                            <th>Genre</th>
+                            <td>Action</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div id="reviews" class="tab-content">
+                <h3>Customer Reviews</h3>
+                <div class="review-stats">
+                    <div class="average-rating">
+                        <span class="rating-number">4.9</span>
+                        <div class="stars">★★★★⯪</div>
+                        <span>Based on 10 reviews</span>
+                    </div>
+                    <div class="rating-breakdown">
+                        <div class="rating-bar">
+                            <span>5 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 90%"></div>
+                            </div>
+                            <span style="display: none;">90%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>4 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 10%"></div>
+                            </div>
+                            <span style="display: none;">10%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>3 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                            <span style="display: none;">0%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>2 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                            <span style="display: none;">0%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>1 Star</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                            <span style="display: none;">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews -->
+                <div class="user-reviews">
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Hiroshi K.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">May 7, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">Chainsaw Man redefines what manga can be. Tatsuki Fujimoto's art style perfectly captures the chaotic and brutal world he's created. The first volume sets up an incredible premise that hooks you immediately. The character designs are unique and the action sequences are some of the best I've seen. A must-read for any manga fan!</p>
+                    </div>
+
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Emily W.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">May 5, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">I was blown away by this first volume! Denji is such a compelling protagonist with a simple yet heartbreaking motivation. The concept of Devil Hunters is fascinating and the way Pochita's power works is both gruesome and incredibly cool. The artwork perfectly balances detailed action with more stylized emotional moments.</p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Michael T.</h4>
+                                <div class="stars">★★★★☆</div>
+                                <span class="review-date">May 3, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">Chainsaw Man is almost perfect! The story is incredibly unique and the art style really sets it apart from other manga. Denji's character is surprisingly deep, and I love how his simple goals make him relatable despite the absurd situation. My only small critique is that some of the supporting characters need more development, but I'm sure that will come in future volumes. Still a fantastic read that I highly recommend!</p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Rika S.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 29, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">From the very first page, this manga grabs you and doesn't let go! The concept is wildly original and the execution is flawless. The art style perfectly complements the dark and gritty world. Denji's backstory is heartbreaking, and his transformation into Chainsaw Man is both terrifying and awesome. The balance between humor, horror, and heart is masterfully done. This is quickly becoming my favorite manga series!</p>
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Alice.T</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 23, 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Sarah J.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 20, 2025</span>
+                            </div>
+                        </div> 
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Olivia R.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 20, 2025</span>
+                            </div>
+                        </div> 
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Chloe H.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 18, 2025</span>
+                            </div>
+                        </div> 
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Dylan T.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 15, 2025</span>
+                            </div>
+                        </div> 
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Danny H.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 15, 2025</span>
+                            </div>
+                        </div> 
+                    </div>
+                </div>
+            </div>
+            
+
+            <!-- Related Products -->
+            <div class="related-products">
+                <h2>You May Also Like</h2>
+                <div class="comics-grid" id="comics-container">
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="jujutsu_kaisen.html">
+                            <img src="../image/jujutsu_kaisen/vol1.jpg" alt="Jujutsu Kaisen">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="jujutsu_kaisen.html">Jujutsu Kaisen</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM50</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★⯪</div>
+                            <span class="rating">4.8</span>
+                        </div>
+                        <a href="jujutsu_kaisen.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="demon_slayer.html">
+                            <img src="../image/demon_slayer/vol1.jpg" alt="Demon Slayer">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="demon_slayer.html">Demon Slayer</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM50</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="rating">5.0</span>
+                        </div>
+                        <a href="demon_slayer.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="dandadan.html">
+                            <img src="../image/dandadan/vol1.jpg" alt="Dandadan">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="dandadan.html">Dandadan</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-comedy">Comedy</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM50</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★⯪</div>
+                            <span class="rating">4.9</span>
+                        </div>
+                        <a href="dandadan.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="solo.html">
+                            <img src="../image/solo/vol1.jpg" alt="Solo Leveling">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="solo.html">Solo Leveling</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM55</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★⯪</div>
+                            <span class="rating">4.8</span>
+                        </div>
+                        <a href="solo.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>         
+
+    <script>
+    // Product data for different volumes
+// Product data for different volumes of Chainsaw Man
+const volumeData = [
+    {
+        id: 1,
+        title: "Chainsaw Man Vol. 1",
+        price: 45,
+        originalPrice: 50,
+        image: "../image/chainsaw_man/vol1.jpg",
+        isbn: "9781974709939", 
+        releaseDate: "October 6, 2020",
+        pageCount: 192,
+        description: "<strong>Volume 1:</strong> Denji was a small-time devil hunter just trying to survive in a harsh world. After being killed on a job, he is revived by his pet devil Pochita and becomes something new and dangerous—Chainsaw Man! Denji's new abilities attract the attention of the Public Safety Bureau, who hires him to fight devils in exchange for a roof over his head. Now, his next assignment is to take care of a devil that is terrorizing the country..."
+    },
+    {
+        id: 2,
+        title: "Chainsaw Man Vol. 2",
+        price: 45,
+        originalPrice: 50,
+        image: "../image/chainsaw_man/vol2.jpg",
+        isbn: "9781974709946",
+        releaseDate: "December 1, 2020",
+        pageCount: 192,
+        description: "<strong>Volume 2:</strong> In order to achieve the greatest goal in human history—to touch a boob—Denji will risk everything in a fight against the dangerous Bat Devil. But will getting what he wants actually make him happy...? Later, as Denji starts working as a devil hunter, he also meets a special girl..."
+    },
+    {
+        id: 3,
+        title: "Chainsaw Man Vol. 3",
+        price: 45,
+        originalPrice: 50,
+        image: "../image/chainsaw_man/vol3.jpg",
+        isbn: "9781974717253",
+        releaseDate: "February 2, 2021",
+        pageCount: 192,
+        description: "<strong>Volume 3:</strong> The Bat Devil leaves Denji in pieces... literally. But a new devil swoops in to save him, and she might be the sweetest thing Denji's ever seen. But Power's not just pretty—she's a Blood Fiend, which puts her somewhere between human and devil, and she's got the attitude to match!"
+    },
+    {
+        id: 4,
+        title: "Chainsaw Man Vol. 4",
+        price: 45,
+        originalPrice: 50,
+        image: "../image/chainsaw_man/vol4.jpg",
+        isbn: "9781974717260",
+        releaseDate: "April 6, 2021",
+        pageCount: 192,
+        description: "<strong>Volume 4:</strong> Broke young devil hunter Denji has saved the world from the terrifying Gun Devil. But there's not much time to celebrate, as more devils begin rearing their heads. When a devil that looks like a giant toxic fish appears, Denji and his senior colleague Aki are dispatched to handle the situation. But this devil is no ordinary foe—it's a primordial force that represents the fear of 'eternity'!"
+    },
+    {
+        id: 5,
+        title: "Chainsaw Man Vol. 5",
+        price: 45,
+        originalPrice: 50,
+        image: "../image/chainsaw_man/vol5.jpg", // Changed to vol5.jpg
+        isbn: "9781974717277",
+        releaseDate: "June 1, 2021",
+        pageCount: 192,
+        description: "<strong>Volume 5:</strong> As Denji and Aki begin to work together, they face a devil that taps into people's deepest fears. Things get even more complicated when a fellow devil hunter is murdered and suspicions fall on Denji himself! Meanwhile, the mysterious Santa Claus makes a sinister move as the stakes become deadlier than ever."
+    }
+];
+
+// Function to change the displayed volume
+function changeVolume(volumeId) {
+    // Convert to number if it's a string
+    volumeId = parseInt(volumeId);
+    
+    // Get the volume data
+    const volume = volumeData[volumeId - 1];
+    
+    // Update the UI with new volume info
+    document.getElementById('main-product-image').src = volume.image;
+    document.getElementById('volume-number').textContent = `Vol. ${volume.id}`;
+    document.getElementById('current-price').textContent = `RM${volume.price}`; // Changed to RM format
+    document.getElementById('original-price').textContent = `RM${volume.originalPrice}`; // Changed to RM format
+    document.getElementById('volume-description').innerHTML = volume.description;
+    document.getElementById('isbn').textContent = volume.isbn;
+    document.getElementById('release-date').textContent = volume.releaseDate;
+    document.getElementById('page-count').textContent = volume.pageCount;
+    
+    // Update the volume selector dropdown
+    document.getElementById('volume-selector').value = volumeId;
+    
+    // Update the active thumbnail
+    const thumbnails = document.querySelectorAll('.thumbnail');
+    thumbnails.forEach(thumb => {
+        thumb.classList.remove('active');
+        if (parseInt(thumb.getAttribute('data-volume')) === volumeId) {
+            thumb.classList.add('active');
+        }
+    });
+}
+
+// Function to increase quantity
+function increaseQuantity() {
+    const quantityInput = document.getElementById('quantity');
+    let quantity = parseInt(quantityInput.value);
+    if (quantity < 10) {
+        quantityInput.value = quantity + 1;
+    }
+}
+
+// Function to decrease quantity
+function decreaseQuantity() {
+    const quantityInput = document.getElementById('quantity');
+    let quantity = parseInt(quantityInput.value);
+    if (quantity > 1) {
+        quantityInput.value = quantity - 1;
+    }
+}
+
+// Function to handle tab switching
+function openTab(evt, tabName) {
+    // Hide all tab content
+    const tabContents = document.getElementsByClassName('tab-content');
+    for (let i = 0; i < tabContents.length; i++) {
+        tabContents[i].classList.remove('active');
+    }
+
+    // Remove 'active' class from all tab buttons
+    const tabButtons = document.getElementsByClassName('tab-btn');
+    for (let i = 0; i < tabButtons.length; i++) {
+        tabButtons[i].classList.remove('active');
+    }
+
+    // Show the selected tab content and mark button as active
+    document.getElementById(tabName).classList.add('active');
+    evt.currentTarget.classList.add('active');
+}
+
+// --- CART HELPER FUNCTIONS ---
+function getCart() {
+    return JSON.parse(localStorage.getItem('cart')) || [];
+}
+
+function saveCart(cart) {
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+function updateCartCount() {
+    const cart = getCart();
+    let totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.querySelector('.cart-count').textContent = totalItems;
+}
+
+// Initialize the page
+document.addEventListener('DOMContentLoaded', function() {
+    // Update cart count when page loads
+    updateCartCount();
+    
+    // Check URL parameters for specific volume
+    const urlParams = new URLSearchParams(window.location.search);
+    const volParam = urlParams.get('vol');
+    if (volParam && volParam >= 1 && volParam <= 5) {
+        changeVolume(volParam);
+    } else {
+        // Default to volume 1
+        changeVolume(1);
+    }
+
+    // Add event listener for header scroll effect
+    window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        if (window.scrollY > 50) {
+            header.classList.add('header-scrolled');
+        } else {
+            header.classList.remove('header-scrolled');
+        }
+    });
+
+    // Add to cart button functionality - combining your existing code with volume selection
+    document.querySelector('.add-to-cart-btn').addEventListener('click', function() {
+        // Get selected volume info
+        const volumeId = parseInt(document.getElementById('volume-selector').value);
+        const volume = volumeData[volumeId - 1];
+        
+        // Get quantity
+        const quantity = parseInt(document.getElementById('quantity').value);
+        
+        // Create cart item
+        const newItem = {
+            title: volume.title,
+            price: volume.price,
+            quantity: quantity,
+            image: volume.image.replace(/^(\.\.\/)+/, ''), // Fix image path
+            genres: [ "action" ] // Add genres
+        };
+        
+        // Get current cart
+        let cart = getCart();
+        
+        // Check if this volume is already in cart
+        const existingItem = cart.find(item => item.title === newItem.title);
+        if (existingItem) {
+            existingItem.quantity += quantity;
+        } else {
+            cart.push(newItem);
+        }
+        
+        // Save updated cart
+        saveCart(cart);
+        
+        // Update cart count display
+        updateCartCount();
+        
+        // Show confirmation
+        alert(`${quantity} "${volume.title}" added to cart!`);
+    });
+    
+    // Add event handlers for the volume thumbnails
+    document.querySelectorAll('.thumbnail').forEach(thumb => {
+        thumb.addEventListener('click', function() {
+            const volumeId = this.getAttribute('data-volume');
+            changeVolume(volumeId);
+        });
+    });
+    
+    
+});
+</script>
+<script src="../homeaccount2.js"></script>
+<script src="../wishlist.js"></script>
+</body>
+</html>

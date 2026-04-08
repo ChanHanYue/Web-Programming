@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spy x Family | MANGALAH</title>
+    <link rel="stylesheet" href="../product.css">
+    <link rel="stylesheet" href="../login.css">
+    <link rel="stylesheet" href="../shop.css">
+    <link rel="stylesheet" href="../wishlist.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">MANGA<span>LAH</span></div>
+            <nav class="nav-center">
+                <ul>
+                    <li><a href="../homepage.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="../shop.html">Comics</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../shop.html">All</a></li>
+                            <li><a href="../categories/mystery.html">Mystery</a></li>
+                            <li><a href="../categories/action.html">Action</a></li>
+                            <li><a href="../categories/comedy.html">Comedy</a></li>
+                            <li><a href="../categories/romance.html">Romance</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../newspage.html">News</a></li>
+                    <li><a href="../aboutUs.html">About</a></li>
+                </ul>
+            </nav>
+
+            <nav class="nav-right">
+                <ul>
+                    <li><a href="../cartpage.html" class="cart-link">
+                        <span class="cart-count">0</span>
+                        <svg class="cart-icon" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z"/>
+                        </svg>
+                        </a>
+                    </li>
+                    <li><a href="../signup.html" class="account-link">Sign Up/Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../homepage.html">Home</a> &gt;
+            <a href="../shop.html">Comics</a> &gt;
+            <a href="../categories/comedy.html">Comedy</a> &gt;
+            <a href="../categories/romance.html">Romance</a> &gt;
+            <span>Spy x Family</span>
+        </div>
+    </div>
+
+    <!-- Product Section -->
+    <section class="product-section">
+        <div class="container">
+            <!-- Product Layout -->
+            <div class="product-layout">
+                <!-- Left Side - Product Images -->
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="main-product-image" src="../image/spy_family/vol1.jpg" alt="Chainsaw Man Volume 1">
+                    </div>
+                    <div class="image-thumbnails">
+                        <div class="thumbnail active" data-volume="1">
+                            <img src="../image/spy_family/vol1.jpg" alt="Volume 1" onclick="changeVolume(1)">
+                        </div>
+                        <div class="thumbnail" data-volume="2">
+                            <img src="../image/spy_family/vol2.jpg" alt="Volume 2" onclick="changeVolume(2)">
+                        </div>
+                        <div class="thumbnail" data-volume="3">
+                            <img src="../image/spy_family/vol3.jpg" alt="Volume 3" onclick="changeVolume(3)">
+                        </div>
+                        <div class="thumbnail" data-volume="4">
+                            <img src="../image/spy_family/vol4.jpg" alt="Volume 4" onclick="changeVolume(4)">
+                        </div>
+                        <div class="thumbnail" data-volume="5">
+                            <img src="../image/spy_family/vol5.jpg" alt="Volume 5" onclick="changeVolume(5)">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Product Details -->
+                <div class="product-details">
+                    <div class="product-title-container">
+                        <h1 class="product-title">Spy x Family <span id="volume-number">Vol. 1</span></h1>
+                        <div class="product-categories">
+                            <span class="tag-comedy">Comedy</span>
+                            <span class="tag-romance">Romance</span>
+                        </div>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="stars">★★★★⯪</div>
+                        <span>(5 reviews)</span>
+                    </div>
+
+
+                    <div class="product-price">
+                        <span class="current-price" id="current-price">RM45</span>
+                        <span class="original-price" id="original-price">RM50</span>
+                        <span class="discount">10% OFF</span>
+                    </div>
+
+                    <div class="volume-selection">
+                        <h3>Select Volume:</h3>
+                        <div class="volume-options">
+                            <select id="volume-selector" onchange="changeVolume(this.value)">
+                                <option value="1">Volume 1</option>
+                                <option value="2">Volume 2</option>
+                                <option value="3">Volume 3</option>
+                                <option value="4">Volume 4</option>
+                                <option value="5">Volume 5</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button onclick="decreaseQuantity()">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10">
+                            <button onclick="increaseQuantity()">+</button>
+                        </div>
+                        
+                        <button class="add-to-cart-btn">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                        
+                        <button class="wishlist-btn">Add to Wishlist</button>
+                    
+                    </div>
+
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <span class="label">Author:</span>
+                            <span class="value">Tatsuya Endo</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Publisher:</span>
+                            <span class="value">Viz Media LLC</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Language:</span>
+                            <span class="value">English</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">ISBN:</span>
+                            <span class="value" id="isbn">9781974728176</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Release Date:</span>
+                            <span class="value" id="release-date">June 8, 2021</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Description -->
+            <div class="product-description">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="openTab(event, 'description')">Description</button>
+                    <button class="tab-btn" onclick="openTab(event, 'details')">Details</button>
+                    <button class="tab-btn" onclick="openTab(event, 'reviews')">Reviews (5)</button>
+                </div>
+
+                <div id="description" class="tab-content active">
+                    <h3>About Spy x Family</h3>
+                    <p>Master spy Twilight is unparalleled when it comes to going undercover on dangerous missions for the betterment of the world. But when he receives the ultimate assignment—to get married and have a kid—he may finally be in over his head!</p>
+                    
+                    <p id="volume-description">
+                        <strong>Volume 1:</strong> Not one to depend on others, Twilight has his work cut out for him procuring both a wife and a child for his mission to infiltrate an elite private school. What he doesn’t know is that the wife he’s chosen is an assassin and the child he’s adopted is a telepath!
+                    </p>
+                </div>
+
+                <div id="details" class="tab-content">
+                    <h3>Product Details</h3>
+                    <table class="details-table">
+                        <tr>
+                            <th>Series</th>
+                            <td>Spy x Family</td>
+                        </tr>
+                        <tr>
+                            <th>Format</th>
+                            <td>Paperback</td>
+                        </tr>
+                        <tr>
+                            <th>Pages</th>
+                            <td id="page-count">220</td>
+                        </tr>
+                        <tr>
+                            <th>Dimensions</th>
+                            <td>5 x 7.5 inches</td>
+                        </tr>
+                        <tr>
+                            <th>Age Rating</th>
+                            <td>13+</td>
+                        </tr>
+                        <tr>
+                            <th>Genre</th>
+                            <td>Comedy, Romance</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div id="reviews" class="tab-content">    
+                <h3>Customer Reviews</h3>
+                <div class="review-stats">
+                    <div class="average-rating">
+                        <span class="rating-number">4.6</span>
+                        <div class="stars">★★★★⯪</div>
+                        <span>Based on 5 reviews</span>
+                    </div>
+                    <div class="rating-breakdown">
+                        <div class="rating-bar">
+                            <span>5 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 60%"></div>
+                            </div>
+                            <span style="display: none;">60%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>4 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 40%"></div>
+                            </div>
+                            <span style="display: none;">40%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>3 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                            <span style="display: none;">0%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>2 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                            <span style="display: none;">0%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>1 Star</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                            <span style="display: none;">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews -->
+                <div class="user-reviews">
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Emily W.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">May 7, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">Spy x Family is a delightful blend of comedy, action, and family drama! Tatsuya Endo's art style is clean and expressive, perfectly capturing both the serious spy elements and the heartwarming family moments. The premise of a fake family where each member has their own secret is so clever, and seeing them slowly form genuine bonds is incredibly satisfying. Anya's expressions alone are worth the price of admission!</p>
+                    </div>
+
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Michael T.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">May 5, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">This first volume does a great job setting up the world and characters. The balance between spy action, comedy, and the found family theme is well executed. The art is clean and expressive, especially Anya's reactions which are priceless. My only critique is that some of the spy elements could be more developed, but I'm sure that will come in future volumes. Definitely a series worth following!</p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Sarah J.</h4>
+                                <div class="stars">★★★★☆</div>
+                                <span class="review-date">April 29, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">This volume had me laughing and on the edge of my seat. The art is clean and expressive, and the pacing is good. I knocked off one star only because some of the story felt rushed, but overall, it's a super fun read!</p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Jason K.</h4>
+                                <div class="stars">★★★★☆</div>
+                                <span class="review-date">April 23, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">Great story, but the book came with a small crease</p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Olivia R.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 20, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">Spy x Family is exactly what the manga world needed! This series perfectly balances action, comedy, and surprising moments of genuine emotion. The premise is creative and feels fresh - a spy, an assassin, and a telepath child forming a fake family, each with their own secrets. Anya steals every scene she's in with her hilarious reactions to reading everyone's minds. The art is beautiful with great attention to detail in both character expressions and backgrounds. Can't wait to read more!</p>
+                    </div>
+                </div>
+            </div>
+            
+
+            <!-- Related Products -->
+            <div class="related-products">
+                <h2>You May Also Like</h2>
+                <div class="comics-grid" id="comics-container">
+                <!-- Comic: Bocchi the Rock! -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/bocchi.html">
+                            <img src="../image/bocchi/cover.jpg" alt="Bocchi the Rock!">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/bocchi.html">Bocchi the Rock!</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-comedy">Comedy</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM55</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="rating">5.0</span>
+                        </div>
+                        <a href="../comics/bocchi.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <!-- Comic: Blue Flag -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/blue.html">
+                            <img src="../image/blue/vol1.jpg" alt="Blue Flag">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/blue.html">Blue Flag</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-romance">Romance</span>
+                            <span class="tag-comedy">Comedy</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM45</span>
+                            <span class="original-price">RM50</span>
+                            <span class="discount">10% OFF</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="rating">5.0</span>
+                        </div>
+                        <a href="../comics/blue.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <!-- Comic: Sakamoto Days -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/sakamoto.html">
+                            <img src="../image/sakamoto/vol1.jpg" alt="Sakamoto Days">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/sakamoto.html">Sakamoto Days</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-comedy">Comedy</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM50</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="rating">5.0</span>
+                        </div>
+                        <a href="../comics/sakamoto.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <!-- Comic: Hunter x Hunter -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/hunter.html">
+                            <img src="../image/hunter/vol1.jpg" alt="Hunter x Hunter">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/hunter.html">Hunter x Hunter</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-comedy">Comedy</span>
+                            <span class="tag-action">Action</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM50</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★⯪</div>
+                            <span class="rating">4.9</span>
+                        </div>
+                        <a href="../comics/hunter.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>         
+
+    <script>
+    // Product data for different volumes
+const volumeData = [
+    {
+        id: 1,
+        title: "Spy x Family Vol. 1",
+        price: 45,
+        originalPrice: 50,
+        image: "../image/spy_family/vol1.jpg",
+        isbn: "9781974715466", 
+        releaseDate: "June 2, 2020",
+        pageCount: 216,
+        description: "<strong>Volume 1:</strong> Not one to depend on others, Twilight has his work cut out for him procuring both a wife and a child for his mission to infiltrate an elite private school. What he doesn’t know is that the wife he’s chosen is an assassin and the child he’s adopted is a telepath!"
+    },
+    {
+        id: 2,
+        title: "Spy x Family Vol. 2",
+        price: 45,
+        originalPrice: 50,
+        image: "../image/spy_family/vol2.jpg",
+        isbn: "9781974715473",
+        releaseDate: "September 1, 2020",
+        pageCount: 200,
+        description: "<strong>Volume 2:</strong> Twilight has overcome the first hurdle of his mission, but now his family faces increasing threats. With the prestigious Eden Academy as their backdrop, the Forgers encounter dangerous new enemies as Anya struggles to adapt to the academic challenges of school. Meanwhile, Yor's double life as an assassin brings her dangerously close to a new target."
+    },
+    {
+        id: 3,
+        title: "Spy x Family Vol. 3",
+        price: 45,
+        originalPrice: 50,
+        image: "../image/spy_family/vol3.jpg",
+        isbn: "9781974718160",
+        releaseDate: "December 1, 2020",
+        pageCount: 200,
+        description: "<strong>Volume 3:</strong> Twilight and the rest of the Forgers continue to navigate their false family life as Anya works toward her goal of befriending Desmond's son Damian. Anya's attempts at gaining Stella stars through academics prove challenging, but her unique abilities might be just what the family needs during a crisis that threatens the safety of Eden Academy and its students."
+    },
+    {
+        id: 4,
+        title: "Spy x Family Vol. 4",
+        price: 45,
+        originalPrice: 50,
+        image: "../image/spy_family/vol4.jpg",
+        isbn: "9781974721030",
+        releaseDate: "March 2, 2021",
+        pageCount: 192,
+        description: "<strong>Volume 4:</strong> The Forgers look into adding a dog to their family, but this is no easy task—especially when Twilight has to simultaneously foil an assassination plot against a foreign minister! The perpetrators plan to use trained dogs for the attack, but Twilight gets some unexpected help to stop these terrorists."
+    },
+    {
+        id: 5,
+        title: "Spy x Family Vol. 5",
+        price: 45,
+        originalPrice: 50,
+        image: "../image/spy_family/vol5.jpg",
+        isbn: "9781974721160",
+        releaseDate: "June 1, 2021",
+        pageCount: 200,
+        description: "<strong>Volume 5:</strong> Anya Forger has been trying her best to befriend Damian Desmond, the son of the powerful Ostanian political leader Donovan Desmond, but her attempts have been constantly rebuffed. Despite the setbacks, Anya is determined to gain access to the Desmonds’ inner circle and even devises a new plan—acing her midterm exams to earn stella stars! Can the academically challenged Anya pull off this feat for the sake of world peace?"
+    }
+];
+
+// Function to change the displayed volume
+function changeVolume(volumeId) {
+    // Convert to number if it's a string
+    volumeId = parseInt(volumeId);
+    
+    // Get the volume data
+    const volume = volumeData[volumeId - 1];
+    
+    // Update the UI with new volume info
+    document.getElementById('main-product-image').src = volume.image;
+    document.getElementById('volume-number').textContent = `Vol. ${volume.id}`;
+    document.getElementById('current-price').textContent = `RM${volume.price}`; // Changed to RM format
+    document.getElementById('original-price').textContent = `RM${volume.originalPrice}`; // Changed to RM format
+    document.getElementById('volume-description').innerHTML = volume.description;
+    document.getElementById('isbn').textContent = volume.isbn;
+    document.getElementById('release-date').textContent = volume.releaseDate;
+    document.getElementById('page-count').textContent = volume.pageCount;
+    
+    // Update the volume selector dropdown
+    document.getElementById('volume-selector').value = volumeId;
+    
+    // Update the active thumbnail
+    const thumbnails = document.querySelectorAll('.thumbnail');
+    thumbnails.forEach(thumb => {
+        thumb.classList.remove('active');
+        if (parseInt(thumb.getAttribute('data-volume')) === volumeId) {
+            thumb.classList.add('active');
+        }
+    });
+}
+
+// Function to increase quantity
+function increaseQuantity() {
+    const quantityInput = document.getElementById('quantity');
+    let quantity = parseInt(quantityInput.value);
+    if (quantity < 10) {
+        quantityInput.value = quantity + 1;
+    }
+}
+
+// Function to decrease quantity
+function decreaseQuantity() {
+    const quantityInput = document.getElementById('quantity');
+    let quantity = parseInt(quantityInput.value);
+    if (quantity > 1) {
+        quantityInput.value = quantity - 1;
+    }
+}
+
+// Function to handle tab switching
+function openTab(evt, tabName) {
+    // Hide all tab content
+    const tabContents = document.getElementsByClassName('tab-content');
+    for (let i = 0; i < tabContents.length; i++) {
+        tabContents[i].classList.remove('active');
+    }
+
+    // Remove 'active' class from all tab buttons
+    const tabButtons = document.getElementsByClassName('tab-btn');
+    for (let i = 0; i < tabButtons.length; i++) {
+        tabButtons[i].classList.remove('active');
+    }
+
+    // Show the selected tab content and mark button as active
+    document.getElementById(tabName).classList.add('active');
+    evt.currentTarget.classList.add('active');
+}
+
+// --- CART HELPER FUNCTIONS ---
+function getCart() {
+    return JSON.parse(localStorage.getItem('cart')) || [];
+}
+
+function saveCart(cart) {
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+function updateCartCount() {
+    const cart = getCart();
+    let totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.querySelector('.cart-count').textContent = totalItems;
+}
+
+// Initialize the page
+document.addEventListener('DOMContentLoaded', function() {
+    // Update cart count when page loads
+    updateCartCount();
+    
+    // Check URL parameters for specific volume
+    const urlParams = new URLSearchParams(window.location.search);
+    const volParam = urlParams.get('vol');
+    if (volParam && volParam >= 1 && volParam <= 5) {
+        changeVolume(volParam);
+    } else {
+        // Default to volume 1
+        changeVolume(1);
+    }
+
+    // Add event listener for header scroll effect
+    window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        if (window.scrollY > 50) {
+            header.classList.add('header-scrolled');
+        } else {
+            header.classList.remove('header-scrolled');
+        }
+    });
+
+    // Add to cart button functionality - combining your existing code with volume selection
+    document.querySelector('.add-to-cart-btn').addEventListener('click', function() {
+        // Get selected volume info
+        const volumeId = parseInt(document.getElementById('volume-selector').value);
+        const volume = volumeData[volumeId - 1];
+        
+        // Get quantity
+        const quantity = parseInt(document.getElementById('quantity').value);
+        
+        // Create cart item
+        const newItem = {
+            title: volume.title,
+            price: volume.price,
+            quantity: quantity,
+            image: volume.image.replace(/^(\.\.\/)+/, ''), // Fix image path
+            genres: [ "action" ] // Add genres
+        };
+        
+        // Get current cart
+        let cart = getCart();
+        
+        // Check if this volume is already in cart
+        const existingItem = cart.find(item => item.title === newItem.title);
+        if (existingItem) {
+            existingItem.quantity += quantity;
+        } else {
+            cart.push(newItem);
+        }
+        
+        // Save updated cart
+        saveCart(cart);
+        
+        // Update cart count display
+        updateCartCount();
+        
+        // Show confirmation
+        alert(`${quantity} "${volume.title}" added to cart!`);
+    });
+    
+    // Add event handlers for the volume thumbnails
+    document.querySelectorAll('.thumbnail').forEach(thumb => {
+        thumb.addEventListener('click', function() {
+            const volumeId = this.getAttribute('data-volume');
+            changeVolume(volumeId);
+        });
+    });
+    
+    
+});
+</script>
+<script src="../homeaccount2.js"></script>
+<script src="../wishlist.js"></script>
+</body>
+</html>

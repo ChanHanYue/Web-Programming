@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakamoto Days | MANGALAH</title>
+    <link rel="stylesheet" href="../product.css">
+    <link rel="stylesheet" href="../login.css">
+    <link rel="stylesheet" href="../wishlist.css">
+    <link rel="stylesheet" href="../shop.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">MANGA<span>LAH</span></div>
+            <nav class="nav-center">
+                <ul>
+                    <li><a href="../homepage.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="../shop.html">Comics</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../shop.html">All</a></li>
+                            <li><a href="../categories/mystery.html">Mystery</a></li>
+                            <li><a href="../categories/action.html">Action</a></li>
+                            <li><a href="../categories/comedy.html">Comedy</a></li>
+                            <li><a href="../categories/romance.html">Romance</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../newspage.html">News</a></li>
+                    <li><a href="../aboutUs.html">About</a></li>
+                </ul>
+            </nav>
+
+            <nav class="nav-right">
+                <ul>
+                    <li><a href="../cartpage.html" class="cart-link">
+                        <span class="cart-count">0</span>
+                        <svg class="cart-icon" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z"/>
+                        </svg>
+                        </a>
+                    </li>
+                    <li><a href="../signup.html" class="account-link">Sign Up/Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../homepage.html">Home</a> &gt;
+            <a href="../shop.html">Comics</a> &gt;
+            <a href="../categories/action.html">Action</a> &gt;
+            <a href="../categories/comedy.html">Comedy</a> &gt;
+            <span>Sakamoto Days</span>
+        </div>
+    </div>
+
+    <!-- Product Section -->
+    <section class="product-section">
+        <div class="container">
+            <!-- Product Layout -->
+            <div class="product-layout">
+                <!-- Left Side - Product Images -->
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="main-product-image" src="../image/sakamoto/vol1.jpg" alt="Sakamoto Days Volume 1">
+                    </div>
+                    <div class="image-thumbnails">
+                        <div class="thumbnail active" data-volume="1">
+                            <img src="../image/sakamoto/vol1.jpg" alt="Volume 1" onclick="changeVolume(1)">
+                        </div>
+                        <div class="thumbnail" data-volume="2">
+                            <img src="../image/sakamoto/vol2.jpg" alt="Volume 2" onclick="changeVolume(2)">
+                        </div>
+                        <div class="thumbnail" data-volume="3">
+                            <img src="../image/sakamoto/vol3.jpg" alt="Volume 3" onclick="changeVolume(3)">
+                        </div>
+                        <div class="thumbnail" data-volume="4">
+                            <img src="../image/sakamoto/vol4.jpg" alt="Volume 4" onclick="changeVolume(4)">
+                        </div>
+                        <div class="thumbnail" data-volume="5">
+                            <img src="../image/sakamoto/vol5.jpg" alt="Volume 5" onclick="changeVolume(5)">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Product Details -->
+                <div class="product-details">
+                    <div class="product-title-container">
+                        <h1 class="product-title">Sakamoto Days <span id="volume-number">Vol. 1</span></h1>
+                        <div class="product-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-comedy">Comedy</span>
+                        </div>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span>(10 reviews)</span>
+                    </div>
+
+
+                    <div class="product-price">
+                        <span class="current-price" id="current-price">RM50</span>
+                    </div>
+
+                    <div class="volume-selection">
+                        <h3>Select Volume:</h3>
+                        <div class="volume-options">
+                            <select id="volume-selector" onchange="changeVolume(this.value)">
+                                <option value="1">Volume 1</option>
+                                <option value="2">Volume 2</option>
+                                <option value="3">Volume 3</option>
+                                <option value="4">Volume 4</option>
+                                <option value="5">Volume 5</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button onclick="decreaseQuantity()">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10">
+                            <button onclick="increaseQuantity()">+</button>
+                        </div>
+                        
+                        <button class="add-to-cart-btn">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                        
+                        <button class="wishlist-btn">Add to Wishlist</button>
+                    
+                    </div>
+
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <span class="label">Author:</span>
+                            <span class="value">Yuto Suzuki</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Publisher:</span>
+                            <span class="value">Viz Media LLC</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Language:</span>
+                            <span class="value">English</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">ISBN:</span>
+                            <span class="value" id="isbn">9781974734412</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Release Date:</span>
+                            <span class="value" id="release-date">December 13, 2022</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Description -->
+            <div class="product-description">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="openTab(event, 'description')">Description</button>
+                    <button class="tab-btn" onclick="openTab(event, 'details')">Details</button>
+                    <button class="tab-btn" onclick="openTab(event, 'reviews')">Reviews (10)</button>
+                </div>
+
+                <div id="description" class="tab-content active">
+                    <h3>About Sakamoto Days</h3>
+                    <p>Taro Sakamoto was once a legendary hit man considered the greatest of all time. Bad guys feared him! Assassins revered him! But then one day he quit, got married, and had a baby. He’s now living the quiet life as the owner of a neighborhood store, but how long can Sakamoto enjoy his days of retirement before his past catches up to him?!</p>
+                    
+                    <p id="volume-description">
+                        <strong>Volume 1:</strong> Time has passed peacefully for Sakamoto since he left the underworld. He’s running a neighborhood store with his lovely wife and child and has gotten a bit…out of shape. But one day a figure from his past pays him a visit with an offer he can’t refuse: return to the assassin world or die!
+                    </p>
+                </div>
+
+                <div id="details" class="tab-content">
+                    <h3>Product Details</h3>
+                    <table class="details-table">
+                        <tr>
+                            <th>Series</th>
+                            <td>Sakamoto Days</td>
+                        </tr>
+                        <tr>
+                            <th>Format</th>
+                            <td>Paperback</td>
+                        </tr>
+                        <tr>
+                            <th>Pages</th>
+                            <td id="page-count">200</td>
+                        </tr>
+                        <tr>
+                            <th>Dimensions</th>
+                            <td>5 x 7.5 inches</td>
+                        </tr>
+                        <tr>
+                            <th>Age Rating</th>
+                            <td>16+</td>
+                        </tr>
+                        <tr>
+                            <th>Genre</th>
+                            <td>Action, Comedy</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div id="reviews" class="tab-content">
+                <h3>Customer Reviews</h3>
+                <div class="review-stats">
+                    <div class="average-rating">
+                        <span class="rating-number">5.0</span>
+                        <div class="stars">★★★★★</div>
+                        <span>Based on 10 reviews</span>
+                    </div>
+                    <div class="rating-breakdown">
+                        <div class="rating-bar">
+                            <span>5 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 100%"></div>
+                            </div>
+                            <span style="display: none;">100%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>4 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                            <span style="display: none;">0%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>3 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                            <span style="display: none;">0%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>2 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                            <span style="display: none;">0%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>1 Star</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                            <span style="display: none;">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews -->
+                <div class="user-reviews">
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Arthur T.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">May 11, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">This comic is insane in the best way. So original and funny!</p>
+                    </div>
+
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Emily W.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">May 5, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">The action in this series keeps topping itself. Osaragi is top rank waifu and a badass. The artwork is so fresh and clean.</p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Mikky T.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">May 3, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">Couldn’t stop laughing and turning the pages. Love the characters!</p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Rika S.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 29, 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Alice.T</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 23, 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Sarah J.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 20, 2025</span>
+                            </div>
+                        </div> 
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Olivia R.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 20, 2025</span>
+                            </div>
+                        </div> 
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Chloe H.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 18, 2025</span>
+                            </div>
+                        </div> 
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Dylan T.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 15, 2025</span>
+                            </div>
+                        </div> 
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Danny H.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 15, 2025</span>
+                            </div>
+                        </div> 
+                    </div>
+                </div>
+            </div>
+            
+
+            <!-- Related Products -->
+            <div class="related-products">
+                <h2>You May Also Like</h2>
+                <div class="comics-grid" id="comics-container">
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="jujutsu_kaisen.html">
+                            <img src="../image/jujutsu_kaisen/vol1.jpg" alt="Jujutsu Kaisen">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="jujutsu_kaisen.html">Jujutsu Kaisen</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM50</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★☆</div>
+                            <span class="rating">4.8</span>
+                        </div>
+                        <a href="jujutsu_kaisen.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="demon_slayer.html">
+                            <img src="../image/demon_slayer/vol1.jpg" alt="Demon Slayer">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="demon_slayer.html">Demon Slayer</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM50</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="rating">5.0</span>
+                        </div>
+                        <a href="demon_slayer.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="dandadan.html">
+                            <img src="../image/dandadan/vol1.jpg" alt="Dandadan">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="dandadan.html">Dandadan</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-comedy">Comedy</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM50</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★☆</div>
+                            <span class="rating">4.9</span>
+                        </div>
+                        <a href="dandadan.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="solo.html">
+                            <img src="../image/solo/vol1.jpg" alt="Solo Leveling">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="solo.html">Solo Leveling</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM55</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★☆</div>
+                            <span class="rating">4.8</span>
+                        </div>
+                        <a href="solo.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>         
+
+    <script>
+    // Product data for different volumes
+const volumeData = [
+    {
+        id: 1,
+        title: "Sakamoto Days Vol. 1",
+        price: 50,
+        image: "../image/sakamoto/vol1.jpg",
+        isbn: "9781974728947", 
+        releaseDate: "April 5, 2022",
+        pageCount: 192,
+        description: "<strong>Volume 1:</strong> Time has passed peacefully for Sakamoto since he left the underworld. He’s running a neighborhood store with his lovely wife and child and has gotten a bit…out of shape. But one day a figure from his past pays him a visit with an offer he can’t refuse: return to the assassin world or die!"
+    },
+    {
+        id: 2,
+        title: "Sakamoto Days Vol. 2",
+        price: 50,
+        image: "../image/sakamoto/vol2.jpg",
+        isbn: "9781974732142",
+        releaseDate: "June 14, 2022",
+        pageCount: 192,
+        description: "<strong>Volume 2:</strong> Shin faces off with a strange assassin who’s targeting Mr. Sakamoto, but how will he manage against a foe whose thoughts are unreadable? Then, the Sakamoto gang does their best to enjoy a peaceful family outing at the amusement park, only to be rudely interrupted by a pair of menacing assassins. Can Mr. Sakamoto and his buddies take care of them without his family noticing?"
+    },
+    {
+        id: 3,
+        title: "Sakamoto Days Vol. 3",
+        price: 50,
+        image: "../image/sakamoto/vol3.jpg",
+        isbn: "9781974732197",
+        releaseDate: "August 9, 2022",
+        pageCount: 192,
+        description: "<strong>Volume 3:</strong> Team Sakamoto enters an airsoft tournament organized by the shopping arcade in the hopes of winning the million-yen prize. However, things don’t go as planned and they find themselves teaming up with a not-so-sharp sniper called Heisuke. Meanwhile, some shady characters connected to the secret organization that raised Shin are on their way to Sakamoto’s..."
+    },
+    {
+        id: 4,
+        title: "Sakamoto Days Vol. 4",
+        price: 50,
+        image: "../image/sakamoto/vol4.jpg",
+        isbn: "9781974733965",
+        releaseDate: "October 11, 2022",
+        pageCount: 200,
+        description: "<strong>Volume 4:</strong> The race to rescue Lu takes Sakamoto and Shin deep into an underground lab. However, they’re not the only ones there on a mission—the legendary members of the ORDER are there as well to investigate the mysterious X!"
+    },
+    {
+        id: 5,
+        title: "Sakamoto Days Vol. 5",
+        price: 50,
+        image: "../image/sakamoto/vol5.jpg", // Changed to vol5.jpg
+        isbn: "9781974734412",
+        releaseDate: "December 13, 2022",
+        pageCount: 200,
+        description: "<strong>Volume 5:</strong> The situation is fraught during the casino battle between Sakamoto’s staff and the Chinese triad. Can they protect Lu and get info on the bounty?! To make matters worse, the very worst assassins from overseas are gunning for Sakamoto!"
+    }
+];
+
+// Function to change the displayed volume
+function changeVolume(volumeId) {
+    // Convert to number if it's a string
+    volumeId = parseInt(volumeId);
+    
+    // Get the volume data
+    const volume = volumeData[volumeId - 1];
+    
+    // Update the UI with new volume info
+    document.getElementById('main-product-image').src = volume.image;
+    document.getElementById('volume-number').textContent = `Vol. ${volume.id}`;
+    document.getElementById('current-price').textContent = `RM${volume.price}`; // Changed to RM format
+    document.getElementById('volume-description').innerHTML = volume.description;
+    document.getElementById('isbn').textContent = volume.isbn;
+    document.getElementById('release-date').textContent = volume.releaseDate;
+    document.getElementById('page-count').textContent = volume.pageCount;
+    
+    // Update the volume selector dropdown
+    document.getElementById('volume-selector').value = volumeId;
+    
+    // Update the active thumbnail
+    const thumbnails = document.querySelectorAll('.thumbnail');
+    thumbnails.forEach(thumb => {
+        thumb.classList.remove('active');
+        if (parseInt(thumb.getAttribute('data-volume')) === volumeId) {
+            thumb.classList.add('active');
+        }
+    });
+}
+
+// Function to increase quantity
+function increaseQuantity() {
+    const quantityInput = document.getElementById('quantity');
+    let quantity = parseInt(quantityInput.value);
+    if (quantity < 10) {
+        quantityInput.value = quantity + 1;
+    }
+}
+
+// Function to decrease quantity
+function decreaseQuantity() {
+    const quantityInput = document.getElementById('quantity');
+    let quantity = parseInt(quantityInput.value);
+    if (quantity > 1) {
+        quantityInput.value = quantity - 1;
+    }
+}
+
+// Function to handle tab switching
+function openTab(evt, tabName) {
+    // Hide all tab content
+    const tabContents = document.getElementsByClassName('tab-content');
+    for (let i = 0; i < tabContents.length; i++) {
+        tabContents[i].classList.remove('active');
+    }
+
+    // Remove 'active' class from all tab buttons
+    const tabButtons = document.getElementsByClassName('tab-btn');
+    for (let i = 0; i < tabButtons.length; i++) {
+        tabButtons[i].classList.remove('active');
+    }
+
+    // Show the selected tab content and mark button as active
+    document.getElementById(tabName).classList.add('active');
+    evt.currentTarget.classList.add('active');
+}
+
+// --- CART HELPER FUNCTIONS ---
+function getCart() {
+    return JSON.parse(localStorage.getItem('cart')) || [];
+}
+
+function saveCart(cart) {
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+function updateCartCount() {
+    const cart = getCart();
+    let totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.querySelector('.cart-count').textContent = totalItems;
+}
+
+// Initialize the page
+document.addEventListener('DOMContentLoaded', function() {
+    // Update cart count when page loads
+    updateCartCount();
+    
+    // Check URL parameters for specific volume
+    const urlParams = new URLSearchParams(window.location.search);
+    const volParam = urlParams.get('vol');
+    if (volParam && volParam >= 1 && volParam <= 5) {
+        changeVolume(volParam);
+    } else {
+        // Default to volume 1
+        changeVolume(1);
+    }
+
+    // Add event listener for header scroll effect
+    window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        if (window.scrollY > 50) {
+            header.classList.add('header-scrolled');
+        } else {
+            header.classList.remove('header-scrolled');
+        }
+    });
+
+    // Add to cart button functionality - combining your existing code with volume selection
+    document.querySelector('.add-to-cart-btn').addEventListener('click', function() {
+        // Get selected volume info
+        const volumeId = parseInt(document.getElementById('volume-selector').value);
+        const volume = volumeData[volumeId - 1];
+        
+        // Get quantity
+        const quantity = parseInt(document.getElementById('quantity').value);
+        
+        // Create cart item
+        const newItem = {
+            title: volume.title,
+            price: volume.price,
+            quantity: quantity,
+            image: volume.image.replace(/^(\.\.\/)+/, ''), // Fix image path
+            genres: [ "action" ] // Add genres
+        };
+        
+        // Get current cart
+        let cart = getCart();
+        
+        // Check if this volume is already in cart
+        const existingItem = cart.find(item => item.title === newItem.title);
+        if (existingItem) {
+            existingItem.quantity += quantity;
+        } else {
+            cart.push(newItem);
+        }
+        
+        // Save updated cart
+        saveCart(cart);
+        
+        // Update cart count display
+        updateCartCount();
+        
+        // Show confirmation
+        alert(`${quantity} "${volume.title}" added to cart!`);
+    });
+    
+    // Add event handlers for the volume thumbnails
+    document.querySelectorAll('.thumbnail').forEach(thumb => {
+        thumb.addEventListener('click', function() {
+            const volumeId = this.getAttribute('data-volume');
+            changeVolume(volumeId);
+        });
+    });
+    
+    
+});
+</script>
+<script src="../homeaccount2.js"></script>
+<script src="../wishlist.js"></script>
+</body>
+</html>

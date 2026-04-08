@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANGALAH - About Us</title>
+    <link rel="stylesheet" href="aboutUs.css">
+    <style> @import url('https://fonts.googleapis.com/css2?family=Yesteryear&display=swap');</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Yesteryear&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <section class="card-stack">
+        <div class="card-group">
+          <div class="cover-image"><img src="image/comicsCard/cover.jpg" alt="Cover"></div>
+    
+          <div class="card" style="--i:-4;" data-title="Jujutsu Kaisen"><img src="image/comicsCard/comic1.JPG" alt="Comic 1"></div>
+          <div class="card" style="--i:-3;" data-title="Demon Slayer" ><img src="image/comicsCard/comic2.jpg" alt="Comic 2"></div>
+          <div class="card" style="--i:-2;" data-title="Hell's Paradise"><img src="image/comicsCard/comic3.jpg" alt="Comic 3"></div>
+          <div class="card" style="--i:-1;" data-title="DAN DA DAN"><img src="image/comicsCard/comic4.jpg" alt="Comic 4"></div>
+          <div class="card" style="--i:0;" data-title="Chainsaw Man"><img src="image/comicsCard/comic5.jpg" alt="Comic 5"></div>
+          <div class="card" style="--i:1;" data-title="Attack on Titan"><img src="image/comicsCard/comic6.jpg" alt="Comic 6"></div>
+          <div class="card" style="--i:2;" data-title="Spy × Family"><img src="image/comicsCard/comic7.jpg" alt="Comic 7"></div>
+          <div class="card" style="--i:3;" data-title="Haikyu!!"><img src="image/comicsCard/comic8.jpg" alt="Comic 8"></div>
+          <div class="card" style="--i:4;" data-title="Bocchi the Rock!"><img src="image/comicsCard/comic9.jpg" alt="Comic 9"></div>
+        </div>
+      </section>
+      <!-- Referance from 67 【纯CSS写一个好玩的悬浮抽卡片效果～ - 小K师兄 | 小红书 - 你的生活指南】 😆 xHo68ryygo3oWcl 😆 
+       https://www.xiaohongshu.com/discovery/item/66363523000000001e022de3?source=webshare&xhsshare=pc_web&xsec_token=AB40tIRAn7sc5SRiF46399ancDy4KXCPYc6h0cqj5NF78=&xsec_source=pc_share -->
+
+      <div class="content-below">
+        <h1>Explore</h1>
+        <p>MANGALAH is a curated collection of Japanese comics, consisting of plenty of choices.<br>
+        Dive into each volume and experience a new world!</p>
+      </div>
+
+      <div class="container">
+        <h1 id="main-title">ABOUT MANGALAH</h1>
+        
+        <div class="comic-item">
+            <div class="image-wrapper">
+            <img id="clickable-gif" src="image/comicsCard/content.gif" alt="Comic 1">
+            <audio id="manga-audio" preload="auto">
+            <source src="image/comicsCard/audio.mp3" type="audio/mp3">
+            Your browser does not support the audio element.
+            </audio>
+            </div>
+         <div class="about">
+                <h2>Who Are We?</h2>
+                <p class="short-text">We are a passionate team of Japanese comic lovers, dedicated to helping more people discover and dive into
+                   the world of comics. At MANGALAH, we specialize in selling physical Japanese comic books in English-translated 
+                   editions, making them more accessible to fans around the globe...</p>
+                <p class="full-text" style="display: none;">We are a passionate team of Japanese comic lovers, dedicated to helping more people discover and dive into
+                   the world of comics. At MANGALAH, we specialize in selling physical Japanese comic books in English-translated 
+                   editions, making them more accessible to fans around the globe. From action-packed adventures and heartfelt dramas 
+                   to slice-of-life stories and supernatural sagas, our curated collection is carefully chosen to satisfy readers of 
+                   all tastes and ages. <br><br>We believe manga is more than just entertainment — it's an art form that brings people together through rich storytelling, 
+                   beautiful illustrations, and unforgettable characters. Whether you're a seasoned collector or a newcomer eager to explore, 
+                   MANGALAH is here to support your journey into the world of manga.</p>
+                <a href="#" class="btn read-more-btn">Read More</a>
+            </div>
+        </div>
+        
+        <div class="video-section">
+            <h2 class="section-title">Feel The Passion</h2>
+            <div class="video-preview-container">
+                <div class="video-preview">
+                    <img src="image/video_cover.jpeg" alt="Video Thumbnail">
+                    <div class="play-button">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" fill="white"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="video-player" style="display: none;">
+                    <video id="manga-video" playsinline>
+                        <source src="image/video_about.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </div>
+
+        <div class="floating-home-button">
+            <a href="homepage.html">
+                <img src="image/click_btn.png" alt="Return to Homepage">
+            </a>
+        </div>
+
+        <div class="credits-container" id="credits-container">
+            <div class="overlay"></div>
+            
+            <div class="credits" id="credits">
+                <h1 class="credits-title">MANGALAH</h1>
+                
+                <div class="credit-section">
+                    <div class="role">Leader</div>
+                    <div class="name">Raymond Hon Che Jian</div>
+                </div>
+                
+                <div class="credit-section">
+                    <div class="role">Team Members</div>
+                    <div class="name">Then Jin Fung</div>
+                </div>
+                
+                <div class="credit-section">
+                    <div class="name">Ng Hui Yi</div>
+                </div>
+                
+                <div class="credit-section">
+                    <div class="name">Alyssa Leong Wing Yan</div>
+                </div>
+                
+                <div class="credit-section">
+                    <div class="name">Chong Jin Wei</div>
+                </div>
+                
+                <div class="special-thanks">
+                    <h2>Special Thanks</h2>
+                    <p>The Japanese manga industry</p>
+                    <p>All online platforms, open-source contributors and documentation</p>
+                    <p>Web resources that guided and inspired our project</p>
+                </div>
+                
+                <div class="copyright">
+                    <p>© 2025 MANGALAH</p>
+                    <p>All rights reserved</p>
+                </div>
+            </div>
+        </div>
+                        
+    
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px' // Start animation a bit earlier
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Once the animation has played, keep it visible
+                    if (entry.target.classList.contains('comic-item')) {
+                        observer.unobserve(entry.target);
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Get title and all comic items and observe them
+        const title = document.getElementById('main-title');
+        observer.observe(title);
+        
+        const comicItems = document.querySelectorAll('.comic-item');
+        comicItems.forEach(item => {
+            observer.observe(item);
+        });
+        
+        // Add staggered animation delay to each comic item
+        comicItems.forEach((item, index) => {
+            const imageWrapper = item.querySelector('.image-wrapper');
+            const about = item.querySelector('.about');
+            
+            // Add staggered delay based on index
+            imageWrapper.style.transitionDelay = `${0.1 * index}s`;
+            about.style.transitionDelay = `${0.3 + (0.1 * index)}s`;
+        });
+      
+        // Read More button functionality
+        document.querySelectorAll('.read-more-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const aboutSection = this.closest('.about');
+                const shortText = aboutSection.querySelector('.short-text');
+                const fullText = aboutSection.querySelector('.full-text');
+                
+                if (shortText.style.display !== 'none') {
+                    // Show full text
+                    shortText.style.display = 'none';
+                    fullText.style.display = 'block';
+                    this.textContent = 'Read Less';
+                    
+                    // Animate the full text appearance
+                    fullText.style.opacity = '0';
+                    fullText.style.transform = 'translateY(20px)';
+                    
+                    setTimeout(() => {
+                        fullText.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                        fullText.style.opacity = '1';
+                        fullText.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    // Show short text
+                    shortText.style.display = 'block';
+                    fullText.style.display = 'none';
+                    this.textContent = 'Read More';
+                    
+                    // Reset the short text
+                    shortText.style.opacity = '1';
+                    shortText.style.transform = 'translateY(0)';
+                }
+            });
+        });
+      
+        // Create a SEPARATE Intersection Observer for credits
+        const creditsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                // If credits container is in view
+                if (entry.isIntersecting) {
+                    // Start animation
+                    document.getElementById('credits').classList.add('scrolling');
+                    
+                    // Stop observing after animation triggers
+                    creditsObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.5, // Trigger when at least 50% of container is visible
+        });
+        
+        // Start observing the credits container
+        creditsObserver.observe(document.getElementById('credits-container'));
+      
+        // Simple audio on GIF click
+        document.addEventListener('DOMContentLoaded', function() {
+            const gifElement = document.getElementById('clickable-gif');
+            const audioElement = document.getElementById('manga-audio');
+      
+            if (gifElement && audioElement) {
+                let isPlaying = false;
+        
+                gifElement.addEventListener('click', function() {
+                    if (!isPlaying) {
+                    // Play audio
+                        audioElement.play();
+                        isPlaying = true;
+                    } else {
+                        // Pause audio
+                        audioElement.pause();
+                        audioElement.currentTime = 0; // Reset to beginning
+                        isPlaying = false;
+                    }
+                });
+                
+                // Reset when audio ends naturally
+                audioElement.addEventListener('ended', function() {
+                    isPlaying = false;
+                });
+            }
+        });
+      
+            document.addEventListener('DOMContentLoaded', function () {
+            const videoPreview = document.querySelector('.video-preview');
+            const videoPlayer = document.querySelector('.video-player');
+            const video = document.getElementById('manga-video');
+
+            if (videoPreview && videoPlayer && video) {
+                videoPreview.addEventListener('click', function () {
+                    // Hide the video preview (thumbnail and play button)
+                    videoPreview.style.display = 'none';
+
+                    // Show the video player
+                    videoPlayer.style.display = 'block';
+                    videoPlayer.classList.add('fade-in');
+
+                    // Play the video
+                    video.play();
+
+                    // Disable progress bar
+                    video.controls = false;
+
+                    // Stop video after it finishes playing
+                    video.addEventListener('ended', function () {
+                        // Reset video
+                        video.currentTime = 0;
+                        videoPlayer.style.display = 'none';
+                        videoPreview.style.display = 'block';
+                    });
+                });
+            }
+        });
+        // Intersection Observer for video section
+            const videoSectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Add visible class to the section title
+                        const sectionTitle = entry.target.querySelector('.section-title');
+                        if (sectionTitle) {
+                            sectionTitle.classList.add('visible');
+                        }
+                        
+                        // Add animation to the video preview container
+                        const previewContainer = entry.target.querySelector('.video-preview-container');
+                        if (previewContainer) {
+                            previewContainer.style.opacity = '0';
+                            previewContainer.style.transform = 'translateY(30px)';
+                            
+                            // Delay the animation slightly for a staggered effect
+                            setTimeout(() => {
+                                previewContainer.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                                previewContainer.style.opacity = '1';
+                                previewContainer.style.transform = 'translateY(0)';
+                            }, 300);
+                        }
+                        
+                        // Stop observing after animation is triggered
+                        videoSectionObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.2,  // Trigger when 20% of the element is visible
+                rootMargin: '0px 0px -50px 0px' // Adjust trigger point
+            });
+
+            // Start observing the video section
+            const videoSection = document.querySelector('.video-section');
+            if (videoSection) {
+                // Set initial state
+                const previewContainer = videoSection.querySelector('.video-preview-container');
+                if (previewContainer) {
+                    previewContainer.style.opacity = '0';
+                    previewContainer.style.transform = 'translateY(30px)';
+                }
+                
+                videoSectionObserver.observe(videoSection);
+            }
+    // Intersection Observer for the floating home button
+document.addEventListener('DOMContentLoaded', function() {
+    const homeButton = document.querySelector('.floating-home-button');
+    
+    // Make sure the element exists before proceeding
+    if (!homeButton) return;
+    
+    // Create Intersection Observer
+    const homeButtonObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Add visible class to trigger animation
+                homeButton.classList.add('visible');
+                
+                // Start pulse effect after button is visible
+                startPulseEffect();
+                
+                // Stop observing after animation is triggered
+                homeButtonObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.3,  // Trigger when 30% of the element is visible
+        rootMargin: '0px 0px -50px 0px' // Adjust trigger point
+    });
+    
+    // Start observing the home button
+    homeButtonObserver.observe(homeButton);
+    
+    // Function to handle pulse effect
+    function startPulseEffect() {
+        // Wait 2 seconds before first pulse
+        setTimeout(() => {
+            // Add pulse class
+            homeButton.classList.add('pulse');
+            
+            // Remove pulse after 3 seconds
+            setTimeout(() => {
+                homeButton.classList.remove('pulse');
+                
+                // Schedule next pulse after a random interval (8-15 seconds)
+                const nextPulse = 8000 + Math.random() * 7000;
+                setTimeout(startPulseEffect, nextPulse);
+            }, 3000);
+        }, 2000);
+    }
+    
+    // Add click effect
+    homeButton.addEventListener('click', function() {
+        // Add a quick scale down/up effect when clicked
+        this.style.transform = 'scale(0.97)';
+        setTimeout(() => {
+            this.style.transform = '';
+        }, 150);
+    });
+});
+
+
+  </script>
+  <script src="homeaccount.js"></script>
+</body>
+</html>

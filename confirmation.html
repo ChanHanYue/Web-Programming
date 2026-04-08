@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>MANGALAH - Order Confirmation</title>
+        <link rel="stylesheet" href="confirmation.css">
+        <link rel="stylesheet" href="login.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+        <!-- Include jsPDF library for PDF generation -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+        <!-- ConcertOne font for PDF -->
+        <link rel="preload" href="ConcertOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+        <style>
+            /* Download Invoice Button */
+            .btn-invoice {
+                background-color: #3a86ff;
+                margin-left: 10px;
+                font-family: 'ConcertOne', sans-serif;
+            }
+            
+            .btn-invoice:hover {
+                background-color: #2667cc;
+                box-shadow: 0 4px 12px rgba(58, 134, 255, 0.25);
+            }
+            
+            /* Print styles to ensure ConcertOne font in printed invoice */
+            @media print {
+                body, table, div, p, span {
+                    font-family: 'ConcertOne', sans-serif !important;
+                }
+                
+                .invoice-logo {
+                    font-family: 'ConcertOne', sans-serif !important;
+                    font-weight: bold;
+                }
+            }
+            
+            /* Invoice Preview Modal */
+            .invoice-modal {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                z-index: 1000;
+                justify-content: center;
+                align-items: center;
+            }
+            
+            .invoice-container {
+                background-color: white;
+                width: 90%;
+                max-width: 800px;
+                max-height: 90vh;
+                border-radius: 8px;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+                overflow: auto;
+                position: relative;
+                padding: 20px;
+            }
+            
+            .invoice-close {
+                position: absolute;
+                top: 15px;
+                right: 15px;
+                font-size: 20px;
+                cursor: pointer;
+                height: 30px;
+                width: 30px;
+                background-color: #f5f5f5;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.2s;
+            }
+            
+            .invoice-close:hover {
+                background-color: #e0e0e0;
+            }
+            
+            .invoice-content {
+                padding: 20px;
+            }
+            
+            .invoice-header {
+                display: flex;
+                justify-content: space-between;
+                padding-bottom: 20px;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .invoice-logo {
+                font-size: 24px;
+                font-weight: bold;
+                color: var(--primary);
+            }
+            
+            .invoice-logo span {
+                color: #333;
+            }
+            
+            .invoice-info {
+                text-align: right;
+            }
+            
+            .invoice-title {
+                font-size: 24px;
+                color: #333;
+                margin-bottom: 10px;
+            }
+            
+            .invoice-detail {
+                font-size: 14px;
+                color: #666;
+                margin-bottom: 5px;
+            }
+            
+            .invoice-addresses {
+                display: flex;
+                justify-content: space-between;
+                margin: 20px 0;
+            }
+            
+            .address-block {
+                flex: 1;
+            }
+            
+            .address-title {
+                font-weight: bold;
+                margin-bottom: 5px;
+                color: #666;
+                font-size: 14px;
+            }
+            
+            .address-content {
+                font-size: 14px;
+                line-height: 1.7;
+            }
+            
+            .invoice-items {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+                margin-bottom: 10px;
+            }
+            
+            .invoice-items th {
+                background-color: #f5f5f5;
+                text-align: left;
+                padding: 10px;
+                font-size: 14px;
+                border-bottom: 2px solid #ddd;
+            }
+            
+            .invoice-items td {
+                padding: 10px;
+                border-bottom: 1px solid #eee;
+                font-size: 14px;
+            }
+            
+            .invoice-items .item-description {
+                width: 50%;
+            }
+            
+            .invoice-items .text-right {
+                text-align: right;
+            }
+            
+            .invoice-totals {
+                width: 100%;
+                max-width: 300px;
+                margin-left: auto;
+                font-size: 14px;
+                padding-right: 10px;
+            }
+            
+            .invoice-total-row {
+                display: flex;
+                justify-content: space-between;
+                padding: 5px 0;
+            }
+            
+            .invoice-total-label {
+                font-weight: normal;
+                color: #666;
+            }
+            
+            .invoice-grand-total {
+                font-weight: bold;
+                border-top: 1px solid #ddd;
+                padding-top: 5px;
+                margin-top: 5px;
+                font-size: 16px;
+            }
+            
+            .invoice-footer {
+                margin-top: 30px;
+                padding-top: 20px;
+                border-top: 1px solid #eee;
+                font-size: 14px;
+                color: #666;
+            }
+            
+            .invoice-actions {
+                margin-top: 20px;
+                display: flex;
+                justify-content: flex-end;
+            }
+
+            /* .step-date {
+                white-space: nowrap;
+            } */
+            
+            @media print {
+                .no-print {
+                    display: none;
+                }
+                
+                .invoice-container {
+                    box-shadow: none;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <header>
+        <div class="header-container">
+            <div class="logo">MANGA<span>LAH</span></div>
+            <nav class="nav-center">
+                <ul>
+                    <li><a href="homepage.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="shop.html">Comics</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="shop.html">All</a></li>
+                            <li><a href="categories/mystery.html">Mystery</a></li>
+                            <li><a href="categories/action.html">Action</a></li>
+                            <li><a href="categories/comedy.html">Comedy</a></li>
+                            <li><a href="categories/romance.html">Romance</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="newspage.html">News</a></li>
+                    <li><a href="aboutUs.html">About</a></li>
+                </ul>
+            </nav>
+
+            <nav class="nav-right">
+                <ul>
+                    <li><a href="cartpage.html" class="cart-link">
+                        <span class="cart-count">0</span>
+                        <svg class="cart-icon" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z"/>
+                        </svg>
+                        </a>
+                    </li>
+                    <li><a href="signup.html" class="account-link">Sign Up/Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+        <main class="main-content">
+            <!-- Checkout Steps -->
+            <div class="checkout-steps">
+                <div class="stepp completed">
+                    <div class="stepp-number">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="stepp-label">Cart</div>
+                </div>
+                <div class="stepp completed">
+                    <div class="stepp-number">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="stepp-label">Payment</div>
+                </div>
+                <div class="stepp active">
+                    <div class="stepp-number">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="stepp-label">Confirmation</div>
+                </div>
+            </div>
+
+            <div class="confirmation-container">
+                <div class="success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h1 class="confirmation-title">Order Confirmed!</h1>
+                <p class="confirmation-subtitle">Thank you for your purchase. Your order has been successfully placed.</p>
+                
+                <div class="order-details">
+                    <div class="detail-row">
+                        <div class="detail-label">Order Number:</div>
+                        <div class="detail-value" id="orderId">MGL-123456-7890</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Date:</div>
+                        <div class="detail-value" id="orderDate">May 1, 2025, 10:30 AM</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Payment Method:</div>
+                        <div class="detail-value" id="paymentMethod">Credit/Debit Card</div>
+                    </div>
+                </div>
+                
+                <div class="ordered-items">
+                    <div class="item-header">Your Items</div>
+                    <!-- Order items will be populated here by JavaScript -->
+                    <div id="orderItemsContainer">
+                        <!-- Example item structure -->
+                        <div class="ordered-item">
+                            <img src="/api/placeholder/60/80" alt="Manga" class="item-image">
+                            <div class="item-details">
+                                <div class="item-title">
+                                    One Piece Vol. 98
+                                    <span class="genre-tag tag-shounen">Shounen</span>
+                                </div>
+                                <div class="item-meta">By Eiichiro Oda • Paperback</div>
+                                <div class="item-meta">Quantity: 1</div>
+                            </div>
+                            <div class="item-price">RM45.00</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-summary">
+                    <h3 class="summary-title">Order Summary</h3>
+                    <div class="summary-row">
+                        <div style="font-size: 16px !important;">Subtotal</div>
+                        <div id="subtotal" style="font-size: 16px !important;">RM126.90</div>
+                    </div>
+                    <div class="summary-row">
+                        <div style="font-size: 16px !important;">Shipping</div>
+                        <div id="shipping" style="font-size: 16px !important;">RM0.00</div>
+                    </div>
+                    <div class="summary-row" id="discountRow">
+                        <div style="font-size: 16px !important;">Discount (15%)</div>
+                        <div id="discount" style="font-size: 16px !important;">-RM38.07</div>
+                    </div>
+                    <div class="total-row">
+                        <div style="font-size: 16px !important; color: var(--primary);">Total</div>
+                        <div id="total" style="font-size: 16px !important; color: var(--primary);">RM88.83</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <a href="homepage.html" class="btn btn-secondary">
+                        <i class="fas fa-home"></i> Return to Home
+                    </a>
+                    <a href="#" class="btn" id="trackOrderBtn">
+                        <i class="fas fa-truck"></i> Track Order
+                    </a>
+                    <a href="#" class="btn btn-invoice" id="invoiceBtn">
+                        <i class="fas fa-file-invoice"></i> Download Invoice
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Invoice Preview Modal -->
+        <div class="invoice-modal" id="invoiceModal">
+            <div class="invoice-container">
+                <div class="invoice-close" onclick="closeInvoiceModal()">
+                    <i class="fas fa-times"></i>
+                </div>
+                <div class="invoice-content" id="invoiceContent">
+                    <div class="invoice-header">
+                        <div class="invoice-logo">
+                            MANGA<span>LAH</span>
+                        </div>
+                        <div class="invoice-info">
+                            <div class="invoice-title">INVOICE</div>
+                            <div class="invoice-detail" id="invoiceNumber">Invoice #: INV-123456</div>
+                            <div class="invoice-detail" id="invoiceDate">Date: May 1, 2025</div>
+                            <div class="invoice-detail" id="invoiceOrderNumber">Order #: MGL-123456-7890</div>
+                        </div>
+                    </div>
+                    
+                    <div class="invoice-addresses">
+                        <div class="address-block">
+                            <div class="address-title">FROM:</div>
+                            <div class="address-content">
+                                MANGALAH Sdn. Bhd.<br>
+                                123 Manga Street, Anime District<br>
+                                50000 Kuala Lumpur, Malaysia<br>
+                                +60 3-1234 5678<br>
+                                support@mangalah.com
+                            </div>
+                        </div>
+                        <div class="address-block">
+                            <div class="address-title">TO:</div>
+                            <div class="address-content" id="customerAddress">
+                                ${orderData.customerInfo.name}<br>
+                                ${orderData.customerInfo.address.replace(/\n/g, '<br>')}
+                                ${orderData.customerInfo.phone ? `<br>${orderData.customerInfo.phone}` : ''}
+                                ${orderData.customerInfo.email ? `<br>${orderData.customerInfo.email}` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <table class="invoice-items">
+                        <thead>
+                            <tr>
+                                <th class="item-description">Description</th>
+                                <th>Unit Price</th>
+                                <th>Quantity</th>
+                                <th class="text-right">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoiceItemsContainer">
+                            <!-- Invoice items will be populated here by JavaScript -->
+                        </tbody>
+                    </table>
+                    
+                    <div class="invoice-totals">
+                        <div class="invoice-total-row">
+                            <div class="invoice-total-label">Subtotal:</div>
+                            <div id="invoiceSubtotal">RM126.90</div>
+                        </div>
+                        <div class="invoice-total-row">
+                            <div class="invoice-total-label">Shipping:</div>
+                            <div id="invoiceShipping">RM0.00</div>
+                        </div>
+                        <div class="invoice-total-row" id="invoiceDiscountRow">
+                            <div class="invoice-total-label">Discount (15%):</div>
+                            <div id="invoiceDiscount">-RM38.07</div>
+                        </div>
+                        <div class="invoice-total-row invoice-grand-total">
+                            <div class="invoice-total-label">Total:</div>
+                            <div id="invoiceTotal">RM88.83</div>
+                        </div>
+                    </div>
+                    
+                    <div class="invoice-footer">
+                        <p>
+                            <strong>Payment Method:</strong> <span id="invoicePaymentMethod">Credit/Debit Card</span>
+                        </p>
+                        <p>
+                            Thank you for your purchase! For inquiries, please contact our customer support.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="invoice-actions no-print">
+                    <button class="btn" onclick="printInvoice()">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                    <button class="btn btn-invoice" onclick="downloadPDF()">
+                        <i class="fas fa-download"></i> Download PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Payment method display names mapping
+            const paymentMethodMap = {
+                card: 'Credit/Debit Card',
+                grabpay: 'GrabPay',
+                tng: 'TNG E-Wallet'
+            };
+            
+            // Store order details globally for invoice generation
+            let orderData = {
+            orderId: '',
+            orderDate: '',
+            paymentMethod: '',
+            items: [],
+            summary: {
+            subtotal: 0,
+            shipping: 0,
+            discount: 0,
+            total: 0
+            },
+            // MODIFY THIS SECTION ONLY
+            customerInfo: getCustomerInfoFromProfile() // Add this line
+            };
+
+            function getCustomerInfoFromProfile() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser')) || {};
+            const rawAddress = currentUser.shippingAddress || 'Address not provided';
+
+            // Format address with both address lines
+            const addressLine1 = currentUser.addressLine1 || '';
+            const addressLine2 = currentUser.addressLine2 || '';
+
+            // Format address with postcode on new line
+            const formattedAddress = addressLine2 
+                ? `${addressLine1}\n${addressLine2}` 
+                : addressLine1;
+
+            return {
+                name: `${currentUser.firstname || ''} ${currentUser.lastname || ''}`.trim(),
+                email: currentUser.email || '',
+                address: formattedAddress,
+                phone: currentUser.phone || '',
+            };
+            }
+
+            
+        
+            document.addEventListener('DOMContentLoaded', function() {
+                // Get order details from localStorage
+                const storedOrderDetails = JSON.parse(localStorage.getItem('orderDetails')) || {};
+                
+                // Merge stored order details with default values
+                orderData = {
+                ...orderData, // Keep default structure
+                ...storedOrderDetails, // Preserve existing order data
+                customerInfo: getCustomerInfoFromProfile() // Force fresh profile data
+                };
+                
+                // Display order ID
+                const orderIdElement = document.getElementById('orderId');
+                if (orderIdElement) {
+                    orderIdElement.textContent = orderData.orderId || 'MGL-123456-7890';
+                }
+                
+                // Format date
+                const orderDateElement = document.getElementById('orderDate');
+                if (orderDateElement) {
+                    let formattedDate;
+                    if (orderData.orderDate) {
+                        const date = new Date(orderData.orderDate);
+                        formattedDate = date.toLocaleDateString('en-MY', {
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        });
+                    } else {
+                        formattedDate = new Date().toLocaleDateString('en-MY', {
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        });
+                    }
+                    orderDateElement.textContent = formattedDate;
+                }
+                
+                // Display payment method with friendly name
+                const paymentMethodElement = document.getElementById('paymentMethod');
+                if (paymentMethodElement) {
+                    paymentMethodElement.textContent = 
+                        paymentMethodMap[orderData.paymentMethod] || orderData.paymentMethod || 'Credit/Debit Card';
+                }
+                
+                // Display ordered items
+                displayOrderItems(orderData.items);
+                
+                // Display order summary
+                displayOrderSummary(orderData.summary);
+                
+                // Track order button
+                const trackOrderBtn = document.getElementById('trackOrderBtn');
+                if (trackOrderBtn) {
+                    trackOrderBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        showTrackingModal();
+                        // alert('Order tracking will be available soon!'); 
+                    });
+                }
+                
+                // Invoice button
+                const invoiceBtn = document.getElementById('invoiceBtn');
+                if (invoiceBtn) {
+                    invoiceBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        showInvoiceModal();
+                    });
+                }
+                
+                // Update cart count
+                updateCartCount();
+            });
+            
+            function displayOrderItems(items) {
+                const container = document.getElementById('orderItemsContainer');
+                if (!container) return;
+                
+                if (!items || items.length === 0) {
+                    // Create sample items if no items exist
+                    items = [
+                        {
+                            title: 'One Piece Vol. 98',
+                            author: 'Eiichiro Oda',
+                            format: 'Paperback',
+                            genre: 'Shounen',
+                            price: 45.00,
+                            quantity: 1,
+                            image: '/api/placeholder/60/80'
+                        },
+                        {
+                            title: 'Demon Slayer Vol. 5',
+                            author: 'Koyoharu Gotouge',
+                            format: 'Paperback',
+                            genre: 'Fantasy',
+                            price: 39.90,
+                            quantity: 2,
+                            image: '/api/placeholder/60/80'
+                        }
+                    ];
+                    // Update stored order data
+                    orderData.items = items;
+                }
+                
+                container.innerHTML = items.map(item => {
+                    const genreClass = getGenreClass(item.genre);
+                    return `
+                        <div class="ordered-item">
+                            <img src="${item.image || '/api/placeholder/60/80'}" 
+                                 alt="${item.title}" 
+                                 class="item-image"
+                                 onerror="this.src='/api/placeholder/60/80'">
+                            <div class="item-details">
+                                <div class="item-title">
+                                    ${item.title}
+                                    ${item.genre ? `<span class="genre-tag ${genreClass}">${item.genre}</span>` : ''}
+                                </div>
+                                <div class="item-meta">
+                                    ${item.author ? `By ${item.author} • ` : ''}
+                                    ${item.format || 'Paperback'}
+                                </div>
+                                <div class="item-meta">Quantity: ${item.quantity}</div>
+                            </div>
+                            <div class="item-price">RM${(item.price * item.quantity).toFixed(2)}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        
+            function getGenreClass(genre) {
+                if (!genre) return 'tag-other';
+                const lowerGenre = genre.toLowerCase();
+                if (lowerGenre.includes('shounen')) return 'tag-shounen';
+                if (lowerGenre.includes('fantasy')) return 'tag-fantasy';
+                if (lowerGenre.includes('mystery')) return 'tag-mystery';
+                if (lowerGenre.includes('romance')) return 'tag-romance';
+                return 'tag-other';
+            }
+            
+            function displayOrderSummary(summary) {
+                if (!summary || Object.keys(summary).length === 0) {
+                    // Create sample summary if none exists
+                    summary = {
+                        subtotal: 124.80,
+                        shipping: 10.00,
+                        discount: 20.22,
+                        total: 114.58
+                    };
+                    // Update stored order data
+                    orderData.summary = summary;
+                }
+                
+                // Subtotal
+                setElementContent('#subtotal', `RM${parseFloat(summary.subtotal).toFixed(2)}`);
+                
+                // Shipping (handle free shipping)
+                const shippingValue = parseFloat(summary.shipping) > 0 
+                    ? `RM${parseFloat(summary.shipping).toFixed(2)}`
+                    : 'FREE';
+                setElementContent('#shipping', shippingValue);
+                
+                // Discount
+                const discountElement = document.getElementById('discount');
+                const discountRow = document.getElementById('discountRow');
+                if (discountElement && discountRow) {
+                    const discount = parseFloat(summary.discount);
+                    if (discount > 0) {
+                        discountElement.textContent = `-RM${discount.toFixed(2)}`;
+                        discountRow.style.display = 'flex';
+                    } else {
+                        discountRow.style.display = 'none';
+                    }
+                }
+                
+                // Total
+                setElementContent('#total', `RM${parseFloat(summary.total).toFixed(2)}`);
+            }
+        
+            function setElementContent(selector, text) {
+                const element = document.querySelector(selector);
+                if (element) element.textContent = text;
+            }
+            
+            function updateCartCount() {
+                const cartCountElement = document.querySelector('.cart-count');
+                if (cartCountElement) cartCountElement.textContent = '0';
+            }
+            
+            // Invoice Modal Functions
+            function showInvoiceModal() {
+                const modal = document.getElementById('invoiceModal');
+                if (modal) {
+                    // Update invoice content
+                    populateInvoice();
+                    
+                    // Show modal
+                    modal.style.display = 'flex';
+                }
+            }
+            
+            function closeInvoiceModal() {
+                const modal = document.getElementById('invoiceModal');
+                if (modal) {
+                    modal.style.display = 'none';
+                }
+            }
+            
+            function populateInvoice() {
+                // Populate invoice number and date
+                const invoiceNumber = 'INV-' + orderData.orderId.replace('MGL-', '');
+                setElementContent('#invoiceNumber', 'Invoice #: ' + invoiceNumber);
+                
+                // Format invoice date
+                const invoiceDateStr = orderData.orderDate 
+                    ? new Date(orderData.orderDate).toLocaleDateString('en-MY', { year: 'numeric', month: 'long', day: 'numeric' })
+                    : new Date().toLocaleDateString('en-MY', { year: 'numeric', month: 'long', day: 'numeric' });
+                setElementContent('#invoiceDate', 'Date: ' + invoiceDateStr);
+                
+                // Set order number
+                setElementContent('#invoiceOrderNumber', 'Order #: ' + orderData.orderId);
+                
+                // Populate customer address
+                const customerAddressEl = document.getElementById('customerAddress');
+                if (customerAddressEl && orderData.customerInfo) {
+                    customerAddressEl.innerHTML = `
+                    ${orderData.customerInfo.name}<br>
+                    ${orderData.customerInfo.address.replace(/\n/g, '<br>')}<br>
+                    ${orderData.customerInfo.phone ? ` ${orderData.customerInfo.phone}<br>` : ''}
+                    ${orderData.customerInfo.email}
+                    `;
+                }
+                
+                // Populate invoice items
+                const invoiceItemsContainer = document.getElementById('invoiceItemsContainer');
+                if (invoiceItemsContainer && orderData.items && orderData.items.length > 0) {
+                    invoiceItemsContainer.innerHTML = orderData.items.map(item => `
+                        <tr>
+                            <td class="item-description">${item.title} (${item.format || 'Paperback'})</td>
+                            <td>RM${parseFloat(item.price).toFixed(2)}</td>
+                            <td>${item.quantity}</td>
+                            <td class="text-right">RM${(parseFloat(item.price) * item.quantity).toFixed(2)}</td>
+                        </tr>
+                    `).join('');
+                }
+                
+                // Populate totals
+                setElementContent('#invoiceSubtotal', 'RM' + parseFloat(orderData.summary.subtotal).toFixed(2));
+                
+                const invoiceShippingValue = parseFloat(orderData.summary.shipping) > 0 
+                    ? 'RM' + parseFloat(orderData.summary.shipping).toFixed(2)
+                    : 'FREE';
+                setElementContent('#invoiceShipping', invoiceShippingValue);
+                
+                // Discount
+                const invoiceDiscountEl = document.getElementById('invoiceDiscount');
+                const invoiceDiscountRow = document.getElementById('invoiceDiscountRow');
+                if (invoiceDiscountEl && invoiceDiscountRow) {
+                    const discount = parseFloat(orderData.summary.discount);
+                    if (discount > 0) {
+                        invoiceDiscountEl.textContent = `-RM${discount.toFixed(2)}`;
+                        invoiceDiscountRow.style.display = 'flex';
+                    } else {
+                        invoiceDiscountRow.style.display = 'none';
+                    }
+                }
+                
+                // Total
+                setElementContent('#invoiceTotal', 'RM' + parseFloat(orderData.summary.total).toFixed(2));
+                
+                // Payment method
+                const paymentMethodName = paymentMethodMap[orderData.paymentMethod] || orderData.paymentMethod || 'Credit/Debit Card';
+                setElementContent('#invoicePaymentMethod', paymentMethodName);
+            }
+            
+            function printInvoice() {
+                // Add ConcertOne font style to the invoice content before printing
+                const invoiceContent = document.getElementById('invoiceContent');
+                if (invoiceContent) {
+                    invoiceContent.style.fontFamily = "'ConcertOne', sans-serif";
+                }
+                window.print();
+            }
+            
+            // PDF Generation
+            function downloadPDF() {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                // Attempt to add the ConcertOne font to the PDF
+                // For proper font embedding, the font file should be available in your project
+                try {
+                    // The actual implementation of font loading depends on your environment
+                    // This is a placeholder for custom font loading
+                    doc.addFont('ConcertOne-Regular.ttf', 'ConcertOne', 'normal');
+                    doc.setFont('ConcertOne');
+                } catch (e) {
+                    console.log('Using default font as ConcertOne not available for PDF: ', e);
+                    // Fall back to a sans-serif font if ConcertOne cannot be loaded
+                    doc.setFont('helvetica');
+                }
+                
+                // Set document properties
+                doc.setProperties({
+                    title: `MANGALAH Invoice ${orderData.orderId}`,
+                    subject: 'Invoice',
+                    author: 'MANGALAH',
+                    creator: 'MANGALAH Invoice System'
+                });
+                
+                // Add logo/header
+                doc.setFontSize(20);
+                doc.setTextColor(230, 36, 41);
+                doc.text('MANGALAH', 15, 20);
+                doc.setTextColor(0, 0, 0);
+                
+                // Add invoice title and details
+                doc.setFontSize(16);
+                doc.text('INVOICE', 160, 20);
+                
+                doc.setFontSize(10);
+                const invoiceNumber = 'Invoice #: INV-' + orderData.orderId.replace('MGL-', '');
+                doc.text(invoiceNumber, 160, 25);
+                
+                const invoiceDateStr = orderData.orderDate 
+                    ? new Date(orderData.orderDate).toLocaleDateString('en-MY', { year: 'numeric', month: 'long', day: 'numeric' })
+                    : new Date().toLocaleDateString('en-MY', { year: 'numeric', month: 'long', day: 'numeric' });
+                doc.text('Date: ' + invoiceDateStr, 160, 30);
+                
+                doc.text('Order #: ' + orderData.orderId, 160, 35);
+                
+                // Add from/to addresses
+                doc.setFontSize(10);
+                doc.text('FROM:', 15, 40);
+                doc.text('MANGALAH Sdn. Bhd.', 15, 45);
+                doc.text('123 Manga Street, Anime District', 15, 50);
+                doc.text('50000 Kuala Lumpur, Malaysia', 15, 55);
+                doc.text('+60 3-1234 5678', 15, 60);
+                doc.text('support@mangalah.com', 15, 65);
+                
+                let yPosition = 45;
+                doc.text('TO:', 120, 40);
+                doc.text(orderData.customerInfo?.name || 'Customer Name', 120, yPosition); yPosition += 5;
+
+                // doc.text(orderData.customerInfo ? orderData.customerInfo.address : 'Customer Address Line 1', 120, 50);
+                const addressLines = doc.splitTextToSize(
+                orderData.customerInfo?.address || 'Address not provided', 
+                    70 // Max width in units
+                );
+
+                addressLines.forEach(line => {
+                doc.text(line, 120, yPosition);
+                yPosition += 5;
+                });
+
+                if (orderData.customerInfo?.phone) {
+                doc.text(`${orderData.customerInfo.phone}`, 120, yPosition);
+                yPosition += 5;
+                }
+
+                // Email
+                doc.text(orderData.customerInfo?.email || 'No email provided', 120, yPosition);
+                yPosition += 10;
+                
+                // Add items table
+                const tableHeaders = [['Description', 'Unit Price', 'Quantity', 'Amount']];
+                
+                const tableData = orderData.items.map(item => [
+                    `${item.title} (${item.format || 'Paperback'})`,
+                    `RM${parseFloat(item.price).toFixed(2)}`,
+                    item.quantity.toString(),
+                    `RM${(parseFloat(item.price) * item.quantity).toFixed(2)}`
+                ]);
+                
+                // Add items table with font settings
+                doc.autoTable({
+                    head: tableHeaders,
+                    body: tableData,
+                    startY: 75,
+                    theme: 'grid',
+                    headStyles: {
+                        fillColor: [240, 240, 240],
+                        textColor: [0, 0, 0],
+                        fontStyle: 'bold',
+                        font: 'ConcertOne' // Set font for header
+                    },
+                    styles: {
+                        fontSize: 9,
+                        font: 'ConcertOne' // Set font for body
+                    },
+                    didDrawCell: (data) => {
+                        // Additional cell customization if needed
+                    }
+                });
+                
+                // Add totals
+                const finalY = doc.lastAutoTable.finalY + 10;
+                
+                // Define positions
+                const leftCol = 130;
+                const rightCol = 180;
+                
+                // Add subtotal, shipping, discount, total
+                doc.text('Subtotal:', leftCol, finalY);
+                doc.text(`RM${parseFloat(orderData.summary.subtotal).toFixed(2)}`, rightCol, finalY, { align: 'right' });
+                
+                const shippingValue = parseFloat(orderData.summary.shipping) > 0 
+                    ? `RM${parseFloat(orderData.summary.shipping).toFixed(2)}`
+                    : 'FREE';
+                doc.text('Shipping:', leftCol, finalY + 5);
+                doc.text(shippingValue, rightCol, finalY + 5, { align: 'right' });
+                
+                let currentY = finalY + 10;
+                
+                // Add discount if applicable
+                const discount = parseFloat(orderData.summary.discount);
+                if (discount > 0) {
+                    doc.text('Discount (15%):', leftCol, finalY + 10);
+                    doc.text(`-RM${discount.toFixed(2)}`, rightCol, finalY + 10, { align: 'right' });
+                    currentY += 5;
+                }
+                
+                // Add line before total
+                doc.line(leftCol, currentY + 2, rightCol, currentY + 2);
+                
+                // Add total
+                doc.setFontSize(12);
+                doc.text('Total:', leftCol, currentY + 9);
+                doc.text(`RM${parseFloat(orderData.summary.total).toFixed(2)}`, rightCol, currentY + 9, { align: 'right' });
+                
+                // Add payment method and footer
+                doc.setFontSize(10);
+                currentY += 20;
+                const paymentMethodName = paymentMethodMap[orderData.paymentMethod] || orderData.paymentMethod || 'Credit/Debit Card';
+                doc.text(`Payment Method: ${paymentMethodName}`, 15, currentY);
+                
+                doc.text('Thank you for your purchase! For inquiries, please contact our customer support.', 15, currentY + 10);
+                
+                // Save the PDF
+                doc.save(`MANGALAH-Invoice-${orderData.orderId}.pdf`);
+            }
+            
+            // Close invoice modal when clicking outside
+            window.onclick = function(event) {
+                const modal = document.getElementById('invoiceModal');
+                if (event.target === modal) {
+                    closeInvoiceModal();
+                }
+            };
+            
+            // Close invoice modal when pressing Escape
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') {
+                    closeInvoiceModal();
+                }
+            });
+
+            // Add this function to show the tracking modal
+            function showTrackingModal() {
+    const modal = document.createElement('div');
+    modal.className = 'tracking-modal';
+    
+    // Get the actual order date from orderData or use current date if not available
+    const orderDate = orderData.orderDate ? new Date(orderData.orderDate) : new Date();
+    
+    // Format the order date for display (same for both Order Placed and Processing)
+    const formattedOrderDate = orderDate.toLocaleDateString('en-MY', { 
+        day: 'numeric', 
+        month: 'short', 
+        hour: '2-digit', 
+        minute: '2-digit' 
+    });
+
+    modal.innerHTML = `
+        <div class="tracking-container">
+            <div class="tracking-close" onclick="closeTrackingModal()">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="tracking-content">
+                <div class="tracking-header">
+                    <h2><i class="fas fa-truck"></i> Track Your Order</h2>
+                    <div class="order-number">Order #: ${orderData.orderId}</div>
+                </div>
+                
+                <!-- Rest of your existing tracking modal HTML -->
+                <div class="tracking-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <div class="step completed">
+                            <div class="step-icon"><i class="fas fa-check"></i></div>
+                            <div class="step-label">Order Placed</div>
+                            <div class="step-date">${formattedOrderDate}</div>
+                        </div>
+                        <div class="step completed">
+                            <div class="step-icon"><i class="fas fa-check"></i></div>
+                            <div class="step-label">Processing</div>
+                            <div class="step-date">${formattedOrderDate}</div>
+                        </div>
+                        <div class="step ${getStepClass(2)}">
+                            <div class="step-icon">${getStepIcon(2)}</div>
+                            <div class="step-label">Shipping</div>
+                            <div class="step-date">${getStepDate(2)}</div>
+                        </div>
+                        <div class="step ${getStepClass(3)}">
+                            <div class="step-icon">${getStepIcon(3)}</div>
+                            <div class="step-label">In Transit</div>
+                            <div class="step-date">${getStepDate(3)}</div>
+                        </div>
+                        <div class="step ${getStepClass(4)}">
+                            <div class="step-icon">${getStepIcon(4)}</div>
+                            <div class="step-label">Out for Delivery</div>
+                            <div class="step-date">${getStepDate(4)}</div>
+                        </div>
+                        <div class="step ${getStepClass(5)}">
+                            <div class="step-icon">${getStepIcon(5)}</div>
+                            <div class="step-label">Delivered</div>
+                            <div class="step-date">${getStepDate(5)}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Package Details section - unchanged -->
+                <div class="tracking-details">
+                    <div class="detail-card">
+                        <h3><i class="fas fa-box-open"></i> Package Details</h3>
+                        <div class="detail-row">
+                            <span>Items:</span>
+                            <span>${orderData.items.length} manga</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Dimensions:</span>
+                            <span>22 × 15 × 5 cm</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Shipping Details section - unchanged -->
+                    <div class="detail-card">
+                        <h3><i class="fas fa-map-marker-alt"></i> Shipping Details</h3>
+                    <div class="shipping-address">
+                        ${orderData.customerInfo.name}<br>
+                        ${orderData.customerInfo.address.replace(/\n/g, '<br>')}${orderData.customerInfo.phone ? `<br><i class="fas fa-phone"></i> ${orderData.customerInfo.phone}` : ''}
+                        <br><i class="fas fa-envelope"></i> ${orderData.customerInfo.email}
+                    </div>
+                        <div class="courier-info">
+                            <div class="courier-logo">
+                                <img src="image/gdex.jpg" alt="Courier">
+                            </div>
+                            <div class="courier-text">
+                                Shipped via GDEX Express<br>
+                                Tracking #: GDX${orderData.orderId.replace('MGL-', '').replace('-', '')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tracking Actions section - unchanged -->
+                <div class="tracking-actions">
+                    <button class="btn" onclick="contactSupport()">
+                        <i class="fas fa-headset"></i> Contact Support
+                    </button>
+                    <button class="btn btn-primary" onclick="printTracking()">
+                        <i class="fas fa-print"></i> Print Details
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    
+    // Animate progress bar
+    setTimeout(() => {
+        const progressFill = document.getElementById('progressFill');
+        const progress = calculateOrderProgress();
+        progressFill.style.width = `${progress}%`;
+    }, 100);
+}
+
+function closeTrackingModal() {
+    const modal = document.querySelector('.tracking-modal');
+    if (modal) {
+        modal.remove();
+    }
+}
+
+function calculateOrderProgress() {
+    // Simulate order progress (in a real app, this would come from backend)
+    const orderDate = orderData.orderDate ? new Date(orderData.orderDate) : new Date();
+    const daysSinceOrder = Math.floor((new Date() - orderDate) / (1000 * 60 * 60 * 24));
+    
+    if (daysSinceOrder > 7) return 100;
+    if (daysSinceOrder > 5) return 80;
+    if (daysSinceOrder > 3) return 60;
+    if (daysSinceOrder > 1) return 40;
+    return 20;
+}
+
+function getStepClass(step) {
+    const progress = calculateOrderProgress();
+    if (progress >= step * 20) return 'completed';
+    if (progress >= (step - 1) * 20) return 'active';
+    return '';
+}
+
+function getStepIcon(step) {
+    const stepClass = getStepClass(step);
+    if (stepClass === 'completed') return '<i class="fas fa-check"></i>';
+    if (stepClass === 'active') return '<i class="fas fa-spinner fa-pulse"></i>';
+    return '<i class="far fa-clock"></i>';
+}
+
+function getStepDate(step) {
+    const orderDate = orderData.orderDate ? new Date(orderData.orderDate) : new Date();
+    const daysToAdd = step;
+
+    if (getStepClass(step) === '') return '' + formatTrackingDate(orderDate, daysToAdd, step);
+    if (getStepClass(step) === 'active') return 'Processing...';
+    
+    return formatTrackingDate(orderDate, daysToAdd, step);
+}
+
+function formatTrackingDate(orderDate, daysToAdd, step) {
+    const date = new Date(orderDate);
+    date.setDate(date.getDate() + daysToAdd);
+    
+    // Set specific times based on tracking step
+    switch(step) {
+        case 3: // In Transit
+            date.setHours(10, 0); // 10:00 AM
+            break;
+        case 4: // Out for Delivery
+            date.setHours(14, 30); // 2:30 PM
+            break;
+        case 5: // Delivered
+            date.setHours(17, 45); // 5:45 PM
+            break;
+        default: // Order Placed/Processing (keep original 9:19 PM)
+            date.setHours(21, 19); 
+    }
+
+        // Format with day, short month, time with AM/PM
+        const day = date.getDate();
+    const month = date.toLocaleString('default', { month: 'short' });
+    let hours = date.getHours();
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    const ampm = hours >= 12 ? 'pm' : 'am';
+    hours = hours % 12;
+    hours = hours ? hours : 12; // the hour '0' should be '12'
+    
+    return `${day} ${month}, ${hours}:${minutes}${ampm}`;
+    
+    // const options = { 
+    //     day: 'numeric', 
+    //     month: 'short', 
+    //     hour: 'numeric', 
+    //     minute: '2-digit', 
+    //     hour24: true 
+    // };
+
+    // const dateString = date.toLocaleDateString('en-GB', options)
+    // .replace(/(\d+:\d+)([AP]M)/, '$1$2')
+    // .replace(/(\d+)([AP]M)/, '$1 $2'); // Add space before AM/PM if needed
+    
+    // return dateString;
+}
+
+function formatShippingAddress() {
+    if (!orderData.customerInfo) return 'No shipping address provided';
+    
+    return `
+        ${orderData.customerInfo.name}<br>
+        ${orderData.customerInfo.address}<br>
+        ${orderData.customerInfo.city}, ${orderData.customerInfo.postalCode}
+        ${orderData.customerInfo.country}<br>
+        <i class="fas fa-phone"></i> ${orderData.customerInfo.phone || 'Not provided'}
+    `;
+}
+
+function triggerConfetti() {
+    // Basic confetti burst
+    confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+    });
+
+    // Create a few more bursts for better effect
+    setTimeout(() => {
+        confetti({
+            particleCount: 50,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0 }
+        });
+        confetti({
+            particleCount: 50,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1 }
+        });
+    }, 250);
+
+    // colorful bursts
+    const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff'];
+    colors.forEach((color, i) => {
+        setTimeout(() => {
+            confetti({
+                particleCount: 30,
+                angle: 90,
+                spread: 45,
+                origin: { y: 0.6 },
+                colors: [color],
+                startVelocity: 45 - (i * 5)
+            });
+        }, i * 150);
+    });
+}
+
+// Trigger when page loads
+document.addEventListener('DOMContentLoaded', triggerConfetti);
+
+function contactSupport() {
+    alert('Contact our support team at support@mangalah.com or call +6012-3456789');
+}
+
+function printTracking() {
+    window.print();
+}
+        </script>
+        <script src="homeaccount.js"></script>
+    </body>
+</html>

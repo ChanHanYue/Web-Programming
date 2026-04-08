@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Return Form | Book Haven</title>
+    <link rel="stylesheet" href="login.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #4fc3f7;
+            --text: #333;
+            --light-bg: #f8f9fa;
+            --border: #e0e0e0;
+            --highlight: #ffcc00;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .header h1 {
+            color: var(--secondary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .form-container h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-container label {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            display: block;
+            margin-top: 10px;
+        }
+
+        .form-container input, .form-container select, .form-container textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            font-size: 1.1rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+
+        .form-container textarea {
+            height: 100px;
+        }
+
+        .form-container .button {
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 20px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .form-container .button:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Print button */
+        .print-button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .print-button:hover {
+            background-color: #45a049;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        
+        /* back button */
+        .back-btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Online Return Form</h1>
+        <p>Please fill out the form to initiate your return process</p>
+    </div>
+
+    <div class="form-container">
+        <h2>Return Request Form</h2>
+        <form id="returnForm">
+            <!-- Customer Information -->
+            <label for="name">Your Full Name:</label>
+            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+
+            <label for="orderNumber">Order Number:</label>
+            <input type="text" id="orderNumber" name="orderNumber" required placeholder="Enter your order number">
+
+            <!-- Items to return -->
+            <label for="item">Item(s) to Return:</label>
+            <textarea id="item" name="item" required placeholder="Enter the items you wish to return"></textarea>
+
+            <!-- Reason for return -->
+            <label for="reason">Reason for Return:</label>
+            <select id="reason" name="reason" required>
+                <option value="">Please select a reason</option>
+                <option value="Damaged">Damaged Item</option>
+                <option value="Wrong Item">Wrong Item Delivered</option>
+                <option value="No longer needed">No longer needed</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <!-- Additional Comments -->
+            <label for="comments">Additional Comments:</label>
+            <textarea id="comments" name="comments" placeholder="Provide any additional comments"></textarea>
+
+            <!-- Submit button -->
+            <button type="submit" class="button">Submit Return Request</button>
+        </form>
+
+        <a href="faqReturns.html" class="back-btn">Back to Return</a>
+        <!-- Print Button -->
+        <button class="print-button" onclick="printForm()">Print Return Form</button>
+        <button class="print-button" onclick="generatePDF()">Download as PDF</button>
+        
+    </div>
+
+    <script>
+        // Function to print the form
+        function printForm() {
+            window.print();
+        }
+
+function generatePDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    // Header Section
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(16);
+    doc.text('Return Form', 105, 15, { align: 'center' });
+
+    // Fetch form values
+    const name = document.getElementById('name').value ;
+    const orderNumber = document.getElementById('orderNumber').value ;
+    const item = document.getElementById('item').value ;
+    const reason = document.getElementById('reason').value ;
+    const comments = document.getElementById('comments').value ;
+
+    // Field Sections
+    const fields = [
+        { label: 'Full Name', value: name },
+        { label: 'Order Number', value: orderNumber },
+        { label: 'Item(s) to Return', value: item },
+        { label: 'Reason for Return', value: reason },
+        { label: 'Additional Comments', value: comments },
+    ];
+
+    let y = 30; // Initial Y position
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(12);
+
+    fields.forEach((field) => {
+        // Draw a box around the field
+        doc.setDrawColor(0); // Black color
+        doc.setLineWidth(0.5);
+        doc.rect(10, y, 190, 20);
+
+        // Add labels and values inside the box
+        doc.setFont('helvetica', 'bold');
+        doc.text(`${field.label}:`, 12, y + 7);
+        doc.setFont('helvetica', 'normal');
+        doc.text(field.value, 12, y + 14);
+
+        y += 25; // Move down for the next field
+    });
+
+    // Footer Section
+    doc.setFont('helvetica', 'italic');
+    doc.setFontSize(10);
+    doc.text('Thank you for providing the return information.', 105, y + 10, { align: 'center' });
+
+    // Save PDF
+    doc.save('return_form.pdf');
+}
+
+
+
+        // Form submission (you can add custom logic here)
+        document.getElementById('returnForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            alert('Your return request has been submitted!');
+        });
+    </script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+        <script src="homeaccount.js"></script>
+</body>
+</html>

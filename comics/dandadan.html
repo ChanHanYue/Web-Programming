@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dandadan | MANGALAH</title>
+    <link rel="stylesheet" href="../product.css">
+    <link rel="stylesheet" href="../login.css">
+    <link rel="stylesheet" href="../shop.css">
+    <link rel="stylesheet" href="../wishlist.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">MANGA<span>LAH</span></div>
+            <nav class="nav-center">
+                <ul>
+                    <li><a href="../homepage.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="../shop.html">Comics</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../shop.html">All</a></li>
+                            <li><a href="../categories/mystery.html">Mystery</a></li>
+                            <li><a href="../categories/action.html">Action</a></li>
+                            <li><a href="../categories/comedy.html">Comedy</a></li>
+                            <li><a href="../categories/romance.html">Romance</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../newspage.html">News</a></li>
+                    <li><a href="../aboutUs.html">About</a></li>
+                </ul>
+            </nav>
+
+            <nav class="nav-right">
+                <ul>
+                    <li><a href="../cartpage.html" class="cart-link">
+                        <span class="cart-count">0</span>
+                        <svg class="cart-icon" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z"/>
+                        </svg>
+                        </a>
+                    </li>
+                    <li><a href="../signup.html" class="account-link">Sign Up/Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../homepage.html">Home</a> &gt;
+            <a href="../shop.html">Comics</a> &gt;
+            <a href="../categories/comedy.html">Comedy</a> &gt;
+            <a href="../categories/mystery.html">Mystery</a> &gt;
+            <span>Dandadan</span>
+        </div>
+    </div>
+
+    <!-- Product Section -->
+    <section class="product-section">
+        <div class="container">
+            <!-- Product Layout -->
+            <div class="product-layout">
+                <!-- Left Side - Product Images -->
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="main-product-image" src="../image/dandadan/vol1.jpg" alt="Jujutsu Kaisen Volume 1">
+                    </div>
+                    <div class="image-thumbnails">
+                        <div class="thumbnail active" data-volume="1">
+                            <img src="../image/dandadan/vol1.jpg" alt="Volume 1" onclick="changeVolume(1)">
+                        </div>
+                        <div class="thumbnail" data-volume="2">
+                            <img src="../image/dandadan/vol2.jpg" alt="Volume 2" onclick="changeVolume(2)">
+                        </div>
+                        <div class="thumbnail" data-volume="3">
+                            <img src="../image/dandadan/vol3.jpg" alt="Volume 3" onclick="changeVolume(3)">
+                        </div>
+                        <div class="thumbnail" data-volume="4">
+                            <img src="../image/dandadan/vol4.jpg" alt="Volume 4" onclick="changeVolume(4)">
+                        </div>
+                        <div class="thumbnail" data-volume="5">
+                            <img src="../image/dandadan/vol5.jpg" alt="Volume 5" onclick="changeVolume(5)">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Product Details -->
+                <div class="product-details">
+                    <div class="product-title-container">
+                        <h1 class="product-title">Dandadan <span id="volume-number">Vol. 1</span></h1>
+                        <div class="product-categories">
+                            <span class="tag-comedy">Comedy</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="stars">★★★★⯪</div>
+                        <span>(10 reviews)</span>
+                    </div>
+
+
+                    <div class="product-price">
+                        <span class="current-price" id="current-price">RM50</span>
+                    </div>
+
+                    <div class="volume-selection">
+                        <h3>Select Volume:</h3>
+                        <div class="volume-options">
+                            <select id="volume-selector" onchange="changeVolume(this.value)">
+                                <option value="1">Volume 1</option>
+                                <option value="2">Volume 2</option>
+                                <option value="3">Volume 3</option>
+                                <option value="4">Volume 4</option>
+                                <option value="5">Volume 5</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button onclick="decreaseQuantity()">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10">
+                            <button onclick="increaseQuantity()">+</button>
+                        </div>
+                        
+                        <button class="add-to-cart-btn">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                        
+                        <button class="wishlist-btn">Add to Wishlist</button>
+                    
+                    </div>
+
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <span class="label">Author:</span>
+                            <span class="value">Yukinobu Tatsu</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Publisher:</span>
+                            <span class="value">Viz Media LLC</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Language:</span>
+                            <span class="value">English</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">ISBN:</span>
+                            <span class="value" id="isbn">9781974734634</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Release Date:</span>
+                            <span class="value" id="release-date">October 11, 2022</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Description -->
+            <div class="product-description">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="openTab(event, 'description')">Description</button>
+                    <button class="tab-btn" onclick="openTab(event, 'details')">Details</button>
+                    <button class="tab-btn" onclick="openTab(event, 'reviews')">Reviews (10)</button>
+                </div>
+
+                <div id="description" class="tab-content active">
+                    <h3>About Dandadan</h3>
+                    <p>A nerd must fight powerful spirits and aliens all vying for the secret power of his “family jewel,” so who better to fight alongside him than his high school crush and a spirit granny?!</p>
+                    
+                    <p id="volume-description">
+                        <strong>Volume 1:</strong> Momo Ayase and Okarun are on opposite sides of the paranormal spectrum regarding what they’ll believe in and what they won’t. Their quest to prove each other wrong leads them down a path of secret crushes and paranormal battles they’ll have to participate in to believe!
+                    </p>
+                </div>
+
+                <div id="details" class="tab-content">
+                    <h3>Product Details</h3>
+                    <table class="details-table">
+                        <tr>
+                            <th>Series</th>
+                            <td>Dandadan</td>
+                        </tr>
+                        <tr>
+                            <th>Format</th>
+                            <td>Paperback</td>
+                        </tr>
+                        <tr>
+                            <th>Pages</th>
+                            <td id="page-count">208</td>
+                        </tr>
+                        <tr>
+                            <th>Dimensions</th>
+                            <td>5 x 7.5 inches</td>
+                        </tr>
+                        <tr>
+                            <th>Age Rating</th>
+                            <td>13+</td>
+                        </tr>
+                        <tr>
+                            <th>Genre</th>
+                            <td>Comedy, Mystery</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div id="reviews" class="tab-content">
+                <h3>Customer Reviews</h3>
+                <div class="review-stats">
+                    <div class="average-rating">
+                        <span class="rating-number">4.9</span>
+                        <div class="stars">★★★★⯪</div>
+                        <span>Based on 10 reviews</span>
+                    </div>
+                    <div class="rating-breakdown">
+                        <div class="rating-bar">
+                            <span>5 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 90%"></div>
+                            </div>
+                            <span style="display: none;">90%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>4 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 10%"></div>
+                            </div>
+                            <span style="display: none;">10%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>3 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                            <span style="display: none;">0%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>2 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                            <span style="display: none;">0%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>1 Star</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                            <span style="display: none;">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews -->
+                <div class="user-reviews">
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Henry K.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">May 10, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">Absolutely wild and hilarious! Can’t wait for the next volume.</p>
+                    </div>
+
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Amy W.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">May 5, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">Great book. Arrived on time and expanded my collection. No damages.</p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Mick T.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">May 5, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">Incredible artwork and such a unique story. Totally hooked! </p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Nika S.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 30, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">Blew past my expectations. Dandadan is an instant favorite.</p>
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Ally.T</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 23, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">Characters are so expressive and funny. Love the chaotic energy!</p>
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Kaylah J.</h4>
+                                <div class="stars">★★★★☆</div>
+                                <span class="review-date">April 20, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">Really fun read, just had a small crease on the back cover</p>
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Olivia R.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 20, 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Cindy H.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 18, 2025</span>
+                            </div>
+                        </div> 
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Danniel T.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 15, 2025</span>
+                            </div>
+                        </div> 
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Debby H.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 13, 2025</span>
+                            </div>
+                        </div> 
+                    </div>
+                </div>
+            </div>
+            
+
+            <!-- Related Products -->
+            <div class="related-products">
+                <h2>You May Also Like</h2>
+                <div class="comics-grid" id="comics-container">
+                <!-- Comic: Toilet-bound Hanako-kun -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/hanako.html">
+                            <img src="../image/hanako/vol1.jpg" alt="Toilet-bound Hanako-kun">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/hanako.html">Toilet-bound Hanako-kun</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-romance">Romance</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM45</span>
+                            <span class="original-price">RM50</span>
+                            <span class="discount">10% OFF</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★⯪</div>
+                            <span class="rating">4.9</span>
+                        </div>
+                        <a href="../comics/hanako.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <!-- Comic: Solo Leveling -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/solo.html">
+                            <img src="../image/solo/vol1.jpg" alt="Solo Leveling">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/solo.html">Solo Leveling</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM55</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★⯪</div>
+                            <span class="rating">4.8</span>
+                        </div>
+                        <a href="../comics/solo.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <!-- Comic: Jujutsu Kaisen -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/jujutsu_kaisen.html">
+                            <img src="../image/jujutsu_kaisen/vol1.jpg" alt="Jujutsu Kaisen">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/jujutsu_kaisen.html">Jujutsu Kaisen</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM50</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★⯪</div>
+                            <span class="rating">4.8</span>
+                        </div>
+                        <a href="../comics/jujutsu_kaisen.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <!-- Comic Card: Demon Slayer -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/demon_slayer.html">
+                            <img src="../image/demon_slayer/vol1.jpg" alt="Demon Slayer">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/demon_slayer.html">Demon Slayer</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM50</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="rating">5.0</span>
+                        </div>
+                        <a href="../comics/demon_slayer.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>         
+
+    <script>
+    // Product data for different volumes
+const volumeData = [
+    {
+        id: 1,
+        title: "Dandadan Vol. 1",
+        price: 50,
+        image: "../image/dandadan/vol1.jpg",
+        isbn: "9781974734634", 
+        releaseDate: "October 11, 2022",
+        pageCount: 208,
+        description: "<strong>Volume 1:</strong> Momo Ayase and Okarun are on opposite sides of the paranormal spectrum regarding what they’ll believe in and what they won’t. Their quest to prove each other wrong leads them down a path of secret crushes and paranormal battles they’ll have to participate in to believe!"
+    },
+    {
+        id: 2,
+        title: "Dandadan Vol. 2",
+        price: 50,
+        image: "../image/dandadan/vol2.jpg",
+        isbn: "9781974735303",
+        releaseDate: "January 10, 2023",
+        pageCount: 210,
+        description: "<strong>Volume 2:</strong> Okarun, a high school boy obsessed with supernatural phenomena, is cursed by Turbo Granny! To break the curse, Okarun and his classmate Momo Ayase challenge Turbo Granny to a high-stakes race. But Turbo Granny’s assassin, a bound spirit in the form of a giant crab, has other plans!"
+    },
+    {
+        id: 3,
+        title: "Dandadan Vol. 3",
+        price: 50,
+        image: "../image/dandadan/vol3.jpg",
+        isbn: "9781974735310",
+        releaseDate: "April 11, 2023",
+        pageCount: 210,
+        description: "<strong>Volume 3:</strong> Okarun, a high school boy obsessed with supernatural phenomena, has lost his precious family jewels in a battle with Turbo Granny! His classmate Aira ends up finding one, and it awakens spiritual powers within her. Around this same time, a strange woman in a red dress appears at the school and attacks Aira, Okarun, and Momo! Who is she, and what’s with her obsession with Aira?"
+    },
+    {
+        id: 4,
+        title: "Dandadan Vol. 4",
+        price: 50,
+        image: "../image/dandadan/vol4.jpg",
+        isbn: "9781974737444",
+        releaseDate: "July 11, 2023",
+        pageCount: 210,
+        description: "<strong>Volume 4:</strong> The banana-stealing Serpoians are back! And they’ve trapped Okarun, Momo, and Aira in a void to have another go at stealing their reproductive organs. The subsequent battle causes the powers of the Acrobatic Silky dwelling within Aira to awaken, and she temporarily joins forces with Momo and Okarun. But will they be any match for their opponents after the aliens merge with their minions to form an even greater being?!"
+    },
+    {
+        id: 5,
+        title: "Dandadan Vol. 5",
+        price: 50,
+        image: "../image/dandadan/vol5.jpg", // Changed to vol5.jpg
+        isbn: "9781974740598",
+        releaseDate: "October 10, 2023",
+        pageCount: 210,
+        description: "<strong>Volume 5:</strong> Okarun and the gang are off to a hot springs town to investigate the mystery of Jiji’s family. But when they get there, a strange family in cahoots with the police starts causing trouble for them, and before Okarun and the others can get to the bottom of the mystery, Momo ends up as an offering to the local god!"
+    }
+];
+
+// Function to change the displayed volume
+function changeVolume(volumeId) {
+    // Convert to number if it's a string
+    volumeId = parseInt(volumeId);
+    
+    // Get the volume data
+    const volume = volumeData[volumeId - 1];
+    
+    // Update the UI with new volume info
+    document.getElementById('main-product-image').src = volume.image;
+    document.getElementById('volume-number').textContent = `Vol. ${volume.id}`;
+    document.getElementById('current-price').textContent = `RM${volume.price}`; // Changed to RM format
+    document.getElementById('volume-description').innerHTML = volume.description;
+    document.getElementById('isbn').textContent = volume.isbn;
+    document.getElementById('release-date').textContent = volume.releaseDate;
+    document.getElementById('page-count').textContent = volume.pageCount;
+    
+    // Update the volume selector dropdown
+    document.getElementById('volume-selector').value = volumeId;
+    
+    // Update the active thumbnail
+    const thumbnails = document.querySelectorAll('.thumbnail');
+    thumbnails.forEach(thumb => {
+        thumb.classList.remove('active');
+        if (parseInt(thumb.getAttribute('data-volume')) === volumeId) {
+            thumb.classList.add('active');
+        }
+    });
+}
+
+// Function to increase quantity
+function increaseQuantity() {
+    const quantityInput = document.getElementById('quantity');
+    let quantity = parseInt(quantityInput.value);
+    if (quantity < 10) {
+        quantityInput.value = quantity + 1;
+    }
+}
+
+// Function to decrease quantity
+function decreaseQuantity() {
+    const quantityInput = document.getElementById('quantity');
+    let quantity = parseInt(quantityInput.value);
+    if (quantity > 1) {
+        quantityInput.value = quantity - 1;
+    }
+}
+
+// Function to handle tab switching
+function openTab(evt, tabName) {
+    // Hide all tab content
+    const tabContents = document.getElementsByClassName('tab-content');
+    for (let i = 0; i < tabContents.length; i++) {
+        tabContents[i].classList.remove('active');
+    }
+
+    // Remove 'active' class from all tab buttons
+    const tabButtons = document.getElementsByClassName('tab-btn');
+    for (let i = 0; i < tabButtons.length; i++) {
+        tabButtons[i].classList.remove('active');
+    }
+
+    // Show the selected tab content and mark button as active
+    document.getElementById(tabName).classList.add('active');
+    evt.currentTarget.classList.add('active');
+}
+
+// --- CART HELPER FUNCTIONS ---
+function getCart() {
+    return JSON.parse(localStorage.getItem('cart')) || [];
+}
+
+function saveCart(cart) {
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+function updateCartCount() {
+    const cart = getCart();
+    let totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.querySelector('.cart-count').textContent = totalItems;
+}
+
+// Initialize the page
+document.addEventListener('DOMContentLoaded', function() {
+    // Update cart count when page loads
+    updateCartCount();
+    
+    // Check URL parameters for specific volume
+    const urlParams = new URLSearchParams(window.location.search);
+    const volParam = urlParams.get('vol');
+    if (volParam && volParam >= 1 && volParam <= 5) {
+        changeVolume(volParam);
+    } else {
+        // Default to volume 1
+        changeVolume(1);
+    }
+
+    // Add event listener for header scroll effect
+    window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        if (window.scrollY > 50) {
+            header.classList.add('header-scrolled');
+        } else {
+            header.classList.remove('header-scrolled');
+        }
+    });
+
+    // Add to cart button functionality - combining your existing code with volume selection
+    document.querySelector('.add-to-cart-btn').addEventListener('click', function() {
+        // Get selected volume info
+        const volumeId = parseInt(document.getElementById('volume-selector').value);
+        const volume = volumeData[volumeId - 1];
+        
+        // Get quantity
+        const quantity = parseInt(document.getElementById('quantity').value);
+        
+        // Create cart item
+        const newItem = {
+            title: volume.title,
+            price: volume.price,
+            quantity: quantity,
+            image: volume.image.replace(/^(\.\.\/)+/, ''), // Fix image path
+        };
+        
+        // Get current cart
+        let cart = getCart();
+        
+        // Check if this volume is already in cart
+        const existingItem = cart.find(item => item.title === newItem.title);
+        if (existingItem) {
+            existingItem.quantity += quantity;
+        } else {
+            cart.push(newItem);
+        }
+        
+        // Save updated cart
+        saveCart(cart);
+        
+        // Update cart count display
+        updateCartCount();
+        
+        // Show confirmation
+        alert(`${quantity} "${volume.title}" added to cart!`);
+    });
+    
+    // Add event handlers for the volume thumbnails
+    document.querySelectorAll('.thumbnail').forEach(thumb => {
+        thumb.addEventListener('click', function() {
+            const volumeId = this.getAttribute('data-volume');
+            changeVolume(volumeId);
+        });
+    });
+    
+    
+});
+</script>
+<script src="../homeaccount2.js"></script>
+<script src="../wishlist.js"></script>
+</body>
+</html>

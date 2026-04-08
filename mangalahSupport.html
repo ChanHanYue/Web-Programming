@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manglah Support Center</title>
+    <link rel="stylesheet" href="mangalahSupport.css">
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Concert+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+  area {
+    cursor: pointer !important;
+  }
+  
+  /* For better visibility, you can also add */
+  img[usemap] {
+    border: none;
+  }
+</style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">MANGA<span>LAH</span></div>
+            <nav class="nav-center">
+                <ul>
+                    <li><a href="homepage.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="shop.html">Comics</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="shop.html">All</a></li>
+                            <li><a href="categories/mystery.html">Mystery</a></li>
+                            <li><a href="categories/action.html">Action</a></li>
+                            <li><a href="categories/comedy.html">Comedy</a></li>
+                            <li><a href="categories/romance.html">Romance</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="newspage.html">News</a></li>
+                    <li><a href="aboutUs.html">About</a></li>
+                </ul>
+            </nav>
+
+            <nav class="nav-right">
+                <ul>
+                    <li><a href="cartpage.html" class="cart-link">
+                        <span class="cart-count">0</span>
+                        <svg class="cart-icon" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z"/>
+                        </svg>
+                        </a>
+                    </li>
+                    <li><a href="signup.html" class="account-link">Sign Up/Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- Contact Section -->
+    <!-- <div class="contact-section"></div>
+        <h2>Need assistance? We're here to help!</h2>
+        <p>Our friendly support team is ready to assist you with any questions or issues.</p>
+
+    </div> -->
+    <div class="support-container">
+        <!-- Hero Section -->
+        <section class="support-hero">
+           <span><h1>&#128295 Mangalah Support Center</h1></span>
+           <p>Need help? We're here to make your manga shopping experience smooth and enjoyable!</p>
+        </section>
+
+        <!-- Quick Links -->
+        <section class="quick-links">
+            <div class="link-card">
+                <i class="fas fa-box"></i>
+                <h3>Track Order</h3>
+                <a href="order-history.html" class="quick-link-btn">Check Status</a>
+            </div>
+            <div class="link-card">
+                <i class="fas fa-exchange-alt"></i>
+                <h3>Returns</h3>
+                <a href="faqReturns.html" class="quick-link-btn">Start Return</a>
+            </div>
+            <div class="link-card">
+                <i class="fas fa-question-circle"></i>
+                <h3>FAQs</h3>
+                <a href="faq.html" class="quick-link-btn">View All</a>
+            </div>
+        </section>
+        <section class="help-categories">
+            <h2>How Can We Help You?</h2>
+            <div class="category-grid">
+                <a href="faqShipping.html" class="category-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>Order & Shipping</h3>
+                    <p>Track orders, shipping info, delivery updates</p>
+                </a>
+                <a href="faqPayments.html" class="category-card">
+                    <i class="fas fa-credit-card"></i>
+                    <h3>Payment & Discount</h3>
+                    <p>Payment methods and discount codes</p>
+                </a>
+                <a href="faqaccount.html" class="category-card">
+                    <i class="fas fa-user"></i>
+                    <h3>Account Help</h3>
+                    <p>Login issues, profile settings, preferences</p>
+                </a>
+                <a href="faqProducts.html" class="category-card">
+                    <i class="fas fa-book"></i>
+                    <h3>Product Support</h3>
+                    <p>Manga availability, formats, special editions</p>
+                </a>
+            </div>
+        </section>
+        <section class="contact-section">
+            <h2>Still Need Help?</h2>
+            <div class="contact-options">
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email Support</h3>
+                    <p class="support-email"><a href="mailto:support@mangalah.com">support@mangalah.com</a></p>
+                    <br>
+                    <small>Response within 24 hours</small>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Phone Support</h3>
+                    <p class="support-phone"><a href="tel:012-3456789">012-3456789-MANGA</a></p>
+                    <br>
+                    <small>Mon-Fri, 9AM-9PM EST</small>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-comments"></i>
+                    <h3>Live Chat</h3>
+                    <p>Chat with our team</p>
+                    <small>Available 24/7</small>
+                </div>
+            </div>
+        </section>
+    
+        <section class="map-section">
+           <h2>Visit Our Main Store at TAR UMT</h2>
+           <p class="map-desc">Click the location icon to see the location details.</p>
+           <div class="store-info-panel" data-store="tarUMT">
+           <img src="image/tarumt_map.jpg" usemap="#image-map" alt="TAR UMT Store Map" style="cursor: default;" width="1057" height="610">
+
+            <map name="image-map">
+                <area shape="poly" coords="590,294,584,311,591,326,601,337,607,348,618,353,627,360,638,352,646,343,648,335,649,324,650,314,643,299,637,290,618,283,604,286" alt="mangalahStore" href="https://www.google.com/maps?q=TAR+UMT+GATE+3,+Kuala+Lumpur" target="_blank" style="cursor: pointer;">
+            </map>
+    
+        </section>
+      </div>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const tarumtMarker = document.getElementById('tarumt-marker');
+            if (tarumtMarker) {
+                tarumtMarker.addEventListener('click', function() {
+                    window.open('https://maps.google.com/?q=3.2288,101.7305', '_blank');
+                });
+            }
+        });
+
+        // In your setupMobileView function, add special styling for this location
+        const tarButton = document.querySelector('.mobile-store-button[data-store="tarUMT"]');
+        if (tarButton) {
+            tarButton.classList.add('featured-location');
+            tarButton.innerHTML += '<span class="new-badge">NEW!</span>';
+        }
+
+            const storeLocations = {
+            // Your other store locations
+            'tarUMT': {
+                name: 'MANGALAH TAR UMT',
+                address: 'TAR UMT GATE 3, Jalan Gombak, 53300 Kuala Lumpur, Malaysia',
+                coordinates: {lat: 3.2288, lng: 101.7305}, // Coordinates for TAR UMT GATE 3
+                hours: 'Mon-Fri: 9:00 AM - 6:00 PM, Sat-Sun: 10:00 AM - 4:00 PM',
+                features: ['Student Discounts', 'Study Corner', 'Manga Reading Club'],
+                mapUrl: 'https://www.google.com.my/maps/place/TAR+UMT+GATE+3/@3.2164344,101.7222784,17z/data=!3m1!4b1!4m6!3m5!1s0x31cc39d5246b5de5:0x271222a4434e93ec!8m2!3d3.216429!4d101.7248533!16s%2Fg%2F11h2g2bjtl?entry=ttu&g_ep=EgoyMDI1MDUwNy4wIKXMDSoASAFQAw%3D%3Dhttps://maps.google.com/?q=3.2288,101.7305'
+            },
+            // Add more locations as needed
+        };
+
+
+
+        // Adding Campus-Specific Features
+        // Since this location is at a university, you might want to add special features:
+
+
+        function verifyStudentID() {
+            const studentIdInput = document.getElementById('student-id-input');
+            const verifyButton = document.getElementById('verify-student-button');
+            
+            verifyButton.addEventListener('click', () => {
+                const studentId = studentIdInput.value.trim();
+                
+                if (studentId && studentId.startsWith('TAR')) {
+                    showDiscountCode('TARMANGA25');
+                } else {
+                    alert('Please enter a valid TAR UMT student ID');
+                }
+            });
+        }
+
+
+        if (currentStore.name === 'MANGALAH TAR UMT') {
+            // Add student verification form
+            const studentVerify = document.createElement('div');
+            studentVerify.className = 'student-verify-section';
+            studentVerify.innerHTML = `
+                <h4>TAR UMT Student Discount</h4>
+                <p>Enter your student ID for a 25% discount code:</p>
+                <input type="text" id="student-id-input" placeholder="Student ID">
+                <button id="verify-student-button">Verify</button>
+                <div id="discount-result"></div>
+            `;
+            
+            document.getElementById('store-info').appendChild(studentVerify);
+            verifyStudentID();
+        }
+        // Opening Hours Alert
+        // Since campus stores often have special hours:
+
+
+        // Add academic calendar awareness
+
+        const academicCalendar = {
+            semesterBreaks: [
+                { start: '2025-06-15', end: '2025-07-15' },
+                { start: '2025-12-10', end: '2026-01-05' }
+            ],
+            examPeriods: [
+                { start: '2025-05-20', end: '2025-06-10' },
+                { start: '2025-11-15', end: '2025-12-05' }
+            ]
+        };
+
+        function checkSpecialHours(storeId) {
+            if (storeId === 'tarUMT') {
+                const today = new Date();
+                
+                // Check if today falls in semester break
+                const inBreak = academicCalendar.semesterBreaks.some(period => 
+                    isDateInRange(today, new Date(period.start), new Date(period.end))
+                );
+                
+                // Check if today falls in exam period
+                const inExams = academicCalendar.examPeriods.some(period => 
+                    isDateInRange(today, new Date(period.start), new Date(period.end))
+                );
+                
+                if (inBreak) {
+                    return 'SEMESTER BREAK: Open 11:00 AM - 3:00 PM weekdays only';
+                } else if (inExams) {
+                    return 'EXAM PERIOD: Extended hours 8:00 AM - 9:00 PM';
+                }
+            }
+            return null;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const tarumtMarker = document.getElementById('tarumt-marker');
+                if (tarumtMarker) {
+                    tarumtMarker.addEventListener('click', function() {
+                        window.open('https://maps.google.com/?q=3.2288,101.7305', '_blank');
+                    });
+                } else {
+                    console.log("Marker element not found.");
+                }
+        });
+    </script>
+    <script src="homeaccount.js"></script>
+</body>
+</html>

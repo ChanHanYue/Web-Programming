@@ -1,0 +1,201 @@
+/* ===============================================================
+   COOKIE CONSENT BANNER STYLE (Chong Jin Wei and Then Jin Fung)
+
+   Reference: https://youtu.be/AuLMvRcWmss?si=_BXekL9d5OrNtks0
+   =============================================================== */
+
+/* Main banner container
+   Fixed positioning used to ensure it stays at the bottom of viewport*/
+   .cookie-banner {
+    position: fixed;         /* Takes element out of normal document flow */
+    bottom: 0;               /* Stay at bottom */
+    left: 0;                 /* Aligns with left edge */
+    width: 100%;             /* Full viewport width */
+    background-color: rgba(20, 20, 20, 0.95);
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.3); /* Shadow above banner */
+    border-top: 2px solid #e62429; /* Red accent line */
+    padding: 20px;
+    z-index: 1000;           /* Ensures banner appears above all other content */
+    display: none;           /* Hidden and shown via JavaScript */
+    color: #f0f0f0;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Content wrapper for horizontal centering */
+.cookie-banner .cookie-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Banner heading */
+.cookie-banner h2 {
+    font-size: 1.8rem;
+    margin: 0 0 15px;
+    color: #e62429;
+    font-weight: 600;
+    font-family: 'ConcertOne', sans-serif;
+}
+
+/* Banner descriptive text */
+.cookie-banner p {
+    font-size: 1rem;
+    margin: 10px 0 20px;
+    line-height: 1.6;
+    color: #d0d0d0;
+}
+
+/* Cookie types list */
+.cookie-banner ul {
+    text-align: left;
+    padding: 0;
+    list-style: none;
+    margin: 15px auto;
+    max-width: 700px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 8px;
+}
+
+/* Individual cookie type list item */
+.cookie-banner ul li {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    padding: 5px 10px;
+    padding-left: 20px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    position: relative;
+}
+
+/* Custom checkmark using pseudo-element */
+.cookie-banner ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 7px;
+    color: #e62429;
+}
+
+/* Button container with centered layout*/
+.cookie-banner .cookie-actions {
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Base button styles shared by all buttons */
+.cookie-banner button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Animation for all hover effects */
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+/* Reject button styling */
+.cookie-banner #rejectAll {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Reject button hover effect */
+.cookie-banner #rejectAll:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px); /* "lift" effect */
+}
+
+/* Accept button styling - primary action */
+.cookie-banner #acceptAll {
+    background-color: #e62429;
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(230, 36, 41, 0.3);
+}
+
+/* Accept button hover effect */
+.cookie-banner #acceptAll:hover {
+    background-color: #ff2c31;
+    transform: translateY(-2px); /* "lift" effect */
+    box-shadow: 0 6px 12px rgba(230, 36, 41, 0.4);
+}
+
+/* Privacy policy link styling */
+.cookie-banner .cookie-link {
+    display: inline-block;
+    margin: 15px 0 10px;
+    color: #e62429;
+    font-weight: 500;
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 2px;
+}
+
+/* Animated underline effect using pseudo-element */
+.cookie-banner .cookie-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: #e62429;
+    transition: width 0.3s ease;
+}
+
+/* Hover state for animated underline */
+.cookie-banner .cookie-link:hover::after {
+    width: 100%;
+}
+
+/* Additional policy links container */
+.cookie-banner .policy-links {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    color: #999;
+}
+
+/* Individual policy links styling */
+.cookie-banner .policy-links a {
+    color: #e62429;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+/* Policy links hover effect */
+.cookie-banner .policy-links a:hover {
+    color: #ff5a5f;
+}
+
+/* ===============================================
+   BANNER ANIMATIONS
+   =============================================== */
+
+/* Entrance animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px); /* Start 40px below final position */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0); /* End at final position */
+    }
+}
+
+/* Exit animation */
+@keyframes fadeOutDown {
+    from {
+        opacity: 1;
+        transform: translateY(0); /* Start at current position */
+    }
+    to {
+        opacity: 0;
+        transform: translateY(40px); /* End 40px below starting position */
+    }
+}

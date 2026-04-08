@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Manga | MANGALAH</title>
+    <link rel="stylesheet" href="../login.css">
+    <link rel="stylesheet" href="../shop.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">MANGA<span>LAH</span></div>
+            <nav class="nav-center">
+                <ul>
+                    <li><a href="../homepage.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="../shop.html">Comics</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../shop.html">All</a></li>
+                            <li><a href="mystery.html">Mystery</a></li>
+                            <li><a href="action.html">Action</a></li>
+                            <li><a href="comedy.html">Comedy</a></li>
+                            <li><a href="romance.html">Romance</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../newspage.html">News</a></li>
+                    <li><a href="../aboutUs.html">About</a></li>
+                </ul>
+            </nav>
+
+            <nav class="nav-right">
+                <ul>
+                    <li><a href="../cartpage.html" class="cart-link">
+                        <span class="cart-count">0</span>
+                        <svg class="cart-icon" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z"/>
+                        </svg>
+                        </a>
+                    </li>
+                    <li><a href="../signup.html" class="account-link">Sign Up/Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="category-banner all-banner" id="banner">
+        <div class="container">
+            <h1 class="banner-text">All Manga</h1>
+            <p class="banner-subtext">Explore our collection of manga comics</p>
+        </div>
+        <div class="banner-controls">
+            <div class="banner-dots">
+                <span class="banner-dot active" data-index="0"></span>
+                <span class="banner-dot" data-index="1"></span>
+                <span class="banner-dot" data-index="2"></span>
+                <span class="banner-dot" data-index="3"></span>
+            </div>
+        </div>
+    </div>
+    
+    <section class="category-content">
+        <div class="container">
+            <div class="filter-bar">
+                <div class="category-filters">
+                    <span>Filter by:</span>
+                    <a href="../shop.html" >All</a>
+                    <a href="mystery.html">Mystery</a>
+                    <a href="action.html" class="active">Action</a>
+                    <a href="comedy.html">Comedy</a>
+                    <a href="romance.html">Romance</a>
+                </div>
+                
+                <div class="sort-options">
+                    <label for="sort-select">Sort by:</label>
+                    <select id="sort-select">
+                        <option value="default">Default</option>
+                        <option value="rating-high">Rating: High to Low</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="price-low">Price: Low to High</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="comics-grid" id="comics-container">
+                <!-- Comic: Chainsaw Man -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/chainsawMan.html">
+                            <img src="../image/chainsaw_man/vol1.jpg" alt="Chainsaw Man">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/chainsawMan.html">Chainsaw Man</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM45</span>
+                            <span class="original-price">RM50</span>
+                            <span class="discount">10% OFF</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating">4.9</span>
+                        </div>
+                        <a href="../comics/chainsawMan.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <!-- Comic: Solo Leveling -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/solo.html">
+                            <img src="../image/solo/vol1.jpg" alt="Solo Leveling">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/solo.html">Solo Leveling</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM55</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating">4.8</span>
+                        </div>
+                        <a href="../comics/solo.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <!-- Comic: Sakamoto Days -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/sakamoto.html">
+                            <img src="../image/sakamoto/vol1.jpg" alt="Sakamoto Days">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/sakamoto.html">Sakamoto Days</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-comedy">Comedy</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM50</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating">5.0</span>
+                        </div>
+                        <a href="../comics/sakamoto.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <!-- Comic: Hunter x Hunter -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/hunter.html">
+                            <img src="../image/hunter/vol1.jpg" alt="Hunter x Hunter">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/hunter.html">Hunter x Hunter</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-comedy">Comedy</span>
+                            <span class="tag-action">Action</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM50</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating">4.9</span>
+                        </div>
+                        <a href="../comics/hunter.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <!-- Comic: Jujutsu Kaisen -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/jujutsu_kaisen.html">
+                            <img src="../image/jujutsu_kaisen/vol1.jpg" alt="Jujutsu Kaisen">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/jujutsu_kaisen.html">Jujutsu Kaisen</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM50</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating">4.8</span>
+                        </div>
+                        <a href="../comics/jujutsu_kaisen.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <!-- Comic Card: Demon Slayer -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/demon_slayer.html">
+                            <img src="../image/demon_slayer/vol1.jpg" alt="Demon Slayer">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/demon_slayer.html">Demon Slayer</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM50</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating">5.0</span>
+                        </div>
+                        <a href="../comics/demon_slayer.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>               
+
+                <!-- Comic: Kagurabachi -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/kagurabachi.html">
+                            <img src="../image/kagurabachi/vol1.jpg" alt="Kagurabachi">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/kagurabachi.html">Kagurabachi</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM50</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating">4.8</span>
+                        </div>
+                        <a href="../comics/kagurabachi.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <!-- Comic: Tokyo Ghoul -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/tokyo.html">
+                            <img src="../image/tokyo/vol1.jpg" alt="Tokyo Ghoul">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/tokyo.html">Tokyo Ghoul</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-mystery">Mystery</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM55</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating">4.8</span>
+                        </div>
+                        <a href="../comics/tokyo.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+            </div>
+        <div class="pagination">
+            <button class="active">1</button>
+        </div>
+    </section>
+
+    <script>
+     // Banner Background Switching Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Banner background images
+            const bannerBackgrounds = [
+                "url('../image/banner-bg4.jpg')",  // Replace with your actual image paths
+                "url('../image/banner-bg2.jpg')",
+                "url('../image/banner-bg3.jpg')",
+                "url('../image/banner-bg1.jpg')"
+            ];
+            
+            const banner = document.getElementById('banner');
+            const dots = document.querySelectorAll('.banner-dot');
+            let currentBgIndex = 0;
+            
+            // Set initial background
+            banner.style.backgroundImage = bannerBackgrounds[0];
+            
+            // Handle dot clicks
+            dots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    // Get index from data attribute
+                    const index = parseInt(this.getAttribute('data-index'));
+                    
+                    // Update background
+                    banner.style.backgroundImage = bannerBackgrounds[index];
+                    
+                    // Update active dot
+                    dots.forEach(d => d.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update current index
+                    currentBgIndex = index;
+                });
+            });
+            
+            // Store original order of comics for resetting
+            const comicsContainer = document.getElementById('comics-container');
+            const originalOrder = Array.from(comicsContainer.children);
+            
+            // Get all comic cards
+            const allComics = Array.from(document.querySelectorAll('.comic-card'));
+            const comicsPerPage = 8; // Show 8 comics per page
+            const totalPages = Math.ceil(allComics.length / comicsPerPage);
+            
+            // sorts ALL comics first, then applies pagination
+            document.getElementById('sort-select').addEventListener('change', function() {
+                const sortValue = this.value;
+                
+                // Sort ALL comic cards based on selected option (not just visible ones)
+                switch(sortValue) {
+                    case 'default':
+                        // Restore original order
+                        comicsContainer.innerHTML = '';
+                        originalOrder.forEach(card => {
+                            comicsContainer.appendChild(card.cloneNode(true));
+                        });
+                        
+                        // Re-get all comics after DOM changes
+                        const restoredComics = Array.from(document.querySelectorAll('.comic-card'));
+                        // Update the allComics array reference
+                        allComics.length = 0;
+                        restoredComics.forEach(comic => allComics.push(comic));
+                        break;
+                        
+                    case 'rating-high':
+                        // Sort by rating (highest first)
+                        allComics.sort((a, b) => {
+                            const ratingA = parseFloat(a.querySelector('.rating').textContent);
+                            const ratingB = parseFloat(b.querySelector('.rating').textContent);
+                            return ratingB - ratingA;
+                        });
+                        
+                        // Re-append ALL sorted cards in the new order
+                        comicsContainer.innerHTML = '';
+                        allComics.forEach(card => {
+                            comicsContainer.appendChild(card);
+                        });
+                        break;
+                        
+                    case 'price-high':
+                        // Sort by price (high to low)
+                        allComics.sort((a, b) => {
+                            const priceA = parseFloat(a.querySelector('.current-price').textContent.replace('RM', ''));
+                            const priceB = parseFloat(b.querySelector('.current-price').textContent.replace('RM', ''));
+                            return priceB - priceA;
+                        });
+                        
+                        // Re-append ALL sorted cards in the new order
+                        comicsContainer.innerHTML = '';
+                        allComics.forEach(card => {
+                            comicsContainer.appendChild(card);
+                        });
+                        break;
+                        
+                    case 'price-low':
+                        // Sort by price (low to high)
+                        allComics.sort((a, b) => {
+                            const priceA = parseFloat(a.querySelector('.current-price').textContent.replace('RM', ''));
+                            const priceB = parseFloat(b.querySelector('.current-price').textContent.replace('RM', ''));
+                            return priceA - priceB;
+                        });
+                        
+                        // Re-append ALL sorted cards in the new order
+                        comicsContainer.innerHTML = '';
+                        allComics.forEach(card => {
+                            comicsContainer.appendChild(card);
+                        });
+                        break;
+                }
+                
+                // After sorting, show the first page again
+                showPage(1);
+            });
+            
+            // Pagination button handlers
+            document.querySelectorAll('.pagination button').forEach(button => {
+                button.addEventListener('click', function() {
+                    if (this.textContent.includes('Next')) {
+                        // Find current page
+                        const activeButton = document.querySelector('.pagination button.active');
+                        const currentPage = parseInt(activeButton.textContent);
+                        
+                        // Go to next page if not on last page
+                        if (currentPage < totalPages) {
+                            showPage(currentPage + 1);
+                        }
+                    } else {
+                        // Go to specific page
+                        const pageNum = parseInt(this.textContent);
+                        showPage(pageNum);
+                    }
+                    
+                    // Scroll to top of products
+                    document.querySelector('.category-content').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Show first page initially
+            showPage(1);
+            
+            // Replace your existing pagination button handlers
+            document.querySelectorAll('.pagination button').forEach(button => {
+                button.addEventListener('click', function() {
+                    if (this.textContent.includes('Next')) {
+                        // Find current page
+                        const activeButton = document.querySelector('.pagination button.active');
+                        const currentPage = parseInt(activeButton.textContent);
+                        
+                        // Go to next page if not on last page
+                        if (currentPage < totalPages) {
+                            showPage(currentPage + 1);
+                        }
+                    } else {
+                        // Go to specific page
+                        const pageNum = parseInt(this.textContent);
+                        showPage(pageNum);
+                    }
+                    
+                    // Scroll to top of products
+                    document.querySelector('.category-content').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Auto-rotate banner (optional)
+            setInterval(() => {
+                currentBgIndex = (currentBgIndex + 1) % bannerBackgrounds.length;
+                banner.style.backgroundImage = bannerBackgrounds[currentBgIndex];
+                
+                // Update active dot
+                dots.forEach(d => d.classList.remove('active'));
+                dots[currentBgIndex].classList.add('active');
+            }, 8000); // Change every 8 seconds
+        });        
+    </script>
+    <script src="../homeaccount2.js"></script>
+</body>
+</html>

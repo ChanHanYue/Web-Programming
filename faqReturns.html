@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Return Policy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="faqReturns.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+<header>
+        <div class="header-container">
+            <div class="logo">MANGA<span>LAH</span></div>
+            <nav class="nav-center">
+                <ul>
+                    <li><a href="homepage.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="shop.html">Comics</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="shop.html">All</a></li>
+                            <li><a href="categories/mystery.html">Mystery</a></li>
+                            <li><a href="categories/action.html">Action</a></li>
+                            <li><a href="categories/comedy.html">Comedy</a></li>
+                            <li><a href="categories/romance.html">Romance</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="newspage.html">News</a></li>
+                    <li><a href="aboutUs.html">About</a></li>
+                </ul>
+            </nav>
+
+            <nav class="nav-right">
+                <ul>
+                    <li><a href="cartpage.html" class="cart-link">
+                        <span class="cart-count">0</span>
+                        <svg class="cart-icon" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z"/>
+                        </svg>
+                        </a>
+                    </li>
+                    <li><a href="signup.html" class="account-link">Sign Up/Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="search-bar">
+        <input type="text" id="faqSearch" placeholder="Search return policy...">
+        <button id="searchButton">Search</button>
+    </div>
+
+    <div id="searchResults"></div>
+    
+    <h1 class="page-title">
+        <a href="faq.html" class="help-section-link">
+            <span class="back-icon">
+               <i class="fas fa-chevron-left"></i>
+            </span>
+            <span class="title-text">🔄 Return Product Help Section</span>
+        </a>
+    </h1>
+
+    <h3 style="text-align: center;">Frequently Asked Questions</h3>
+    <div class="faq-container" id="help-section">
+        <div class="faq-section">
+            <div class="faq-item"id="faq-categories">
+                <button class="faq-question">
+                    <span>What is your return policy?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>We accept returns for manga and comics within 30 days of purchase, provided they are in original, unopened condition. A receipt or proof of purchase is required for all returns. Refunds will be issued to the original payment method or as store credit. Some restrictions apply to certain items (e.g., clearance items).</p>
+                </div>
+            </div>
+
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    <span>How do I return a manga/comic?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>To return a manga or comic, follow these steps:</p>
+                    <ul>
+                        <li>Ensure the item is in original, unopened condition</li>
+                        <li>Bring your receipt or proof of purchase to the store, or use our <a href="faqReturnsForm.html">online return form</a> for e-commerce purchases</li>
+                        <li>Visit the store or submit your return through the online form for assistance from our support team</li>
+                        <li>After the return is processed, you can opt for a full refund or store credit, depending on your preference</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    <span>Can I exchange a manga/comic instead of returning it?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes! You can exchange a manga or comic for another of equal or greater value. If the new item is more expensive, the difference will be charged. The item must still be in original, unopened condition.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    <span>What if the manga/comic is damaged?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>If your manga or comic arrives damaged or defective, we offer an exchange or refund at no additional cost. Please contact us immediately upon receipt, and we will assist with the return process.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    <span>How do I return an online order?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>For online orders, simply visit our <a href="faqPortal.html">return portal</a> and follow the instructions. You'll receive a prepaid return shipping label to send the item back to us. Once we receive the returned item, your refund or store credit will be processed.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    <span>How long does it take to process a return?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Return processing typically takes:</p>
+                    <ul>
+                        <li>In-store returns: 1-3 business days</li>
+                        <li>Online returns: 3-5 business days after we receive your package</li>
+                        <li>Refunds to your original payment method may take an additional 3-5 business days to appear on your statement</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item" id="faq-categories">
+                <button class="faq-question">
+                    <span>What items cannot be returned?</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>The following items are final sale and cannot be returned:</p>
+                    <ul>
+                        <li>Clearance items marked as "Final Sale"</li>
+                        <li>Digital products (e-books, digital downloads)</li>
+                        <li>Gift cards</li>
+                        <li>Personalized or custom-ordered items</li>
+                        <li>Items not in original condition (opened, damaged, or missing components)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Set up event listeners for search
+            const faqSearch = document.getElementById("faqSearch");
+            const searchButton = document.getElementById("searchButton");
+            const searchResults = document.getElementById("searchResults");
+        
+            // Style the search results container
+            if (searchResults) {
+                searchResults.style.maxWidth = "800px";
+                searchResults.style.margin = "20px auto";
+                searchResults.style.padding = "0 20px";
+            }
+        
+            if (faqSearch) {
+                faqSearch.addEventListener("keydown", function(event) {
+                    if (event.key === "Enter") {
+                        event.preventDefault();
+                        triggerSearch();
+                    }
+                });
+            }
+        
+            if (searchButton) {
+                searchButton.addEventListener("click", triggerSearch);
+            }
+        
+            // Initialize FAQ toggle functionality
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const icon = this.querySelector('.fa-plus');
+        
+                    // Close other open questions
+                    faqQuestions.forEach(q => {
+                        if (q !== this && q.classList.contains('active')) {
+                            q.classList.remove('active');
+                            q.nextElementSibling.style.maxHeight = null;
+                            q.querySelector('.fa-plus').style.transform = 'rotate(0deg)';
+                        }
+                    });
+        
+                    // Toggle current question
+                    this.classList.toggle('active');
+                    if (this.classList.contains('active')) {
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                        icon.style.transform = 'rotate(45deg)';
+                    } else {
+                        answer.style.maxHeight = null;
+                        icon.style.transform = 'rotate(0deg)';
+                    }
+                });
+            });
+        });
+        
+        function triggerSearch() {
+            const query = document.getElementById("faqSearch").value.trim().toLowerCase();
+            const searchResults = document.getElementById("searchResults");
+        
+            if (!query) {
+                alert("Please enter a search term.");
+                return;
+            }
+        
+            // Get all sections that can be searched
+            const sections = Array.from(document.querySelectorAll(".faq-section"));
+            const faqItems = Array.from(document.querySelectorAll(".faq-item span, .faq-question, .faq-answer"));
+            
+            // Extract topics from sections 
+            const topics = sections.flatMap(section => {
+                const id = section.id || "";
+                const title = section.querySelector("h2, h3")?.textContent || "";
+                const snippet = section.textContent.trim().replace(/\s+/g, " ").slice(0, 200);
+                return title ? { title, snippet, id } : null;
+            }).filter(Boolean);
+        
+            // Filter results based on query
+            const results = topics.filter(topic =>
+                topic.title.toLowerCase().includes(query) ||
+                topic.snippet.toLowerCase().includes(query)
+            );
+        
+            // Display results
+            displayResults(results, query);
+        
+            // Scroll to first result if available
+            if (results.length > 0) {
+                scrollToSection(results[0].id);
+            }
+        }
+        
+        function displayResults(results, query) {
+            const resultsContainer = document.getElementById("searchResults");
+            if (!resultsContainer) return;
+        
+            resultsContainer.innerHTML = "";
+        
+            if (results.length === 0) {
+                resultsContainer.innerHTML = `
+                    <div class="search-message">
+                        <p>No results found for "<strong>${query}</strong>"</p>
+                        <small>Try different keywords or browse all FAQs below</small>
+                    </div>`;
+                return;
+            }
+        
+            // Create result items
+            results.forEach(result => {
+                const highlightedTitle = highlightText(result.title, query);
+                const highlightedSnippet = highlightText(result.snippet, query);
+        
+                const resultItem = document.createElement("div");
+                resultItem.classList.add("result-item");
+                resultItem.innerHTML = `
+                    <h3>${highlightedTitle}</h3>
+                    <p>${highlightedSnippet}...</p>
+                    <button class="view-result-btn">View Details</button>
+                `;
+        
+                // Add click event to scroll to section
+                resultItem.querySelector('.view-result-btn').addEventListener("click", () => {
+                    scrollToSection(result.id);
+                });
+        
+                resultsContainer.appendChild(resultItem);
+            });
+        }
+        
+        function highlightText(text, query) {
+            return text.replace(
+                new RegExp(query, "gi"),
+                match => `<mark>${match}</mark>`
+            );
+        }
+        
+        function scrollToSection(id) {
+            if (!id) return;
+        
+            const section = document.getElementById(id);
+            if (section) {
+                section.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+        
+                // Add temporary highlight effect
+                section.style.transition = "background-color 1.5s ease";
+                section.style.backgroundColor = "#fff9c4";
+        
+                // Remove highlight after 1.5 seconds
+                setTimeout(() => {
+                    section.style.backgroundColor = "";
+                }, 1500);
+            }
+        }
+        document.addEventListener("DOMContentLoaded", function() {
+            // FAQ toggle functionality
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const icon = this.querySelector('i');
+                    
+                    // Close other open questions
+                    faqQuestions.forEach(q => {
+                        if (q !== this && q.classList.contains('active')) {
+                            q.classList.remove('active');
+                            q.nextElementSibling.classList.remove('show');
+                            q.querySelector('i').style.transform = 'rotate(0deg)';
+                        }
+                    });
+                    
+                    // Toggle current question
+                    this.classList.toggle('active');
+                    answer.classList.toggle('show');
+                    icon.style.transform = this.classList.contains('active') ? 'rotate(45deg)' : 'rotate(0deg)';
+                });
+            });
+            
+            // Search functionality
+            const faqSearch = document.getElementById("faqSearch");
+            const searchButton = document.getElementById("searchButton");
+            
+            if (faqSearch) {
+                faqSearch.addEventListener("keydown", function(event) {
+                    if (event.key === "Enter") {
+                        event.preventDefault();
+                        triggerSearch();
+                    }
+                });
+            }
+            
+            if (searchButton) {
+                searchButton.addEventListener("click", triggerSearch);
+            }
+            
+            function triggerSearch() {
+                const query = document.getElementById("faqSearch").value.trim().toLowerCase();
+                const searchResults = document.getElementById("searchResults");
+                
+                if (!query) {
+                    alert("Please enter a search term.");
+                    return;
+                }
+                
+                // Get all FAQ items
+                const faqItems = Array.from(document.querySelectorAll(".faq-item"));
+                const results = [];
+                
+                faqItems.forEach(item => {
+                    const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+                    const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                    
+                    if (question.includes(query) || answer.includes(query)) {
+                        results.push({
+                            element: item,
+                            question: item.querySelector('.faq-question span').textContent,
+                            answer: item.querySelector('.faq-answer').textContent.slice(0, 150) + '...'
+                        });
+                    }
+                });
+                
+                // Display results
+                displayResults(results, query);
+            }
+            
+            function displayResults(results, query) {
+                const searchResults = document.getElementById("searchResults");
+                
+                if (!searchResults) return;
+                
+                searchResults.innerHTML = "";
+                
+                if (results.length === 0) {
+                    searchResults.innerHTML = `
+                        <div class="no-results">
+                            <p>No results found for "<strong>${query}</strong>"</p>
+                            <p>Try different keywords or browse our FAQ sections below.</p>
+                        </div>`;
+                    return;
+                }
+                
+                results.forEach(result => {
+                    const resultItem = document.createElement("div");
+                    resultItem.className = "result-item";
+                    resultItem.innerHTML = `
+                        <h3>${highlightText(result.question, query)}</h3>
+                        <p>${highlightText(result.answer, query)}</p>
+                        <button class="view-result">View Answer</button>
+                    `;
+                    
+                    resultItem.querySelector('.view-result').addEventListener('click', () => {
+                        // Open the FAQ item
+                        result.element.querySelector('.faq-question').click();
+                        
+                        // Scroll to it
+                        result.element.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    });
+                    
+                    searchResults.appendChild(resultItem);
+                });
+            }
+            
+            function highlightText(text, query) {
+                return text.replace(new RegExp(query, 'gi'), match => `<mark>${match}</mark>`);
+            }
+        });
+
+    </script>
+    <script src="homeaccount.js"></script>
+</body>
+</html>

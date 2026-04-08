@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bocchi the Rock! | MANGALAH</title>
+    <link rel="stylesheet" href="../product.css">
+    <link rel="stylesheet" href="../login.css">
+    <link rel="stylesheet" href="../shop.css">
+    <link rel="stylesheet" href="../wishlist.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">MANGA<span>LAH</span></div>
+            <nav class="nav-center">
+                <ul>
+                    <li><a href="../homepage.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="../shop.html">Comics</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="../shop.html">All</a></li>
+                            <li><a href="../categories/mystery.html">Mystery</a></li>
+                            <li><a href="../categories/action.html">Action</a></li>
+                            <li><a href="../categories/comedy.html">Comedy</a></li>
+                            <li><a href="../categories/romance.html">Romance</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../newspage.html">News</a></li>
+                    <li><a href="../aboutUs.html">About</a></li>
+                </ul>
+            </nav>
+
+            <nav class="nav-right">
+                <ul>
+                    <li><a href="../cartpage.html" class="cart-link">
+                        <span class="cart-count">0</span>
+                        <svg class="cart-icon" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z"/>
+                        </svg>
+                        </a>
+                    </li>
+                    <li><a href="../signup.html" class="account-link">Sign Up/Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../homepage.html">Home</a> &gt;
+            <a href="../shop.html">Comics</a> &gt;
+            <a href="../categories/comedy.html">Comedy</a> &gt;
+            <span>Bocchi the Rock!</span>
+        </div>
+    </div>
+
+    <!-- Product Section -->
+    <section class="product-section">
+        <div class="container">
+            <!-- Product Layout -->
+            <div class="product-layout">
+                <!-- Left Side - Product Images -->
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="main-product-image" src="../image/bocchi/vol1.jpg" alt="Bocchi the Rock!">
+                    </div>
+                    <div class="image-thumbnails">
+                        <div class="thumbnail active" data-volume="1">
+                            <img src="../image/bocchi/vol2.jpg" alt="Volume 1" onclick="changeVolume(1)">
+                        </div>
+                        <div class="thumbnail" data-volume="2">
+                            <img src="../image/bocchi/vol3.jpg" alt="Volume 2" onclick="changeVolume(2)">
+                        </div>
+                        <div class="thumbnail" data-volume="3">
+                            <img src="../image/bocchi/vol3.jpg" alt="Volume 3" onclick="changeVolume(3)">
+                        </div>
+                        <div class="thumbnail" data-volume="4">
+                            <img src="../image/bocchi/vol4.jpg" alt="Volume 4" onclick="changeVolume(4)">
+                        </div>
+                        <div class="thumbnail" data-volume="5">
+                            <img src="../image/bocchi/vol5.jpg" alt="Volume 5" onclick="changeVolume(5)">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Product Details -->
+                <div class="product-details">
+                    <div class="product-title-container">
+                        <h1 class="product-title">Bocchi the Rock! <span id="volume-number">Vol. 1</span></h1>
+                        <div class="product-categories">
+                            <span class="tag-comedy">Comedy</span>
+                        </div>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span>(10 reviews)</span>
+                    </div>
+
+                    <div class="product-price">
+                        <span class="current-price" id="current-price">RM55</span>
+                    </div>
+
+                    <div class="volume-selection">
+                        <h3>Select Volume:</h3>
+                        <div class="volume-options">
+                            <select id="volume-selector" onchange="changeVolume(this.value)">
+                                <option value="1">Volume 1</option>
+                                <option value="2">Volume 2</option>
+                                <option value="3">Volume 3</option>
+                                <option value="4">Volume 4</option>
+                                <option value="5">Volume 5</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button onclick="decreaseQuantity()">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10">
+                            <button onclick="increaseQuantity()">+</button>
+                        </div>
+                        
+                        <button class="add-to-cart-btn">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                        
+                        <button class="wishlist-btn">Add to Wishlist</button>
+                    
+                    </div>
+
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <span class="label">Author:</span>
+                            <span class="value">Aki Hamazi</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Publisher:</span>
+                            <span class="value">Yen Press</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Language:</span>
+                            <span class="value">English</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">ISBN:</span>
+                            <span class="value" id="isbn">9781975378080</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="label">Release Date:</span>
+                            <span class="value" id="release-date">October 17, 2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Description -->
+            <div class="product-description">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="openTab(event, 'description')">Description</button>
+                    <button class="tab-btn" onclick="openTab(event, 'details')">Details</button>
+                    <button class="tab-btn" onclick="openTab(event, 'reviews')">Reviews (10)</button>
+                </div>
+
+                <div id="description" class="tab-content active">
+                    <h3>About Bocchi the Rock!</h3>
+                    <p>Similar in theme to Komi Can’t Communicate, Bocchi is a shy high schooler who just wants to make friends. However, spending all her time become a closet guitar master hasn’t provided much in the way of her social life. That is, until she gets invited to shred… on stage.</p>
+                    
+                    <p id="volume-description">
+                        <strong>Volume 1:</strong> Hitori Gotoh just wants to be popular, but the thought of interacting with her classmates makes her fall to pieces. Her solution-become a rock legend so cool that people approach her instead! However, while spending all of middle school in her closet shredding on the guitar may have earned her anonymous internet fame, it did nothing for her social skills. Now a high schooler, Hitori’s feeling ready to shrivel up and die-when she gets a sudden request to fill in for a band! It’s like her wish came true-but does this most anxious of introverts have what it takes to perform in front of a live audience?!
+                    </p>
+                </div>
+
+                <div id="details" class="tab-content">
+                    <h3>Product Details</h3>
+                    <table class="details-table">
+                        <tr>
+                            <th>Series</th>
+                            <td>Bocchi the Rock!</td>
+                        </tr>
+                        <tr>
+                            <th>Format</th>
+                            <td>Paperback</td>
+                        </tr>
+                        <tr>
+                            <th>Pages</th>
+                            <td id="page-count">136</td>
+                        </tr>
+                        <tr>
+                            <th>Dimensions</th>
+                            <td>5 x 7.5 inches</td>
+                        </tr>
+                        <tr>
+                            <th>Age Rating</th>
+                            <td>13+</td>
+                        </tr>
+                        <tr>
+                            <th>Genre</th>
+                            <td>Comedy</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div id="reviews" class="tab-content">
+                <h3>Customer Reviews</h3>
+                <div class="review-stats">
+                    <div class="average-rating">
+                        <span class="rating-number">5.0</span>
+                        <div class="stars">★★★★★</div>
+                        <span>Based on 10 reviews</span>
+                    </div>
+                    <div class="rating-breakdown">
+                        <div class="rating-bar">
+                            <span>5 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 100%"></div>
+                            </div>
+                            <span style="display: none;">100%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>4 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                            <span style="display: none;">0%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>3 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                            <span style="display: none;">0%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>2 Stars</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                            <span style="display: none;">0%</span>
+                        </div>
+                        <div class="rating-bar">
+                            <span>1 Star</span>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 0%"></div>
+                            </div>
+                            <span style="display: none;">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews -->
+                <div class="user-reviews">
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Honey K.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">May 3, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">Good manga, it becomes better if you relate with Bocchi like myself.</p>
+                    </div>
+
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Amy W.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">May 1, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">This volume had me laughing and on the edge of my seat. The art is clean and expressive, and the pacing is good. </p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Jason T.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">May 1, 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Monika S.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 30, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">I read the entire series twice. That’s how good it is.</p>
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Alice.T</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 29, 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Henry K.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 28, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">My sons absolutely loved this series so much so that I ended up purchasing the entire series for them. They were particularly impressed with the graphics, which they described as outstanding, and they found the storyline to be exceptional.</p>
+                    </div>
+
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Amy W.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 26, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">Great book. Arrived on time and expanded my collection. No damages.</p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Mick T.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 23, 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userB.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Nick S.</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 21, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">Came in perfect condition!</p>
+                    </div>
+                    <div class="review-item">
+                        <div class="reviewer-info">
+                            <img src="../image/userG.jpg" alt="User" class="reviewer-avatar">
+                            <div>
+                                <h4>Ally.T</h4>
+                                <div class="stars">★★★★★</div>
+                                <span class="review-date">April 20, 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+            <!-- Related Products -->
+            <div class="related-products">
+                <h2>You May Also Like</h2>
+                <div class="comics-grid" id="comics-container">
+                <!-- Comic: Spy x Family -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/spy_family.html">
+                            <img src="../image/spy_family/vol1.jpg" alt="Spy x Family">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/spy_family.html">Spy x Family</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-comedy">Comedy</span>
+                            <span class="tag-romance">Romance</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM45</span>
+                            <span class="original-price">RM50</span>
+                            <span class="discount">10% OFF</span>
+                        </div>
+                        <div class="comic-rating">
+                        <div class="stars">★★★★⯪</div>
+                            <span class="rating">4.6</span>
+                        </div>
+                        <a href="../comics/spy_family.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <!-- Comic: Blue Flag -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/blue.html">
+                            <img src="../image/blue/vol1.jpg" alt="Blue Flag">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/blue.html">Blue Flag</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-romance">Romance</span>
+                            <span class="tag-comedy">Comedy</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM45</span>
+                            <span class="original-price">RM50</span>
+                            <span class="discount">10% OFF</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="rating">5.0</span>
+                        </div>
+                        <a href="../comics/blue.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <!-- Comic: Sakamoto Days -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/sakamoto.html">
+                            <img src="../image/sakamoto/vol1.jpg" alt="Sakamoto Days">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/sakamoto.html">Sakamoto Days</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-action">Action</span>
+                            <span class="tag-comedy">Comedy</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM50</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="rating">5.0</span>
+                        </div>
+                        <a href="../comics/sakamoto.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+
+                <!-- Comic: Hunter x Hunter -->
+                <div class="comic-card">
+                    <div class="comic-image">
+                        <a href="../comics/hunter.html">
+                            <img src="../image/hunter/vol1.jpg" alt="Hunter x Hunter">
+                        </a>
+                    </div>
+                    <div class="comic-info">
+                        <h3><a href="../comics/hunter.html">Hunter x Hunter</a></h3>
+                        <div class="comic-categories">
+                            <span class="tag-comedy">Comedy</span>
+                            <span class="tag-action">Action</span>
+                        </div>
+                        <div class="comic-price">
+                            <span class="current-price">RM50</span>
+                        </div>
+                        <div class="comic-rating">
+                            <div class="stars">★★★★⯪</div>
+                            <span class="rating">4.9</span>
+                        </div>
+                        <a href="../comics/hunter.html" class="view-details-btn">View Details </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>         
+
+    <script>
+    // Product data for different volumes
+const volumeData = [
+    {
+        id: 1,
+        title: "Bocchi the Rock! Vol. 1",
+        price: 55,
+        image: "../image/bocchi/vol1.jpg",
+        isbn: "9781974700523", 
+        releaseDate: "October 17, 2023",
+        pageCount: 136,
+        description: "<strong>Volume 1:</strong> Hitori Gotoh just wants to be popular, but the thought of interacting with her classmates makes her fall to pieces. Her solution-become a rock legend so cool that people approach her instead! However, while spending all of middle school in her closet shredding on the guitar may have earned her anonymous internet fame, it did nothing for her social skills. Now a high schooler, Hitori’s feeling ready to shrivel up and die-when she gets a sudden request to fill in for a band! It’s like her wish came true-but does this most anxious of introverts have what it takes to perform in front of a live audience?!"
+    },
+    {
+        id: 2,
+        title: "Bocchi the Rock! Vol. 2",
+        price: 55,
+        image: "../image/bocchi/vol2.jpg",
+        isbn: "9781974700530",
+        releaseDate: "January 23, 2024",
+        pageCount: 136,
+        description: "<strong>Volume 2:</strong> Hitori “Bocchi” Gotoh once played guitar in solitude, but ever since Nijika roped her into joining Kessoku Band, she’s started to emerge from her shell...kinda. She may still be a nervous wreck, but with a show or two under her belt, a part-time job, and even some real-life friends, those rocker fantasies don’t seem so unrealistic anymore! However, the band’s about to face its biggest challenge yet-performing onstage at the school festival!"
+    },
+    {
+        id: 3,
+        title: "Bocchi the Rock! Vol. 3",
+        price: 55,
+        image: "../image/bocchi/vol3.jpg",
+        isbn: "9781975378042",
+        releaseDate: "May 21, 2024",
+        pageCount: 136,
+        description: "<strong>Volume 3:</strong> Things are finally starting to get serious for Hitori “Bocchi” Gotoh as Kessoku Band sets its sights on participating in Unidentified Riot, a teen music festival! The winner will get fame, connections, and a whole lotta cash-generous prizes that will attract fierce competition. Now’s the time for the girls to band together and get their name out, but when faced with new venues and unfamiliar faces, will Bocchi be able to settle her nerves long enough to come out on top?"
+    },
+    {
+        id: 4,
+        title: "Bocchi the Rock! Vol. 4",
+        price: 55,
+        image: "../image/bocchi/vol4.jpg",
+        isbn: "9781975378066",
+        releaseDate: "August 27, 2024",
+        pageCount: 136,
+        description: "<strong>Volume 4:</strong> Kessoku Band has successfully cleared the first round of auditions for the Unidentified Riot music festival, but this is no time to rest on their laurels. The next step is a death knell for introverts everywhere-a popularity contest! Every vote in the online poll matters when they’re trying to stand on the same stage as powerhouses like SIDEROS, so Bocchi will need to call in a favor from all the...friends she has? Um, is this the end of the line for Hitori Gotoh?!"
+    },
+    {
+        id: 5,
+        title: "Bocchi the Rock! Vol. 5",
+        price: 55,
+        image: "../image/bocchi/vol5.jpg", // Changed to vol5.jpg
+        isbn: "9781975378080",
+        releaseDate: "November 26, 2024",
+        pageCount: 136,
+        description: "<strong>Volume 5:</strong> With new juniors at work, new friends at school, and Kessoku Band newly signed to a record label, Hitori Gotoh is moving up in the world. But now she’ll need to overcome the next hurdle on her road to fame-recording a mini-album! What’s more, to keep the band’s sound fresh, each member is trying their hand at new roles. Surrounded by unfamiliar faces and tasked with arranging the group’s next potential hit, is Bocchi in over her head?!"
+    }
+];
+
+// Function to change the displayed volume
+function changeVolume(volumeId) {
+    // Convert to number if it's a string
+    volumeId = parseInt(volumeId);
+    
+    // Get the volume data
+    const volume = volumeData[volumeId - 1];
+    
+    // Update the UI with new volume info
+    document.getElementById('main-product-image').src = volume.image;
+    document.getElementById('volume-number').textContent = `Vol. ${volume.id}`;
+    document.getElementById('current-price').textContent = `RM${volume.price}`; // Changed to RM format
+    document.getElementById('volume-description').innerHTML = volume.description;
+    document.getElementById('isbn').textContent = volume.isbn;
+    document.getElementById('release-date').textContent = volume.releaseDate;
+    document.getElementById('page-count').textContent = volume.pageCount;
+    
+    // Update the volume selector dropdown
+    document.getElementById('volume-selector').value = volumeId;
+    
+    // Update the active thumbnail
+    const thumbnails = document.querySelectorAll('.thumbnail');
+    thumbnails.forEach(thumb => {
+        thumb.classList.remove('active');
+        if (parseInt(thumb.getAttribute('data-volume')) === volumeId) {
+            thumb.classList.add('active');
+        }
+    });
+}
+
+// Function to increase quantity
+function increaseQuantity() {
+    const quantityInput = document.getElementById('quantity');
+    let quantity = parseInt(quantityInput.value);
+    if (quantity < 10) {
+        quantityInput.value = quantity + 1;
+    }
+}
+
+// Function to decrease quantity
+function decreaseQuantity() {
+    const quantityInput = document.getElementById('quantity');
+    let quantity = parseInt(quantityInput.value);
+    if (quantity > 1) {
+        quantityInput.value = quantity - 1;
+    }
+}
+
+// Function to handle tab switching
+function openTab(evt, tabName) {
+    // Hide all tab content
+    const tabContents = document.getElementsByClassName('tab-content');
+    for (let i = 0; i < tabContents.length; i++) {
+        tabContents[i].classList.remove('active');
+    }
+
+    // Remove 'active' class from all tab buttons
+    const tabButtons = document.getElementsByClassName('tab-btn');
+    for (let i = 0; i < tabButtons.length; i++) {
+        tabButtons[i].classList.remove('active');
+    }
+
+    // Show the selected tab content and mark button as active
+    document.getElementById(tabName).classList.add('active');
+    evt.currentTarget.classList.add('active');
+}
+
+// --- CART HELPER FUNCTIONS ---
+function getCart() {
+    return JSON.parse(localStorage.getItem('cart')) || [];
+}
+
+function saveCart(cart) {
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+function updateCartCount() {
+    const cart = getCart();
+    let totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.querySelector('.cart-count').textContent = totalItems;
+}
+
+// Initialize the page
+document.addEventListener('DOMContentLoaded', function() {
+    // Update cart count when page loads
+    updateCartCount();
+    
+    // Check URL parameters for specific volume
+    const urlParams = new URLSearchParams(window.location.search);
+    const volParam = urlParams.get('vol');
+    if (volParam && volParam >= 1 && volParam <= 5) {
+        changeVolume(volParam);
+    } else {
+        // Default to volume 1
+        changeVolume(1);
+    }
+
+    // Add event listener for header scroll effect
+    window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        if (window.scrollY > 50) {
+            header.classList.add('header-scrolled');
+        } else {
+            header.classList.remove('header-scrolled');
+        }
+    });
+
+    // Add to cart button functionality - combining your existing code with volume selection
+    document.querySelector('.add-to-cart-btn').addEventListener('click', function() {
+        // Get selected volume info
+        const volumeId = parseInt(document.getElementById('volume-selector').value);
+        const volume = volumeData[volumeId - 1];
+        
+        // Get quantity
+        const quantity = parseInt(document.getElementById('quantity').value);
+        
+        // Create cart item
+        const newItem = {
+            title: volume.title,
+            price: volume.price,
+            quantity: quantity,
+            image: volume.image.replace(/^(\.\.\/)+/, ''), // Fix image path
+            genres: ["comedy"] // Add genres
+        };
+        
+        // Get current cart
+        let cart = getCart();
+        
+        // Check if this volume is already in cart
+        const existingItem = cart.find(item => item.title === newItem.title);
+        if (existingItem) {
+            existingItem.quantity += quantity;
+        } else {
+            cart.push(newItem);
+        }
+        
+        // Save updated cart
+        saveCart(cart);
+        
+        // Update cart count display
+        updateCartCount();
+        
+        // Show confirmation
+        alert(`${quantity} "${volume.title}" added to cart!`);
+    });
+    
+    // Add event handlers for the volume thumbnails
+    document.querySelectorAll('.thumbnail').forEach(thumb => {
+        thumb.addEventListener('click', function() {
+            const volumeId = this.getAttribute('data-volume');
+            changeVolume(volumeId);
+        });
+    });
+    
+});
+</script>
+<script src="../homeaccount2.js"></script>
+<script src="../wishlist.js"></script>
+</body>
+</html>

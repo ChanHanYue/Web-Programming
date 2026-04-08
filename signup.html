@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- External resources: 
+         - Boxicons: Provides input field icons with consistent styling
+         - Font Awesome: Used for navigation and social media icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="signup.css">
+    
+    <title>MANGALAH - Login & Sign Up</title>
+</head>
+<body>
+    <!-- ============= HEADER SECTION ============= -->
+    <header>
+        <div class="header-container">
+            <!-- Site logo-->
+            <div class="logo">MANGA<span>LAH</span></div>
+            
+            <!-- Center navigation menu -->
+            <nav class="nav-center">
+                <ul>
+                    <li><a href="homepage.html">Home</a></li>
+                    <!-- Dropdown menu -->
+                    <li class="dropdown">
+                        <a href="shop.html">Comics</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="shop.html">All</a></li>
+                            <li><a href="categories/mystery.html">Mystery</a></li>
+                            <li><a href="categories/action.html">Action</a></li>
+                            <li><a href="categories/comedy.html">Comedy</a></li>
+                            <li><a href="categories/romance.html">Romance</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="newspage.html">News</a></li>
+                    <li><a href="aboutUs.html">About</a></li>
+                </ul>
+            </nav>
+
+            <!-- Right navigation -->
+            <nav class="nav-right">
+                <ul>
+                    <!-- Shopping cart -->
+                    <li><a href="cartpage.html" class="cart-link">
+                        <span class="cart-count">0</span>
+                        <svg class="cart-icon" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z"/>
+                        </svg>
+                        </a>
+                    </li>
+                    <!-- Account access link -->
+                    <li><a href="signup.html" class="account-link">Sign Up/Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============= AUTHENTICATION FORMS SECTION ============= -->
+    <!-- Main content wrapper -->
+    <div class="wrapper">
+        <!-- Form box -->
+        <div class="form-box">
+            <!-- LOGIN FORM -->
+            <div class="login-container" id="login">
+                <div class="top">
+                    <!-- Form toggle link -->
+                    <span>Don't have an account? <a href="#" onclick="register()">Sign Up</a></span>
+                    <header>Login</header>
+                </div>
+                
+                <!-- Input boxes -->
+                <div class="input-box">
+                    <input type="text" class="input-field" placeholder="Email">
+                    <i class="bx bx-user"></i> <!-- Boxicon user icon -->
+                </div>
+                
+                <div class="input-box">
+                    <input type="password" class="input-field" placeholder="Password">
+                    <i class="bx bx-lock-alt"></i> <!-- Boxicon lock icon -->
+                </div>
+                
+                <!-- Submit button -->
+                <div class="input-box">
+                    <input type="submit" class="submit" value="Sign In">
+                </div>
+                
+                <!-- Two-column layout -->
+                <div class="two-col">
+                    <div class="two">
+                        <!-- Password recovery-->
+                        <label><a href="forgot-password.html">Forgot password?</a></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REGISTRATION FORM -->
+            <div class="register-container" id="register">
+                <div class="top">
+                    <!-- Form toggle link -->
+                    <span>Have an account? <a href="#" onclick="login()">Login</a></span>
+                    <header>Sign Up</header>
+                </div>
+                
+                <!-- Two-column layout -->
+                <div class="two-forms">
+                    <div class="input-box">
+                        <input type="text" class="input-field" placeholder="Firstname">
+                        <i class="bx bx-user"></i>
+                    </div>
+                    <div class="input-box">
+                        <input type="text" class="input-field" placeholder="Lastname">
+                        <i class="bx bx-user"></i>
+                    </div>
+                </div>
+                
+                <!-- Email field  -->
+                <div class="input-box">
+                    <input type="text" class="input-field" placeholder="Email">
+                    <i class="bx bx-envelope"></i> <!-- Boxicon envelope icon -->
+                </div>
+                
+                <!-- Password field -->
+                <div class="input-box">
+                    <input type="password" class="input-field" placeholder="Password">
+                    <i class="bx bx-lock-alt"></i>
+                </div>
+                
+                <!-- Submit button  -->
+                <div class="input-box">
+                    <input type="submit" class="submit" value="Register">
+                </div>
+                
+                <!-- Terms and conditions acceptance checkbox-->
+                <div class="two-col">
+                    <div class="one terms-checkbox">
+                        <input type="checkbox" id="terms-check" required>
+                        <label for="terms-check"> I accept the <a href="terms.html" target="_blank">Terms & Conditions</a></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>   
+
+    <script src="signup.js"></script>
+</body>
+</html>
